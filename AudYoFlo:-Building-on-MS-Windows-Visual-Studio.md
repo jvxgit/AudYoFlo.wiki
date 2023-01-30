@@ -106,6 +106,35 @@ The output from the build are finally located in the folder `<build>/release/run
 
 ![grafik](https://user-images.githubusercontent.com/90890203/215447329-1829ce13-2b2f-4de7-aed1-6b55f2568b29.png)
 
+# Building the SDK
+
+Once the runtime has been built we may build the SDK in the next step. For this purpose, we turn back to the Visual Studio build terminal and run the command sequence 
+
+```
+compiled.bat cc && compiled.bat sdk-bt && compiled.bat cc && compiled.bat sdk
+```
+
+![grafik](https://user-images.githubusercontent.com/90890203/215448063-416342a5-fd22-4566-93cf-de6bfe25e376.png)
+
+This builds the code generation tools for the SDK as well as all required SDK components. Note that the SDK build involves Ninja rather than Visual Studio:
+
+![grafik](https://user-images.githubusercontent.com/90890203/215448621-16ee4b85-279e-409c-b32d-ab805d7d804d.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/215451198-def1760c-4d85-439d-bb9e-050eb8fc2fd0.png)
+
+Once the build has been completed, we find the content of a functional SDK as the three subfolders
+
+- `sdk`
+- `runtime`
+- `tools`
+- `jvx_install_version.txt`
+
+in the `release` folder:
+
+![grafik](https://user-images.githubusercontent.com/90890203/215451281-2e2f9e9b-315e-4892-912e-44471895aaad.png)
+
+
+
 
 
 
