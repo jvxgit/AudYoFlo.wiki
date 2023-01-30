@@ -49,14 +49,19 @@ Then, we open a Visual Studio command shell, change to the build folder.
 
 Note that wunning the build command for the first time will trigger a download of the following repositories:
 
-- VST - Virtual Studio Technology SDK from Steinberg
-- Library jsmn
-- Library civetweb
-- Library libmysofa
-- Library libebur1128
-- Library hash-lib
-- Library qwt
-- Library qcustomplot
+- VST - Virtual Studio Technology SDK from Steinberg - folder `<AudYoFlo>/sources/sub-projects/vst3sdk`
+- Library jsmn - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/jsmn`
+- Library civetweb - folder `E:\jvxgit\AudYoFlo\sources\jvxLibraries\third_party\git\civetweb`
+- Library libmysofa - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/mysofa`
+- Library ebur128 - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/ebur128`
+- Library hash-lib - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/hash-lib`
+- Library qwt - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/qwt`
+- Library qcustomplot - folder `<AudYoFlo>/sources/jvxLibraries/third_party/web/qcustomplot`
+- Library speex-dsp - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/speex-dsp`
+- Library eaqual - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/eaqual`
+- Library cminpack - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/cminpack`
+- Library portaudio - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/portaudio`
+- Library fftw - folder `<AudYoFlo>/sources/jvxLibraries/third_party/web/fftw`
 
 ## Building the code generation tools
 
@@ -69,7 +74,7 @@ compiled.bat rt-bt
 
 Building the code generation tools is only necessary if something changed in the fundamentals of the code generation tools. If nothing has changed, the build tools typically will hbe built only once and stay as they are for a longer time.
 
-## Building the main system
+## Preparing the build of the main system
 
 Next, we need to clear the cmake cache and run the main cmake step. We do so by running
 
@@ -78,4 +83,30 @@ compiled.bat cc && compiled.bat rt
 ```
 
 During this step, the downloads of the involved third-party repositories will be done. These steps are required only at the very first time and therefore will not be required anytime later than the very first build.
+
+Once finished successfully, the output in the build console looks as follows:
+
+![grafik](https://user-images.githubusercontent.com/90890203/215441874-7a325f16-ea39-4a26-a9fe-ea89a4d8a4c9.png)
+
+## Building the main system
+
+In the last step, we can open the create Visual studio solution which is located in the build folder:
+
+![grafik](https://user-images.githubusercontent.com/90890203/215442220-47eaef3b-c194-464c-89d5-c1e6fa5b3b65.png)
+
+Once open in Visual studio, we select the ``INSTALL`` target and trigger the build:
+
+![grafik](https://user-images.githubusercontent.com/90890203/215442473-e2a7423d-5282-4c1a-b985-7528db0105a5.png)
+
+The build takes some time and should be all done with the following output after a while:
+
+![grafik](https://user-images.githubusercontent.com/90890203/215447094-41c5ea56-17b5-4897-a30f-4eaca9aa3342.png)
+
+The output from the build are finally located in the folder `<build>/release/runtime` where `<build>` is the build folder as mentioned before.
+
+![grafik](https://user-images.githubusercontent.com/90890203/215447329-1829ce13-2b2f-4de7-aed1-6b55f2568b29.png)
+
+
+
+
 
