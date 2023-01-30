@@ -77,4 +77,5 @@ Next, we need to clear the cmake cache and run the main cmake step. We do so by 
 compiled.bat cc && compiled.bat rt
 ```
 
+During this step, the downloads of the involved third-party repositories will be done. These steps are required only at the very first time and therefore will not be required anytime later than the very first build.
 
