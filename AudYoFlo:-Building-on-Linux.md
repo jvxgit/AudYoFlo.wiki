@@ -146,6 +146,41 @@ at first followed by triggering the build in Visual Studio Code,
 
 ![Bildschirmfoto vom 2023-02-02 14-27-04](https://user-images.githubusercontent.com/90890203/216337647-9b097bd7-ccec-4df5-8fc4-95bee3d0aadd.png)
 
+When using Visual Studio Code as the debugging environment, a lauch file must be created. The content in that case looks as follows:
+
+```
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "(gdb) Starten",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/../build/release/runtime/bin/jvxMixMatrix",
+            "args": ["--jvxdir", "jvxComponents", "--config", "jvxMixMatrix.jvx", "--textlog", "--verbose_dll", "--textloglev",  "10"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/../build/release/runtime",
+            "environment": [
+                {
+                    "name": "LD_LIBRARY_PATH",
+                    "value": "./bin/:/home/hauke/develop/install/Qt5.13.2/5.13.2/gcc_64/lib:$LD_LIBRARY_PATH"}],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Automatische Strukturierung und Einrückung für \"gdb\" aktivieren",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
+```
+
 
 
 
