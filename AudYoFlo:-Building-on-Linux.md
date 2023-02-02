@@ -71,10 +71,8 @@ The process to build the SDK is identical to that described for Windows:
 
 ![Bildschirmfoto vom 2023-02-02 11-58-33](https://user-images.githubusercontent.com/90890203/216306875-5d47a7c1-c2ec-4b48-a876-1b9a7b06a37b.png)
 
-The SDK consists of the folders as follows:
-
-![Bildschirmfoto vom 2023-02-02 11-58-33](https://user-images.githubusercontent.com/90890203/216307366-783c7b2d-549e-48d2-8d94-60d86d683629.png)
+The SDK consists of the folders as described for MS Windows. A tool folder, however, is not part of the SDK since it is assumed that the required tools (flex, bison, m4) are installed on the development PC locally.
 
 
-
+![Bildschirmfoto vom 2023-02-02 12-02-04](https://user-images.githubusercontent.com/90890203/216307575-26482ddf-51e6-4d87-9a6e-c99fd9226bff.png)
 
