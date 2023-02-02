@@ -58,6 +58,16 @@ Finally, all build outputs have been created:
 
 ![Bildschirmfoto vom 2023-02-02 11-51-06](https://user-images.githubusercontent.com/90890203/216305254-b26cd2ae-4c75-4389-8fc1-926ec3c73047.png)
 
+# Building the SDK
+
+The process to build the SDK is identical to that described for Windows:
+
+```
+```
+
+![Bildschirmfoto vom 2023-02-02 11-53-22](https://user-images.githubusercontent.com/90890203/216305627-50374baf-bfad-4136-8815-0117e6e498f4.png)
+
+
 
 
 
