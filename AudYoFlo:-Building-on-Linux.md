@@ -180,6 +180,14 @@ When using Visual Studio Code as the debugging environment, a lauch file must be
     ]
 }
 ```
+The ``settings.json`` file contains all information to specify
+
+1) the executable in entry ``program``,
+2) the arguments in entry ``args``,
+3) the LD_LIBRARY_PATH settings in entry ``environment``.
+
+The ``compiled.sh``, the ``settings.json`` and ``launch.json`` can be found in the ``build-scripts`` folder of the AudYoFlo repository.
+
 
 
 
