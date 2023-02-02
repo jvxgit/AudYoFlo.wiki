@@ -1,0 +1,49 @@
+Building in Linux is all console based. Some prerequisites are required which can be installed by the following command:
+
+```
+sudo apt-get install build-essential libgl1-mesa-dev libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype6-dev freeglut3-dev libxmu-dev flex bison cmake portaudio19-dev libsndfile1-dev libfftw3-3 libfftw3-dev alsa-utils libasound2-dev octave liboctave-dev libboost-dev libeigen3-dev libopencv-dev python-opencv libpcap-dev ninja-build
+
+```
+Once this is done we can checkout the AudYoFlo repository. At first, however, we create a folder where we will locate the project.
+
+```
+mkdir ayf
+cd ayf
+git clone https://github.com/jvxgit/AudYoFlo.git
+```
+![grafik](https://user-images.githubusercontent.com/90890203/216299567-2cbb2c5f-4fa0-4b85-a0ba-b3af3410badb.png)
+
+# Preparing the Build
+At first, we need to create an out-of-sources build folder:
+
+```
+mkdir build
+cp AudYoFlo/build-scripts/linux/debug/rt-sdk/compiled.sh build
+```
+
+The compile script must afterwards be edited:
+
+# Running the Build
+Once all adaptations have been done, the script can be run to build the code generation tools at first (refer to the introduction for a Windows system).
+
+```
+cd build
+./compiled.sh rt-bt
+```
+
+![Bildschirmfoto vom 2023-02-02 11-33-10](https://user-images.githubusercontent.com/90890203/216301258-1f3f8497-cadf-405b-8936-2068b99d1e63.png)
+
+![Bildschirmfoto vom 2023-02-02 11-35-21](https://user-images.githubusercontent.com/90890203/216301721-f676e8bf-9139-4443-a78d-4ad7b37495bb.png)
+
+Now, we compile the remainder of the system:
+
+```
+./compiled.sh cc && ./compiled.sh rt
+```
+![Bildschirmfoto vom 2023-02-02 11-39-20](https://user-images.githubusercontent.com/90890203/216302614-29e7fd55-e219-47f6-904f-2f46c4af2cca.png)
+
+
+
+
+
+
