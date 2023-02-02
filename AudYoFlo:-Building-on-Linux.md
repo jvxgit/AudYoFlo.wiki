@@ -76,3 +76,12 @@ The SDK consists of the folders as described for MS Windows. A tool folder, howe
 
 ![Bildschirmfoto vom 2023-02-02 12-02-04](https://user-images.githubusercontent.com/90890203/216307575-26482ddf-51e6-4d87-9a6e-c99fd9226bff.png)
 
+# Working from within Visual Studio Code
+
+Building the system is fully based on standard console tools in Linux. However, for editing and debugging, the use of Visual Studio Code is a good approach. After installing VS code, we need to open the ``AudYoFlo`` folder as the working space:
+
+
+
+
+
+
