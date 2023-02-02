@@ -134,11 +134,18 @@ The shown option can be easily introduced in file ``settings.json`` which define
 }
 ```
 
+If the code shall be compiled in VS code, it is a good idea to clean the cache and the previous build artefacts from the ``build`` folder by running 
 
+```
+./compiled.sh clean
+```
 
-The output shows
+![Bildschirmfoto vom 2023-02-02 14-25-49](https://user-images.githubusercontent.com/90890203/216337255-255555d2-3087-42e8-8786-fdd2a2008f1b.png)
 
-When in Visual Studio Code, we need to setup the cmake settings. This is done in file ``settings.json``. 
+at first followed by triggering the build in Visual Studio Code,
+
+![Bildschirmfoto vom 2023-02-02 14-27-04](https://user-images.githubusercontent.com/90890203/216337647-9b097bd7-ccec-4df5-8fc4-95bee3d0aadd.png)
+
 
 
 
