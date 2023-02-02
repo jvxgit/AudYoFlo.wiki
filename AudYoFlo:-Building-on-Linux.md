@@ -53,7 +53,10 @@ Now, we compile the remainder of the system:
 ```
 ![Bildschirmfoto vom 2023-02-02 11-39-20](https://user-images.githubusercontent.com/90890203/216302614-29e7fd55-e219-47f6-904f-2f46c4af2cca.png)
 
+Finally, all build outputs have been created:
 
+
+![Bildschirmfoto vom 2023-02-02 11-51-06](https://user-images.githubusercontent.com/90890203/216305254-b26cd2ae-4c75-4389-8fc1-926ec3c73047.png)
 
 
 
