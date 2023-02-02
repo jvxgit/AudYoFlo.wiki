@@ -30,7 +30,9 @@ mkdir build
 cp AudYoFlo/build-scripts/linux/debug/rt-sdk/compiled.sh build
 ```
 
-The compile script must afterwards be edited:
+The compile script must afterwards be edited. In particular, we need to add a reference to the location where we installed before:
+
+![Bildschirmfoto vom 2023-02-02 11-50-15](https://user-images.githubusercontent.com/90890203/216304958-bf40b8b7-8291-4c5c-b192-334f0a0649af.png)
 
 # Running the Build
 Once all adaptations have been done, the script can be run to build the code generation tools at first (refer to the introduction for a Windows system).
