@@ -1,4 +1,5 @@
-Building in Linux is all console based. Some prerequisites are required which can be installed by the following command:
+Building in Linux is all console based. Note that more details about the build of the AudYoFlo enviroment are listed at [[]].
+Some prerequisites are required which can be installed by the following command:
 
 ```
 sudo apt-get install build-essential libgl1-mesa-dev libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype6-dev freeglut3-dev libxmu-dev flex bison cmake portaudio19-dev libsndfile1-dev libfftw3-3 libfftw3-dev alsa-utils libasound2-dev octave liboctave-dev libboost-dev libeigen3-dev libopencv-dev python-opencv libpcap-dev ninja-build
