@@ -80,6 +80,21 @@ The SDK consists of the folders as described for MS Windows. A tool folder, howe
 
 Building the system is fully based on standard console tools in Linux. However, for editing and debugging, the use of Visual Studio Code is a good approach. After installing VS code, we need to open the ``AudYoFlo`` folder as the working space:
 
+![Bildschirmfoto vom 2023-02-02 14-13-24](https://user-images.githubusercontent.com/90890203/216334520-ecc5a163-7c6f-48c4-b286-bc64769733a4.png)
+
+The folder is detected as the root of a cmake project due to the ``CMakeLists.txt`` file. However, some of the options must be configured according to the desired feature set. In order to find out what options are available, the ``compiled.sh`` script can be triggered to output the currently chosen definitions by running 
+
+```
+./compiled.sh show
+```
+The output shows the options when running cmake on the console using the compile script. 
+
+
+The shown option can be 
+
+The output shows
+
+When in Visual Studio Code, we need to setup the cmake settings. This is done in file ``settings.json``. 
 
 
 
