@@ -6,6 +6,13 @@ Some prerequisites are required which can be installed by the following command:
 sudo apt-get install build-essential libgl1-mesa-dev libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype6-dev freeglut3-dev libxmu-dev flex bison cmake portaudio19-dev libsndfile1-dev libfftw3-3 libfftw3-dev alsa-utils libasound2-dev octave liboctave-dev libboost-dev libeigen3-dev libopencv-dev python-opencv libpcap-dev ninja-build
 
 ```
+
+Also, QT, version 5, must be configured and installed. In the case of the example system. QT is located at 
+
+```
+/home/hauke/develop/install/Qt5.13.2/5.13.2/gcc_64
+```
+
 Once this is done we can checkout the AudYoFlo repository. At first, however, we create a folder where we will locate the project.
 
 ```
