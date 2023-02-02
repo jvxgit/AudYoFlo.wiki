@@ -1,4 +1,5 @@
 Building in Linux is all console based. Note that more details about the build of the AudYoFlo enviroment are listed at [[AudYoFlo: Building on MS Windows Visual Studio]].
+
 Some prerequisites are required which can be installed by the following command:
 
 ```
