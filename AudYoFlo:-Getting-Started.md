@@ -12,3 +12,5 @@ In the following, the build processes for AudYoFlo are briefly described for the
 
 [[ AudYoFlo: Building for Cross Compile Yocto ]]
 
+[[ AudYoFlo: Building for Webbrowser/Webassembly ]]
+
