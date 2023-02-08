@@ -6,4 +6,6 @@ This Wiki is the main resource for information about AudYoFlo.
 
 [[ AudYoFlo: Behavioral Specifications ]]
 
+[[ AudYoFlo: Dedicated Classes ]]
+
 
