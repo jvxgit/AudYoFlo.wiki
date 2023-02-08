@@ -4,3 +4,6 @@ This Wiki is the main resource for information about AudYoFlo.
 
 [[ AudYoFlo: Getting Started ]]
 
+[[ AudYoFlo: Behavioral Specifications ]]
+
+
