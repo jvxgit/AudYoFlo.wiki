@@ -61,3 +61,5 @@ jvxErrorType IjvxdataConnections::trigger_process_test_all(jvxSize* numTested);
 If called for one chain test request in the beginning, new trigger requests may be invoked by calling `add_process_test` from any of the involved components to be stored in the queue. The additional requests will execute if the previous test is complete until there is no test request left.
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217584863-ed4dc7cd-a5c4-4b63-8f6a-27fdd7f90435.png)
+
+Note that if test requests are collected during a test run, mutiple pending entries will be cancelled out. This limits the number of test runs and also reduces the risk of endless loops on test. Nevertheless, endless loops may be created by this dependency if chains are mutually dependent.
