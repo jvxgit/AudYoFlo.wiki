@@ -189,7 +189,7 @@ memcpy(bufsOut [1], bufsProcessed[1], szBytes);
 
 In that code extract, the buffer coming from the device in the outer chain are passed as buffers ptrIn, and the output data is forwarded via the ptrOut buffers.
 
-#### Deallocating the chain
+## Deallocating the chain
 
 The chain is deallocated by calling the opposite functions from the allocation in reverse order,
 
@@ -229,15 +229,15 @@ assert(resL == JVX_NO_ERROR);
 
 and implements the micro connection operations as well as the micro connection removal and the return of the involved inner node.
 
-#### Final hint
+## Final hint
 
 Note that the execution of the creation and deallocation of the chain typically happens in the main thread whereas the actual usage occurs in the processing thread if the chain is involved on-the-fly. A good approach is to establish the chain at first and then attach a hook within the processing function before or after data processing.
 
-### 2) The integrative approach
+# The integrative approach
 
 The integrative approach is not as flexible as the simple approach but it is suited to direct audio data to compontents in a really efficient way. The reduced flexibility is obvious by the constraint that the involved component can not be changed while processing is active - the connection is more integral.
 
-#### Allocation of micro connection
+## Allocation of micro connection
 
 The allocation of the micro connection happens early in live-time of the using component, e.g., within the activate function.
 
@@ -384,7 +384,7 @@ delete theMicroConnection;
 theMicroConnection = nullptr;
 ```
 
-### 3) Micro Connection API listing - Class HjvxMicroConnection
+# Micro Connection API listing - Class HjvxMicroConnection
 
 ```plaintext
 HjvxMicroConnection::HjvxMicroConnection(
@@ -394,7 +394,7 @@ HjvxMicroConnection::HjvxMicroConnection(
 	jvxComponentType tpComp, const char* descrComp, IjvxObject* templ);
 ```
 
-#### Function to activate connection of a single component.
+## Function to activate connection of a single component.
 
 ```plaintext
 jvxErrorType 
@@ -432,7 +432,7 @@ HjvxMicroConnection::activate_connection(
 	)
 ```
 
-#### Function to activate connection multiple components
+## Function to activate connection multiple components
 
 ```plaintext
 jvxErrorType
@@ -472,9 +472,9 @@ HjvxMicroConnection::activate_connection(
 	jvxSize idProcDepends)
 ```
 
-### 4) Other involed classes:
+# Other involed classes:
 
-#### Interface `HjvxMicroConnection_hooks_simple`
+## Interface `HjvxMicroConnection_hooks_simple`
 
 ```plaintext
 jvx_interface HjvxMicroConnection_hooks_simple
