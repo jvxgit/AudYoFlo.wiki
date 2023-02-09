@@ -85,3 +85,17 @@ if (pExt)
    }
 }
 ```
+
+## Involved Microconnection
+
+The fixed subchain internally involves an instance of type ``HjvxMicroConnection``. The micro connection is configured to be operated as type 
+```
+jvxConnectionType::JVX_MICROCONNECTION_ENGAGE
+```
+
+with the interface references passed in the connect function set to ``this`` in the class ``CayfAuNFixedConnection``.
+As such, the inplace arguments play no role. For more details, refer to the section on the micro connection.
+
+
+
+
