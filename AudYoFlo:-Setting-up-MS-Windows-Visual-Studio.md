@@ -22,3 +22,7 @@ https://git-scm.com/downloads
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217785045-9f6e0b38-190b-458d-9f4b-27476f2d0e23.png)
 
+https://download.qt.io/official_releases/qt/5.15/5.15.8/single/
+
+![grafik](https://user-images.githubusercontent.com/90890203/217894366-acb72d2d-18e9-4a37-b933-f7568f1bd002.png)
+
