@@ -28,6 +28,8 @@ https://download.qt.io/official_releases/qt/5.15/5.15.8/single/
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218080680-0f814c7d-6e21-4b77-8221-1558849b1bf6.png)
 
+![grafik](https://user-images.githubusercontent.com/90890203/218082650-8196c25d-3f09-4552-b66d-b039963194f1.png)
+
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218082550-c7cbd4c9-3504-4bae-8cd3-07b54111d23f.png)
 
