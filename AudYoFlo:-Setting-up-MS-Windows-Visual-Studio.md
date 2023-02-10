@@ -39,4 +39,8 @@ https://download.qt.io/official_releases/qt/5.15/5.15.8/single/
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218083346-87310f84-4523-4c5e-bd17-0e19df641db2.png)
 
+configure.bat -debug-and-release -opensource -nomake tests -nomake examples -confirm-license
+
 ![grafik](https://user-images.githubusercontent.com/90890203/218087141-d79ff777-16ac-410d-a803-527cd878c28a.png)
+
+nmake
