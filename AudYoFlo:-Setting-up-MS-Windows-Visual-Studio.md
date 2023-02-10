@@ -47,4 +47,5 @@ nmake && nmake install
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218141543-b25dea33-30ab-4bb2-af1f-f399e8fe43e8.png)
 
+![grafik](https://user-images.githubusercontent.com/90890203/218141855-6171b4a3-abc0-41b4-bebc-e608cce011e2.png)
 
