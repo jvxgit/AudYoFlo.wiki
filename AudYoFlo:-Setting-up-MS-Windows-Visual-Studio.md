@@ -43,4 +43,8 @@ configure.bat -debug-and-release -opensource -nomake tests -nomake examples -con
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218087141-d79ff777-16ac-410d-a803-527cd878c28a.png)
 
-nmake
+nmake && nmake install
+
+![grafik](https://user-images.githubusercontent.com/90890203/218141543-b25dea33-30ab-4bb2-af1f-f399e8fe43e8.png)
+
+
