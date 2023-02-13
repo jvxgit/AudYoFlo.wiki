@@ -61,3 +61,7 @@ https://github.com/jvxgit/AudYoFlo.git
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218317062-93053717-f659-44e9-b11f-3c9f79978ea9.png)
 
+https://www.python.org/ftp/python/2.7.15/
+
+![grafik](https://user-images.githubusercontent.com/90890203/218398590-9049e303-eb22-4ba0-9a43-4b8f0531ec20.png)
+
