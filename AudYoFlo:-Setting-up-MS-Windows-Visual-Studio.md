@@ -66,3 +66,6 @@ https://www.python.org/ftp/python/2.7.15/
 ![grafik](https://user-images.githubusercontent.com/90890203/218398590-9049e303-eb22-4ba0-9a43-4b8f0531ec20.png)
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218398698-b4eeb944-5b3e-4569-825e-9db307905cbd.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/218399688-1a431564-82d9-4e02-b19e-294cd580e7e0.png)
+
