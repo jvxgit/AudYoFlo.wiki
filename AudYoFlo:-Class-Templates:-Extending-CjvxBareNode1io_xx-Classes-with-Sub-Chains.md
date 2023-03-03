@@ -42,9 +42,7 @@ Principally, the sub chaining simplfies interacting from the outside: From the h
 
 ## Creating a class for the Integrating Component
 
-In order to create the "integrating component", a new class must be implemented on the basis of the base class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` or CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >`. This class is located in the library `ayf-node-connections` and is a template implementation. In order to realize the component, the template must be setup according to the needs, e.g., by deriving from the class `CjvxBareNode1io_rearrange` or the class `CjvxBareNode1io_zerocopy` to select the appropriate processing principle.
-
-In order to realize a fixed connection and to derive from the `CjvxBareNode1io_rearrange` base class, the new class requires to include the header files
+In order to create the "integrating component", a new class must be implemented on the basis of the base class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` or `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >`. In the following we will run the template `CayfAuNFixedConnection` on the class `CjvxBareNode1io_rearrange`. However, the mechanism also works with class `CjvxBareNode1io_zerocopy` due to the parameterization as a template.
 
 ```plaintext
 #include "CjvxAuNSubChain.h"
