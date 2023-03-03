@@ -89,3 +89,24 @@ if (pExt)
 # The Flexible Connection Sub Chain
 
 When implementing
+
+# Options for Functionality Extensions - Hooks
+
+## Connection State Switch Hooks
+
+The class which is derived from the class template may provide callbacks related to the `IayfConnectionStateSwitchNode` interface:
+
+```
+JVX_INTERFACE IayfConnectionStateSwitchNode
+{
+	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, IjvxNode* node, const char* moduleName, IjvxObject* theOwner = nullptr) = 0;
+	virtual jvxErrorType componentsAboutToConnect() = 0;
+	virtual jvxErrorType runTestChainComplete(jvxErrorType lastResult, IjvxNode* node, const char* moduleName, jvxSize uniqueId) = 0;
+};
+```
+
+The member functions are called in the following situations:
+
+1) Function `IayfConnectionStateSwitchNode::runStateSwitch`: This function is called before a component state switch. In the callback, the component must be controlled to change the state. For example, on state switch JVX_STATE_SWITCH_SELECT the componentmust be selected. The caller of the callback does NOT run the select itself unless this function is implemented to return error code `JVX_ERROR_UNSUPPORTED`.
+2) Function `IayfConnectionStateSwitchNode::componentsAboutToConnect`: This function is called right before the chain is setup by connecting the components. At this moment, all components are in state ACTIVE.
+3) Function `IayfConnectionStateSwitchNode::runTestChainComplete`: This function is called on every test run of the micro connection. With every test run the processing parameters may have changed and may yield a specific action for automation. The test should never be run if the components are in state PROCESSING.
