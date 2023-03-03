@@ -38,9 +38,11 @@ Principally, a fixed connection sub chain is fixed, which means that the chain c
 
 ![grafik](https://user-images.githubusercontent.com/90890203/222657846-3b74fe68-dffa-4520-9efe-c1fe5ec7ab7c.png)
 
-From the host point of view, the native chain is rather simple as a device connects to and from a single component only. In the dataflow graph, however, multiple components are involved. And while the outer connection is fixed (device-component-device) the internal connection may be diffferent as long as the changes happen in the state ACTIVE. The fixed connection is denoted as fixed as the inner chain is fixed as soon as processing is started.
+Principally, the sub chaining simplfies interacting from the outside: From the host point of view, a simple chain is established with a device connecting to and from a single component only. In the dataflow graph, however, due to the inner signal processing chain, multiple components are chained and involved. And while the outer connection is fixed (device-component-device-connection) the internal connection may be subject to change (as long as the changes happen in the state ACTIVE). 
 
-In order to create the "Integrating Component", a new class must be implemented on the basis of the base class `CayfAuNSubChain.` This class is located in the library `ayf-node-connections` and is a template implementation. In order to realize the component, the template must be setup according to the needs, e.g., by deriving from the class `CjvxBareNode1io_rearrange` or the class `CjvxBareNode1io_zerocopy` to select the appropriate processing principle.
+## Creating a class for the Integrating Component
+
+In order to create the "integrating component", a new class must be implemented on the basis of the base class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` or CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >`. This class is located in the library `ayf-node-connections` and is a template implementation. In order to realize the component, the template must be setup according to the needs, e.g., by deriving from the class `CjvxBareNode1io_rearrange` or the class `CjvxBareNode1io_zerocopy` to select the appropriate processing principle.
 
 In order to realize a fixed connection and to derive from the `CjvxBareNode1io_rearrange` base class, the new class requires to include the header files
 
