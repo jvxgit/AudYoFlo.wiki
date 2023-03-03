@@ -2,9 +2,35 @@ Often, a component may involve another components functionality. This procedure 
 
 ![grafik](https://user-images.githubusercontent.com/90890203/222656823-95b15074-bd3c-4328-a249-68dca3832db3.png)
 
-This text is about how to realize the "Integrating Component" in the Figure and how to specify the integrated components, "Component 1", "Component 2" and "Component 3". The idea to combine components within another component, a component chain nesting, is of particular interest when using complex data flows in the AudYoFlo system as well as in another environment such as, e.g., a VST host.
+This section of the documantation describes how to realize the "integrating component" in the Figure and how to specify the "integrated components", "Component 1", "Component 2" and "Component 3". The idea to combine components within another component, a component chain nesting, is of particular interest when using complex data flows in the AudYoFlo system as well as using functions in another environment such as, e.g., a VST host.
 
-There are two options how to integrate the sub chain of components: it may be realized as a fixed connection or as a flexible connection. The fixed connection is the more efficient approach to integrate the chained components whereas the flexible connection is more flexible since the inner chain can be established and deallocated while the component is already running. Therefore, it demands a little more computationally effort as memory buffers must be copied.
+There are two options how to integrate the sub chain of components: the integration may be realized as a **fixed ** connection or as a **flexible ** connection. The fixed connection is the more efficient approach to integrate the chained components since it does not lead to any computational overhead. In contrast ti this, the flexible connection is the more flexible approach: the inner chain of the integrated components can be established and deallocated while the component is already running. On the other hand, the flexibility comes to the price of a little more computationally complexity as memory buffers of the signal must be copied on the input and the output side.
+
+Both implementations of the connection are located in the library `sources/jvxLibraries/ayf-node-connections`. In order to use it, the include directories
+
+```
+${JVX_SUBPRODUCT_LIBS_INCLUDE_PATH}/ayf-node-connections/include
+${JVX_SUBPRODUCT_BINARY_INCLUDE_PATH}/ayf-node-connections/generated
+```
+
+must be be added in the `CMakeLists.txt` file. The functionality is mainly in the header files as both classes are template classes. However, part of it is also pre-compiled and must therefore be linked as a library by adding
+
+```
+ayf-node-connections_static
+```
+
+to the `LOCAL_LIBS` variable in the `CMakeLists.txt` file.
+
+The header are include by means of the specifications
+```
+#include "CayfAuNFixedConnection.h"
+```
+
+or
+
+```
+#include "CayfAuNFlexibleConnection.h"
+```
 
 # The Fixed Connection Sub Chain
 
