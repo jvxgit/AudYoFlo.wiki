@@ -88,11 +88,11 @@ Alternative to the specification of the integrated component via location, anoth
 
 ```
 jvxErrorType CayfAuNConnection::attach_component_chain(
-			const char* str, IjvxObject* theObj, 
+			const char* moduleName, IjvxObject* theObj, 
                         jvxSize* uniqueId = nullptr) override;
 ```
 
-Here, the argument `theObj` should be a component in ACTIVE state when calling the function.
+Here, the argument `moduleName` is used to identify the integrated component. The actual component is given as pointer `theObj` which should be a component in ACTIVE state when calling the function. A `unique_id` can be returned if the same `moduleName` ist used for different attached components. 
 
 ### Adressing the Integrating Component via Interface Reference
 
