@@ -86,6 +86,37 @@ if (pExt)
 }
 ```
 
+```
+JVX_INTERFACE IjvxPropertyExtenderChainControl
+{
+public:
+	virtual ~IjvxPropertyExtenderChainControl() {};
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_stateswitch_node_handler(IayfConnectionStateSwitchNode* ssCb) = 0;
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
+		const char* str, jvxComponentType tp = JVX_COMPONENT_AUDIO_NODE, 
+		jvxBool activateBeforeAttach = false, jvxSize* uniqueId = nullptr,
+		IjvxReferenceSelector* deciderArg = nullptr) = 0;
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
+		const char* str, IjvxObject* theObj,  
+		jvxSize* uniqueId = nullptr) = 0;
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION detach_component_chain(
+		const char* str, jvxSize uniqueId = JVX_SIZE_UNSELECTED) = 0;
+};
+```
+
+## How to involve the Sub Chain in a new Class
+
+In order to involve the mechanism to engage components is very simple. The following steps are required:
+
+1) Derive your class from `AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange>` or `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange> >`. The leading `CayfAuNSubChain` is always required if you want to specify the involved components via an interface pointer reference.
+2) If you use the variant with the leading `CayfAuNSubChain`, you need to specify the components to be involved BEFORE the first call of the test function is called. A good moment is, e.g., when your class has been selected. The components are involved by calling one of the 
+`attach_component_chain` member functions in the `IjvxPropertyExtenderChainControl` interface.
+3) Then, the components are engaged in the `test_connection_icon` functions within the `AyfConnection::CayfAuNFixedConnection` implementation. If a specific behavior is required such as dynamic component involvement, you can redefine the implementation of the `test_connection_icon` function.
+
 # The Flexible Connection Sub Chain
 
 When implementing
