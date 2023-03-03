@@ -42,7 +42,7 @@ Principally, the sub chaining simplfies interacting from the outside: From the h
 
 ## Creating a class for the Integrating Component
 
-In order to create the "integrating component", a new class must be implemented on the basis of the base class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` or `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >`. In the following we will run the template `CayfAuNFixedConnection` on the class `CjvxBareNode1io_rearrange`. However, the mechanism also works with class `CjvxBareNode1io_zerocopy` due to the parameterization as a template.
+In order to create the "integrating component", a new class must be implemented on the basis of the base class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` or `AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange>`. In the following we will run the template `CayfAuNFixedConnection` on the class `CjvxBareNode1io_rearrange`. However, the mechanism also works with class `CjvxBareNode1io_zerocopy` due to the parameterization as a template.
 
 ```plaintext
 #include "CjvxAuNSubChain.h"
@@ -66,16 +66,16 @@ In the configuration phase - that is before the chain is connected -, the compon
 
 ```plaintext
 jvxErrorType CayfAuNConnection::attach_component_chain( 
-    const char* str, jvxComponentType tp, 
+    const char* moduleName, jvxComponentType tp, 
     jvxBool activateBeforeAttach, jvxSize* uniqueId = nullptr) override;
 ```
 
-which is hence part of the base class we derived from. In the call of the member function, the name of the component module is specified in parameter `str` and the type in `tp` if another component in the component grid of the host environment (Type, SlotId, SubSlotId). 
+which is hence part of the base class we derived from. In the call of the member function, the name of the component module is specified in parameter `moduleName` and the type in `tp` if another component in the component grid of the host environment (Type, SlotId, SubSlotId). 
 
-This call at this point only provides the description of the component to be integrated. The concatenation will be active later as we will see later. However, when the component is integrated, it may be addressed can be already in state ACTIVE or it may also be activated when being integrated. 
-With the parameter `activateBeforeAttach` set to false we can prevbent that the component is activate. A unique id may be returned in case mulitple components from the same module are involved.
+This call at this point only provides the description of the component to be integrated. The concatenation will be active later as we will see in the following. However, when the component is integrated, it may already be in state ACTIVE or it may also be activated when being integrated. 
+With the parameter `activateBeforeAttach` set to false we can prevent that the component is activated. A unique id may be returned in case mulitple components from the same module are involved.
 
-The call to attach the components may be called from within the new component but may also happen from the outside app via the property `/iface/ex_interface` which can be adressed through the property interface, e.g.,
+The call to attach the components may be called from within the new component. In this case, it is sufficient to derive our class from base class `AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange>`. If it is desired that the components shall be specified from outside our integrating component, there is an additional property `/iface/ex_interface` which can be adressed through the property interface, e.g.,
 
 ```plaintext
 IjvxPropertyExtender* pExt = nullptr; 
@@ -96,7 +96,11 @@ if (pExt)
 }
 ```
 
-The four involved components are linked in a chain in the order as specified. The specification of the involved components typically must be performed in the state SELECTED. The inverse to the specification of the components is done on unselect and can be realized as follows:
+This option can be activated by using the class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` as the base class.
+
+## Linkage of the Integrated Components
+
+The four involved components in this example are linked in a linear chain in the order as specified. The specification of the involved components typically must be performed in the state SELECTED. The inverse to the specification of the components is done on unselect and can be realized as follows:
 
 ```plaintext
 IjvxPropertyExtender* pExt = nullptr;
