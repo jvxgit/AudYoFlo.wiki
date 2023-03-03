@@ -2,7 +2,7 @@ Often, a component may involve another components functionality. This procedure 
 
 ![grafik](https://user-images.githubusercontent.com/90890203/222656823-95b15074-bd3c-4328-a249-68dca3832db3.png)
 
-This section of the documantation describes how to realize the "integrating component" in the Figure and how to specify the "integrated components", "Component 1", "Component 2" and "Component 3". The idea to combine components within another component, a component chain nesting, is of particular interest when using complex data flows in the AudYoFlo system as well as using functions in another environment such as, e.g., a VST host.
+This section of the documentation describes how to realize the "integrating component" in the Figure and how to specify the "integrated components", "Component 1", "Component 2" and "Component 3". The idea to combine components within another component, a component chain nesting, is of particular interest when using complex data flows in the AudYoFlo system as well as using functions in another environment such as, e.g., a VST host.
 
 There are two options how to integrate the sub chain of components: the integration may be realized as a **fixed ** connection or as a **flexible ** connection. The fixed connection is the more efficient approach to integrate the chained components since it does not lead to any computational overhead. In contrast ti this, the flexible connection is the more flexible approach: the inner chain of the integrated components can be established and deallocated while the component is already running. On the other hand, the flexibility comes to the price of a little more computationally complexity as memory buffers of the signal must be copied on the input and the output side.
 
@@ -34,7 +34,7 @@ or
 
 # The Fixed Connection Sub Chain
 
-In this section, the use of a fixed connection sub chain will be explained. A fixed connection sub chain must be setup in ACTIVE state and will be operated when in state PROCESSING just as efficiently as a native chain in the AudYoFlo system. Indeed, from the dataflow graph principle, the fixed connection is identical to a native chain as shown in the following Figure:
+Principally, a fixed connection sub chain is fixed, which means that the chain can not be disengaged or re-engaged while the integrating component is in processing state. It can, however, be reconfigured if the component is not processing. Hence, the integrating component must be setup for integrated components in ACTIVE state and will be operated for data processing when in state PROCESSING. In terms of signal processing complexity, the fixed connection acts as efficiently as a native chain in the AudYoFlo system. Indeed, from the dataflow graph principle, the fixed connection is identical to a native chain as shown in the following Figure:
 
 ![grafik](https://user-images.githubusercontent.com/90890203/222657846-3b74fe68-dffa-4520-9efe-c1fe5ec7ab7c.png)
 
