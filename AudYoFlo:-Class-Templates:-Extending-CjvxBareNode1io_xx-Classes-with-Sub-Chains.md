@@ -70,12 +70,18 @@ In the configuration phase - that is before the chain is connected -, the compon
 jvxErrorType CayfAuNConnection::attach_component_chain( 
     const char* moduleName, jvxComponentType tp, 
     jvxBool activateBeforeAttach, jvxSize* uniqueId = nullptr) override;
+
+jvxErrorType CayfAuNConnection::attach_component_chain(
+			const char* str, jvxComponentType tp, jvxBool activateBeforeAttach = false,
+			jvxSize* uniqueId = nullptr, IjvxReferenceSelector* deciderArg = nullptr) override;
 ```
 
 which is hence part of the base class we derived from. In the call of the member function, the name of the component module is specified in parameter `moduleName` and the type in `tp` if another component in the component grid of the host environment (Type, SlotId, SubSlotId). 
 
 This call at this point only provides the description of the component to be integrated. The concatenation will be active later as we will see in the following. However, when the component is integrated, it may already be in state ACTIVE or it may also be activated when being integrated. 
-With the parameter `activateBeforeAttach` set to false we can prevent that the component is activated. A unique id may be returned in case mulitple components from the same module are involved.
+With the parameter `activateBeforeAttach` set to ``true` the next slot for component of type `tp` will be activated and integrated in the context of the grid location of all components. If `activateBeforeAttached` is false, the additional argument `deciderArg` can be provided to decide which component is integrated. For example, the first component which is not connected can be selected.
+
+A unique id can be returned in case mulitple components from the same module are involved. This unique id is required to detach the integrated components lateron.
 
 ### Specifying the Integrated Components by Pointer Reference
 
