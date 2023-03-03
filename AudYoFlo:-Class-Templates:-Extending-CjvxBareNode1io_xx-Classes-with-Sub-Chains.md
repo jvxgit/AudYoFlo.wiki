@@ -4,7 +4,7 @@ Often, a component may involve another components functionality. This procedure 
 
 This section of the documentation describes how to realize the "integrating component" in the Figure and how to specify the "integrated components", "Component 1", "Component 2" and "Component 3". The idea to combine components within another component, a component chain nesting, is of particular interest when using complex data flows in the AudYoFlo system as well as using functions in another environment such as, e.g., a VST host.
 
-There are two options how to integrate the sub chain of components: the integration may be realized as a **fixed ** connection or as a **flexible ** connection. The fixed connection is the more efficient approach to integrate the chained components since it does not lead to any computational overhead. In contrast ti this, the flexible connection is the more flexible approach: the inner chain of the integrated components can be established and deallocated while the component is already running. On the other hand, the flexibility comes to the price of a little more computationally complexity as memory buffers of the signal must be copied on the input and the output side.
+There are two options how to integrate the sub chain of components: the integration may be realized as a **fixed** connection or as a **flexible** connection. The fixed connection is the more efficient approach to integrate the chained components since it does not lead to any computational overhead. In contrast ti this, the flexible connection is the more flexible approach: the inner chain of the integrated components can be established and deallocated while the component is already running. On the other hand, the flexibility comes to the price of a little more computationally complexity as memory buffers of the signal must be copied on the input and the output side.
 
 Both implementations of the connection are located in the library `sources/jvxLibraries/ayf-node-connections`. In order to use it, the include directories
 
@@ -62,6 +62,8 @@ class CayfAuNMyNewClass :
 
 This class can be realized with all hints and tricks as described in the documentation for the base class `CjvxBareNode1io_rearrange`. However, the sub chain may be involved as desired when processing is performed. 
 
+### Specifying the Integrated Components by Location
+
 In the configuration phase - that is before the chain is connected -, the components to be integrated can be specified by calling the member function
 
 ```plaintext
@@ -74,6 +76,20 @@ which is hence part of the base class we derived from. In the call of the member
 
 This call at this point only provides the description of the component to be integrated. The concatenation will be active later as we will see in the following. However, when the component is integrated, it may already be in state ACTIVE or it may also be activated when being integrated. 
 With the parameter `activateBeforeAttach` set to false we can prevent that the component is activated. A unique id may be returned in case mulitple components from the same module are involved.
+
+### Specifying the Integrated Components by Pointer Reference
+
+Alternative to the specification of the integrated component via location, another member function can be used to provide a component by means of a pointer reference in the call
+
+```
+jvxErrorType CayfAuNConnection::attach_component_chain(
+			const char* str, IjvxObject* theObj, 
+                        jvxSize* uniqueId = nullptr) override;
+```
+
+Here, the argument `theObj` should be a component in ACTIVE state when calling the function.
+
+### Adressing the Integrating Component via Interface Reference
 
 The call to attach the components may be called from within the new component. In this case, it is sufficient to derive our class from base class `AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange>`. If it is desired that the components shall be specified from outside our integrating component, there is an additional property `/iface/ex_interface` which can be adressed through the property interface, e.g.,
 
@@ -96,30 +112,7 @@ if (pExt)
 }
 ```
 
-This option can be activated by using the class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` as the base class.
-
-## Linkage of the Integrated Components
-
-The four involved components in this example are linked in a linear chain in the order as specified. The specification of the involved components typically must be performed in the state SELECTED. The inverse to the specification of the components is done on unselect and can be realized as follows:
-
-```plaintext
-IjvxPropertyExtender* pExt = nullptr;
-jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> rPtr(&pExt);
-jvxErrorType resL = propRef->get_property(jvxCallManagerProperties(),
-   rPtr, jPAD("/iface/ex_interface"), jPD(true));
-if (pExt)
-{
-   IjvxPropertyExtenderChainControl* propExtSpec = 
-        castPropIfExtender< IjvxPropertyExtenderChainControl>(pExt);
-   if (propExtSpec)
-   {
-      propExtSpec->detach_component_chain("ayfAuNComponent1", JVX_SIZE_UNSELECTED);
-      propExtSpec->detach_component_chain("ayfAuNComponent2", JVX_SIZE_UNSELECTED);
-      propExtSpec->detach_component_chain("ayfAuNComponent3", JVX_SIZE_UNSELECTED);
-      propExtSpec->detach_component_chain("ayfAuNComponent4", JVX_SIZE_UNSELECTED);
-   }
-}
-```
+The interface `IjvxPropertyExtenderChainControl` is defined as follows:
 
 ```
 JVX_INTERFACE IjvxPropertyExtenderChainControl
@@ -142,6 +135,34 @@ public:
 		const char* str, jvxSize uniqueId = JVX_SIZE_UNSELECTED) = 0;
 };
 ```
+This option can be activated by using the class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` as the base class.
+
+Principally, the specified integrated components are linked in a linear chain in the order as specified. 
+
+## Linkage of the Integrated Components
+
+The inverse to the specification of the components is typically done once the integrating component is not longer linker. This can safely be done in state UNSELECTED and can be realized as follows:
+
+```plaintext
+IjvxPropertyExtender* pExt = nullptr;
+jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> rPtr(&pExt);
+jvxErrorType resL = propRef->get_property(jvxCallManagerProperties(),
+   rPtr, jPAD("/iface/ex_interface"), jPD(true));
+if (pExt)
+{
+   IjvxPropertyExtenderChainControl* propExtSpec = 
+        castPropIfExtender< IjvxPropertyExtenderChainControl>(pExt);
+   if (propExtSpec)
+   {
+      propExtSpec->detach_component_chain("ayfAuNComponent1", JVX_SIZE_UNSELECTED);
+      propExtSpec->detach_component_chain("ayfAuNComponent2", JVX_SIZE_UNSELECTED);
+      propExtSpec->detach_component_chain("ayfAuNComponent3", JVX_SIZE_UNSELECTED);
+      propExtSpec->detach_component_chain("ayfAuNComponent4", JVX_SIZE_UNSELECTED);
+   }
+}
+```
+
+
 
 ## How to involve the Sub Chain in a new Class
 
