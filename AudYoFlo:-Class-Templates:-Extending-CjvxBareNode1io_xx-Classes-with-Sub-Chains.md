@@ -70,12 +70,9 @@ In the configuration phase - that is before the chain is connected -, the compon
 
 ```plaintext
 jvxErrorType CayfAuNConnection::attach_component_chain( 
-    const char* moduleName, jvxComponentType tp, 
-    jvxBool activateBeforeAttach, jvxSize* uniqueId = nullptr) override;
-
-jvxErrorType CayfAuNConnection::attach_component_chain(
-			const char* str, jvxComponentType tp, jvxBool activateBeforeAttach = false,
-			jvxSize* uniqueId = nullptr, IjvxReferenceSelector* deciderArg = nullptr) override;
+    const char* moduleName, jvxComponentType tp,
+    jvxBool activateBeforeAttach = false, jvxSize* uniqueId = nullptr, 
+    IjvxReferenceSelector* deciderArg = nullptr) override;
 ```
 
 which is hence part of the base class we derived from. In the call of the member function, the name of the component module is specified in parameter `moduleName` and the type in `tp` if another component in the component grid of the host environment (Type, SlotId, SubSlotId). 
