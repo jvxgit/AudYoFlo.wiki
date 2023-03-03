@@ -4,7 +4,9 @@ Often, a component may involve another components functionality. This procedure 
 
 This section of the documentation describes how to realize the "integrating component" in the Figure and how to specify the "integrated components", "Component 1", "Component 2" and "Component 3". The idea to combine components within another component, a component chain nesting, is of particular interest when using complex data flows in the AudYoFlo system as well as using functions in another environment such as, e.g., a VST host.
 
-There are two options how to integrate the sub chain of components: the integration may be realized as a **fixed** connection or as a **flexible** connection. The fixed connection is the more efficient approach to integrate the chained components since it does not lead to any computational overhead. In contrast ti this, the flexible connection is the more flexible approach: the inner chain of the integrated components can be established and deallocated while the component is already running. On the other hand, the flexibility comes to the price of a little more computationally complexity as memory buffers of the signal must be copied on the input and the output side.
+There are two options how to integrate the sub chain of components: the integration may be realized as a **fixed** connection or as a **flexible** connection. The fixed connection is the more efficient approach to integrate the chained components since it does not lead to any computational overhead. In contrast to this, the flexible connection is the more flexible approach: the inner chain of the integrated components can be established and deallocated while the component is already running. On the other hand, the flexibility comes to the price of a little more computationally complexity as memory buffers of the signal must be copied on the input and the output side.
+
+# Location of the Library
 
 Both implementations of the connection are located in the library `sources/jvxLibraries/ayf-node-connections`. In order to use it, the include directories
 
