@@ -60,7 +60,9 @@ class CayfAuNMyNewClass :
 }
 ```
 
-This class can be realized with all hints and tricks as described in the documentation for the base class `CjvxBareNode1io_rearrange`. However, the sub chain may be involved as desired when processing is performed. In the configuration phase, the components to be involved may be specified by calling the function call
+This class can be realized with all hints and tricks as described in the documentation for the base class `CjvxBareNode1io_rearrange`. However, the sub chain may be involved as desired when processing is performed. 
+
+In the configuration phase - that is before the chain is connected -, the components to be integrated can be specified by calling the member function
 
 ```plaintext
 jvxErrorType CayfAuNConnection::attach_component_chain( 
@@ -68,7 +70,10 @@ jvxErrorType CayfAuNConnection::attach_component_chain(
     jvxBool activateBeforeAttach, jvxSize* uniqueId = nullptr) override;
 ```
 
-In that call, the name of the component module is specified in parameter `str`, the type in `tp`. The component that may be addressed can be already in state ACTIVE when involved. In that case argument `activateBeforeAttach` may be false. A unique id may be returned in case mulitple components from the same module are involved.
+which is hence part of the base class we derived from. In the call of the member function, the name of the component module is specified in parameter `str` and the type in `tp` if another component in the component grid of the host environment (Type, SlotId, SubSlotId). 
+
+This call at this point only provides the description of the component to be integrated. The concatenation will be active later as we will see later. However, when the component is integrated, it may be addressed can be already in state ACTIVE or it may also be activated when being integrated. 
+With the parameter `activateBeforeAttach` set to false we can prevbent that the component is activate. A unique id may be returned in case mulitple components from the same module are involved.
 
 The call to attach the components may be called from within the new component but may also happen from the outside app via the property `/iface/ex_interface` which can be adressed through the property interface, e.g.,
 
