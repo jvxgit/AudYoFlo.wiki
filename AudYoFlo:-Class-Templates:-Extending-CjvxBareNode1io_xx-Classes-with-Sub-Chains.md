@@ -10,7 +10,7 @@ There are two options how to integrate the sub chain of components: it may be re
 
 In this section, the use of a fixed connection sub chain will be explained. A fixed connection sub chain must be setup in ACTIVE state and will be operated when in state PROCESSING just as efficiently as a native chain in the AudYoFlo system. Indeed, from the dataflow graph principle, the fixed connection is identical to a native chain as shown in the following Figure:
 
-![grafik](uploads/98ace200491b78a774320afcd70e3895/grafik.png)
+![grafik](https://user-images.githubusercontent.com/90890203/222657846-3b74fe68-dffa-4520-9efe-c1fe5ec7ab7c.png)
 
 From the host point of view, the native chain is rather simple as a device connects to and from a single component only. In the dataflow graph, however, multiple components are involved. And while the outer connection is fixed (device-component-device) the internal connection may be diffferent as long as the changes happen in the state ACTIVE. The fixed connection is denoted as fixed as the inner chain is fixed as soon as processing is started.
 
