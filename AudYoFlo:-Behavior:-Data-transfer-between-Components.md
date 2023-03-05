@@ -25,3 +25,11 @@ With this definition, a typical data flow chain is for example defined as follow
 
 There is one connection master with one output connector and one input connector as well as two node components exposing an input and an output connector each. The bridges `Bridge #0`, `Bridge #1` and `Bridge #2` define the data flow from output connector to input connector, and the overall structure of the chain is from the source to the sink.
 
+## Duplex vs. Simplex Signal Processing
+
+One specific constraint in the shown example is that the data flows from the Connection Master component to the Connectin Master component. This is a very useful constraint for **Duplex Signal Processing** of a device that has input as well as output capabilities: Typically, in this case, input and output are handled in a common I/O thread. This is required to guarantee low signal processing delay as well as a deterministic delay in the signal processing chain. Most audio technologies for professional audio follow this approach for Duplex Signal Processing. 
+
+### Simplex Signal Processing
+
+In AudYoFlo, all devices are assumed to support duplex data input and output. Therefore, it is always required that data flows from the same Connection Master source to its sink. If a technology such as a camera only has input capabilities, the device is duplex but has a sink which accepts only 0 channels of data.
+
