@@ -1,0 +1,7 @@
+The main purpose of AudYoFlo is to process data. Principally, it can be used for any kind of digital data, however, the main focus lies on the processing of audio data.
+
+From the software perspective, all data enters the signal processing at a "source" and leaves the signal processing - typically in a modified version - at a "sink". Coming from the audio world where, typically, each soundcard has input (microphone) and output capabilities, the union of "source" and "sink" is represented as a **device**. A typical audio device may be an ASIO compatible soundcard that is operated at a fixed samplerate, with a fixed buffersize and certain input and output channels.
+
+Signal processing in AudYoFlo is defined as the process to transfer the input data towards the output applying certain changes on the way. For the purpose of the modification, **nodes** can be connected from the "source" towards the "sink" to form a signal processing graph. In that processing graph, the connection from the source to the sink is a **signal processing chain**. 
+
+On its way, the data is passed from node to node. In that context, the representation of the data and the placement in memory is very import. Also, the nodes shall not only accept data as provided but should also have the opportunity to influence the format in which the data is handed over to them. Therefore, a mechanism of negotiation between nodes is a key element in the preparation of each data signal processing chain.
