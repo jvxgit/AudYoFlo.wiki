@@ -21,9 +21,11 @@ In the construction of the data processing chains, the data flow graphs are defi
 
 With this definition, a typical data flow chain is for example defined as follows:
 
-![grafik](https://user-images.githubusercontent.com/90890203/222957432-64a6aaea-c953-4eef-98b5-6d9af8d82f40.png)
+![grafik](https://user-images.githubusercontent.com/90890203/222958138-aee51cac-de81-49a2-a2ef-1a2e007866eb.png)
 
 There is one connection master with one output connector and one input connector as well as two node components exposing an input and an output connector each. The bridges `Bridge #0`, `Bridge #1` and `Bridge #2` define the data flow from output connector to input connector, and the overall structure of the chain is from the source to the sink.
+
+Once all connections are established and data processing is started, the data flows as shown by the red line on the right side of the Figure.
 
 ## Duplex vs. Simplex Signal Processing
 
