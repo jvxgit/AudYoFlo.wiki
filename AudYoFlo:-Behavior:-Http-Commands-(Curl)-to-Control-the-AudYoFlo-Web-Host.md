@@ -1,0 +1,16 @@
+So far, this is only a very compact representation of the options you have to control the AudYoFlo Web Host. More details to come soon.
+
+- Command <show(connections)>: curl 127.0.0.1:8000/jvx/host/connections/list
+- Command <show(connections, path)>: curl 127.0.0.1:8000/jvx/host/connections/path
+- ----
+- Command <show(system)>: curl 127.0.0.1:8000/jvx/host/system/status
+- Command <show(system, version)>: curl 127.0.0.1:8000/jvx/host/system/version
+- ----
+- Command <act(audio node, get_property, /allow_overwrite)>: curl 127.0.0.1:8000/jvx/host/components/audio_node/allow_overwrite
+- Command <act(audio node, set_property, /allow_overwrite, yes)>: curl -d "yes" -X PUT 127.0.0.1:8000/jvx/host/components/audio_node/allow_overwrite
+- ----
+- Command <act(sequencer, status)>: curl 127.0.0.1:8000/jvx/host/sequencer/status
+- Command <act(sequencer, start)>: curl -d "" -X POST 127.0.0.1:8000/jvx/host/sequencer/start
+- Command <act(sequencer, stop)>: curl -d "" -X POST 127.0.0.1:8000/jvx/host/sequencer/stop
+- ----
+- Any command as given for <show(system)>: curl -d "show(system)" -X POST 127.0.0.1:8000/jvx/host/commands/
