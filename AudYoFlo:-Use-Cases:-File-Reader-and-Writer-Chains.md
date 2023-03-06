@@ -10,6 +10,10 @@ The typical scenario of a generalized file reader is shown in the following diag
 
 ![grafik](https://user-images.githubusercontent.com/90890203/223051802-83015b94-e7fb-4024-b758-8ba78ca24ef5.png)
 
-The input data is pre-recorded in a file and stored on the harddrive. The required steps are pretty obvious: the data must be read from the file, then converted to a representation that is used in all components and finally mixed to all other data flow processor components. The reading of the file, however, may impose some problems: if the data medium is a USB stick, the read process may take a while. This, unfortunately, will cause a gap in the continuous flow of data samples which then will be audible as a dropout.
+The input data is pre-recorded in a file and stored on the harddrive. The required steps are pretty obvious: the data must be read from the file by the _Reader_, then converted to a representation that is used in all components in the _Converter_ and finally further processed - either immediately played via loudspeaker or mixed to a signal which is forwarded to other data flow processor components. 
+
+The reading of the file, however, may impose some problems: if. e.g., the data storage medium is a USB stick, the read process may take a while. This, unfortunately, may cause a temporary gap in the continuous flow of data samples which then will be audible as a dropout.
+
+
 
 
