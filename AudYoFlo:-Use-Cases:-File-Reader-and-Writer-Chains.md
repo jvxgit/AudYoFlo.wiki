@@ -50,6 +50,8 @@ In the previous figures, there was always a block denoted as the **Converter**. 
 
 In AudYoFlo, the described chain of components can well be organized by the components as shown in the following figure:
 
+![grafik](https://user-images.githubusercontent.com/90890203/223169127-311528f1-e2bf-43bc-8b12-1aa6126e85f5.png)
+
 1) The _Reader_ is realized by a device defined in module `jvxAuTFileReader`. That module provides a technology that exposes multiple devices dynamically which are activated by providing a filename to the technology. 
 2) The _Converter_ is realized by an audio node of type `jvxAuNBitstreamDecoder`. That node receives the byte buffers from the _Reader_ and involves an audio decoder to convert the bytes into audio samples in buffers.
 3) The chain ends with a component from module `jvxAuNForwardBuffer` which realizes the buffer inbetween the reader and the rest of the processing functionality in the application.
