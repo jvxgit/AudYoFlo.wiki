@@ -35,6 +35,8 @@ In the following figure, a buffer is introduced right after the converter to sto
 
 In the diagram, two different threads are shown which are operated in parallel. In case the file read may be blocked by the file i/o, we need to make sure that data is continuously proveded for the audio output. This is shown on the right side and denoted as _thread #2_. In paralellel, the data read process is realized in _thread #1_. If _thread #1_ blocks for a while since the file reading peripherie can not deliver, _thread #2_ continues to output the data from the buffer. And then, if _thread #2_ is no longer blocked, the buffer refill may be operated at a rate faster than the rate at which data is consumed by _thread #2_.
 
+In AudYoFlo, the file reader is typically driven by the output (shown as the speaker) or a mixing functionality that is driven by a soundcard. _Thread #2_ therefore typically is started and administred somewhere outside the file reader involved components.
+
 ## The Converter
 
 In the previous figures, there was always a block denoted as the **Converter**. This block is required to prepare the data to be presented in the format as expected by the following components. Typically, audio data is processed while being available in data format `jvxData`. From the file, typically other format representations are read:
