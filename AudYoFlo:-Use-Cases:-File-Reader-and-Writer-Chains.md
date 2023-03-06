@@ -41,7 +41,10 @@ In AudYoFlo, the file reader is typically driven by the output (shown as the spe
 
 In the previous figures, there was always a block denoted as the **Converter**. This block is required to prepare the data to be presented in the format as expected by the following components. Typically, audio data is processed while being available in data format `jvxData`. From the file, typically other format representations are read:
 
--    
+1) Uncompressed file sources such as WAV files typically contain PCM samples in fixed point representations involving 16,24, 32 or even 64 bit resolution. The converter must convert the fixed point samples into a representation in `jvxData` format. Also, often, the data is stored in interleaved format whereas in AudYoFlo, typically, non-interleaved audio sample groupings are used to better separate audio channels.
+2) Compressed file sources such as MP3 or M4A files store audio data in short byte buffers. When producing the files, the bytes are produced by **encoding** the data. The other way around, a **decoding** is required to reconstruct audio samples from the compressed byte buffers. The converter in this case involves a **decider** followed by a type conversion as described at 1).     
+3) If the samplerate of the input file diverges from that expected by the output, the audio sampes must be up- or downsampled. In this case, the converter may also involve a resampler.
+4) If the number of channels does not fit to the output, a channel mapper must be part of the converter module.
  
 
 
