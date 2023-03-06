@@ -14,6 +14,10 @@ The input data is pre-recorded in a file and stored on the harddrive. The requir
 
 The reading of the file, however, may impose some problems: if. e.g., the data storage medium is a USB stick, the read process may take a while. This, unfortunately, may cause a temporary gap in the continuous flow of data samples which then will be audible as a dropout.
 
+![grafik](https://user-images.githubusercontent.com/90890203/223054917-89f6744c-9d65-4688-b5e9-5a25e51aff98.png)
+
+
+
 
 
 
