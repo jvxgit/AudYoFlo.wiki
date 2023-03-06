@@ -8,4 +8,6 @@ This Wiki is the main resource for information about AudYoFlo.
 
 [[ AudYoFlo: Dedicated Classes ]]
 
+[[ AudYoFlo: Selected Use Cases ]]
+
 
