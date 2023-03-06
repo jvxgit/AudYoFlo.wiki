@@ -46,6 +46,14 @@ In the previous figures, there was always a block denoted as the **Converter**. 
 3) If the samplerate of the input file diverges from that expected by the output, the audio sampes must be up- or downsampled. In this case, the converter may also involve a **resampler**.
 4) If the number of channels does not fit to the output, a **channel mapper** must be part of the converter module.
  
+## Components in AudYoFlo
+
+In AudYoFlo, the described chain of components can well be organized by the components as shown in the following figure:
+
+1) The _Reader_ is realized by a device defined in module `jvxAuTFileReader`. That module provides a technology that exposes multiple devices dynamically which are activated by providing a filename to the technology. 
+2) The _Converter_ is realized by an audio node of type `jvxAuNBitstreamDecoder`. That node receives the byte buffers from the _Reader_ and involves an audio decoder to convert the bytes into audio samples in buffers.
+3) The chain ends with a component from module `jvxAuNForwardBuffer` which realizes the buffer inbetween the reader and the rest of the processing functionality in the application.
+
 
 
 
