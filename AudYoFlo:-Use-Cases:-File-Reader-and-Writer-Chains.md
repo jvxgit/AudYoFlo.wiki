@@ -68,7 +68,12 @@ CjvxReportCommandRequest theRequest(
 
 The new device will end upp in the _automation component_ of this project where the data connection can be established by involving converter and forward buffer.
 
+During processing, the reader expects the chain to pull data from the file. It therefore declares the connection of data flow type `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL`.
+
 ### Special Features of the _Converter_
+
+The converter of type `jvxAuNBitstreamDecoder` is a proxy to hold the appropriate decoder for the byte buffers as received from the reader. With the connection of components, the filereader adds a config token in the `jvxLinkDataDescriptor`, sub field `jvxLinkDataDescriptor_con_params`, variable `format_descriptor`. This config token is used by the converter to select a codec family and the decoder. Then, if the correct decoder is available, it will be integrated into the processing chain by using a (fixed connection)[https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavior%3A-Processing-Subchains].
+
 
 
 
