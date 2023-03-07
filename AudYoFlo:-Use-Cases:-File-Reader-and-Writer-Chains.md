@@ -54,7 +54,7 @@ In AudYoFlo, the described chain of components can well be organized by the comp
 
 1) The _Reader_ is realized by a device defined in module `jvxAuTFileReader`. That module provides a technology that exposes multiple devices dynamically which are activated by providing a filename to the technology. 
 2) The _Converter_ is realized by an audio node of type `jvxAuNBitstreamDecoder`. That node receives the byte buffers from the _Reader_ and involves an audio decoder to convert the bytes into audio samples in buffers.
-3) The chain ends with a component from module `jvxAuNForwardBuffer` which realizes the buffer inbetween the reader and the rest of the processing functionality in the application.
+3) The chain ends with a component from module `jvxAuNForwardBuffer` which realizes the _Buffer_ inbetween the reader and the rest of the processing functionality in the application.
 
 ### Special Features of the _Reader_
 
@@ -66,13 +66,19 @@ CjvxReportCommandRequest theRequest(
 			this->_common_set.theComponentType);
 ```
 
-The new device will end upp in the _automation component_ of this project where the data connection can be established by involving converter and forward buffer.
+The report of the new device will end up in the _automation component_ of this project. In that [component](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavior%3A-Processing-Subchains), a data connection can be established by involving a converter and a forward buffer.
 
 During processing, the reader expects the chain to pull data from the file. It therefore declares the connection of data flow type `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL`. The reader is triggered on a non-regular time basis as the element further down the processing chain controls the reader to deliver new data when the intermediate buffer requires new data.
 
 ### Special Features of the _Converter_
 
-The converter of type `jvxAuNBitstreamDecoder` is a proxy to hold the appropriate decoder for the byte buffers as received from the reader. With the connection of components, the filereader adds a config token in the `jvxLinkDataDescriptor`, sub field `jvxLinkDataDescriptor_con_params`, variable `format_descriptor`. This config token is used by the converter to select a codec family and the decoder. Then, if the correct decoder is available, it will be integrated into the processing chain by using a [fixed connection](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavior%3A-Processing-Subchains).
+The converter of type `jvxAuNBitstreamDecoder` is a proxy to hold the appropriate decoder for the byte buffers as received from the reader. Within the connection towards the next components, the filereader adds a config token in the `jvxLinkDataDescriptor`, sub field `jvxLinkDataDescriptor_con_params`, variable `format_descriptor`. This config token is used by the converter to select a codec family and the decoder. Then, if the correct decoder is available, it will be integrated into the processing chain by using a [fixed connection](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavior%3A-Processing-Subchains).
+
+## Special Features of the _Buffer_
+
+The buffer, or _forward buffer_, collects the data obtained from the reader and decoded by the decoder. It uses internally a linear multi channel audio sample buffer that acts as a FIFO. On the side towards the file reader, data is obtained from the file source whereas on the side towards the output, the component provides data. The data is obtained by the following connected component on the basis of the `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL` principle to [request data]().
+
+The buffer typically deciples the thread to obtain data from it triggered by the following component and the thread in which data is received from the file source.  
 
 
 
