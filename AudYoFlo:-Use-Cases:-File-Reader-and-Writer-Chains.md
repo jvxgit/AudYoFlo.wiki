@@ -56,6 +56,22 @@ In AudYoFlo, the described chain of components can well be organized by the comp
 2) The _Converter_ is realized by an audio node of type `jvxAuNBitstreamDecoder`. That node receives the byte buffers from the _Reader_ and involves an audio decoder to convert the bytes into audio samples in buffers.
 3) The chain ends with a component from module `jvxAuNForwardBuffer` which realizes the buffer inbetween the reader and the rest of the processing functionality in the application.
 
+### Special Features of the _Reader_
+
+The reader technology has a property `` which accepts a string that contains the name of an input file. Once given to the technology, it tries to open the file and determines the audio properties. If successful, the reader technology adds a reader device. The new device is reported to the host by emitting a host command report message object:
+
+```
+CjvxReportCommandRequest theRequest(
+			jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_UPDATE_AVAILABLE_COMPONENT_LIST,
+			this->_common_set.theComponentType);
+```
+
+The new device will end upp in the _automation component_ of this project where the data connection can be established by involving converter and forward buffer.
+
+### Special Features of the _Converter_
+
+
+
 
 
 
