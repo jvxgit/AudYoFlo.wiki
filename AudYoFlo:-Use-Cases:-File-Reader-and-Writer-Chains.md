@@ -68,7 +68,7 @@ CjvxReportCommandRequest theRequest(
 
 The new device will end upp in the _automation component_ of this project where the data connection can be established by involving converter and forward buffer.
 
-During processing, the reader expects the chain to pull data from the file. It therefore declares the connection of data flow type `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL`.
+During processing, the reader expects the chain to pull data from the file. It therefore declares the connection of data flow type `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL`. The reader is triggered on a non-regular time basis as the element further down the processing chain controls the reader to deliver new data when the intermediate buffer requires new data.
 
 ### Special Features of the _Converter_
 
