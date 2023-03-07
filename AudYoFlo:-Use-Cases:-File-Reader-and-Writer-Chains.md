@@ -66,7 +66,7 @@ CjvxReportCommandRequest theRequest(
 			this->_common_set.theComponentType);
 ```
 
-The report of the new device will end up in the _automation component_ of this project. In that [component](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavior%3A-Processing-Subchains), a data connection can be established by involving a converter and a forward buffer.
+The report of the new device will end up in the _automation component_ of this project. In that [component](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo:-Continous-Development-of-this-Documentation), a data connection can be established by involving a converter and a forward buffer.
 
 During processing, the reader expects the chain to pull data from the file. It therefore declares the connection of data flow type `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL`. The reader is triggered on a non-regular time basis as the element further down the processing chain controls the reader to deliver new data when the intermediate buffer requires new data.
 
@@ -76,9 +76,17 @@ The converter of type `jvxAuNBitstreamDecoder` is a proxy to hold the appropriat
 
 ## Special Features of the _Buffer_
 
-The buffer, or _forward buffer_, collects the data obtained from the reader and decoded by the decoder. It uses internally a linear multi channel audio sample buffer that acts as a FIFO. On the side towards the file reader, data is obtained from the file source whereas on the side towards the output, the component provides data. The data is obtained by the following connected component on the basis of the `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL` principle to [request data]().
+The buffer, or _forward buffer_, collects the data obtained from the reader and decoded by the decoder. It uses internally a linear multi channel audio sample buffer that acts as a FIFO. On the side towards the file reader, data is obtained from the file source whereas on the side towards the output, the component provides data. The data is obtained by the following connected component on the basis of the `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL` principle to [request data](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo:-Continous-Development-of-this-Documentation).
 
-The buffer typically deciples the thread to obtain data from it triggered by the following component and the thread in which data is received from the file source.  
+The buffer typically decouples the following two threads
+1) The thread to obtain data from the source in the chain where the forward buffer is located. This thread is owned by the buffer and drives all components to the left (direction: towards source).
+2) The thread where data is requested from the forward buffer. This might be driven by the output processing thread or a similar task. Often, the thread is driven by any kind of mixer where all data is brought together. This part is on the right side of the forward buffer - towards the sink.
+
+This buffer is denoted as forward buffer: in this buffer, the signal delay from input to output does not play any important role. This is specifically given for **input only** and **output only** sources and sinks. 
+
+The forward buffer can be used on the input side (as it is the case in this example) as well as on the output side (example of file writer). The implementation must be switched to be used as input or output buffer by means of the property ``.
+
+
 
 
 
