@@ -70,7 +70,7 @@ The report of the new device will end up in the _automation component_ of this p
 
 During processing, the reader expects the chain to pull data from the file. It therefore declares the connection of data flow type `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL`. The reader is triggered on a non-regular time basis as the element further down the processing chain controls the reader to deliver new data when the intermediate buffer requires new data.
 
-#### Filereader Implementation `jvxAuTFileReader`
+#### File reader Implementation `jvxAuTFileReader`
 
 A simple file reader for wav files is realized in module `jvxAuTFileReader`. It only reads WAV files but understands all kinds of WAV files for 32 bit as well as 64 bit addressing. The reader takes the specificiations of the file to derive samplerate, number of channels as well as the sample format from the opened file. The buffersize is not fixed. Nevertheless, a buffersize of 1024 is setup by default and can be adapted when the device is active. Devices can be produced by adding the filename as a string via property `open_filename`. If the file exists it will be associated to the device which should be autoconnected to a Converter and a Forward Buffer.
 
@@ -93,6 +93,10 @@ The entries in the format specification are as follows:
 - `bps=16`: Number of bits per sample is 16.
 
 The format specification is at first used by the following converter to find the right decoder / decoder family. Then, the token is passed to the decoder to configure it properly.
+
+#### File reader Implementation `jvxAuTFFMpegReader`
+
+This file reader uses the [FFMPEG library](https://ffmpeg.org/documentation.html) to read data from the specified file. It supports all typical file formats and extends the reader functionality towards mp3 and m4a (AAC) formats. The data format that is passed through the processing chain, however, is out of the scope of the typical AudYoFlo concept since every frame is associated to a specific buffer when being read from file which is then transferred from component to component. The format group is therefore of type `JVX_DATAFORMAT_GROUP_FFMPEG_BUFFER_FWD` to indicate that a dedicated format is in use.
 
 ### Special Features of the _Converter_
 
