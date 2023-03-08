@@ -77,13 +77,22 @@ A simple file reader for wav files is realized in module `jvxAuTFileReader`. It 
 In the processing chain, the module forwards buffers of type `JVX_DATAFORMAT_BYTE` with format group `JVX_DATAFORMAT_GROUP_AUDIO_CODED_GENERIC`. Since the format of the transmitted byte field is not described in the bitstream a `format_spec` token is passed from component to component. This file reader can be identified by the family assignment in the format specification, e.g.,
 
 ```
-format_spec = 
+format_spec = fam=jvx;tp=wav32;ch=2;sr=48000;bs=1024;fsm=4096;pcmfi;le;bps=16
 ```
 
 The entries in the format specification are as follows:
 
-- fam = `jvx`
+- `fam=jvx`: Coded data requires a decoder of family type `jvx`,
+- `tp=wav32`: Coded data is taken from a 32 bit WAV file,
+- `ch=2`: Coded data includes 2 channels of audio data,
+- `sr=48000` : Coded data is available at a samplerate of 48 kHz,
+- 'bs=1024': Each frame of coded data is decoded to 1024 sampes,
+- `fsm=4094`: Maximum number of bytes in a packet,
+- `pcmfi`: PCM data is stored in fixed point arithmetic,
+- `le`: Data in little endian format,
+- `bps=16`: Number of bits per sample is 16.
 
+The format specification is at first used by the following converter to find the right decoder / decoder family. Then, the token is passed to the decoder to configure it properly.
 
 ### Special Features of the _Converter_
 
