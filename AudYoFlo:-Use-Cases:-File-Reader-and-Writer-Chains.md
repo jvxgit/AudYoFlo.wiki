@@ -88,7 +88,7 @@ The forward buffer can be used on the input side (as it is the case in this exam
 
 Besides the functionality to hold samples in a buffer the forward buffer may have different buffersize constraints for input and output. Also, a simple dynamic channel mapper is available via property `/channel_selection`.
 
-
+# The File Writer Functionality 
 
 
 
