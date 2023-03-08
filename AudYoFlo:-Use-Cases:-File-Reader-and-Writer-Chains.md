@@ -70,6 +70,21 @@ The report of the new device will end up in the _automation component_ of this p
 
 During processing, the reader expects the chain to pull data from the file. It therefore declares the connection of data flow type `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL`. The reader is triggered on a non-regular time basis as the element further down the processing chain controls the reader to deliver new data when the intermediate buffer requires new data.
 
+#### Filereader Implementation `jvxAuTFileReader`
+
+A simple file reader for wav files is realized in module `jvxAuTFileReader`. It only reads WAV files but understands all kinds of WAV files for 32 bit as well as 64 bit addressing. The reader takes the specificiations of the file to derive samplerate, number of channels as well as the sample format from the opened file. The buffersize is not fixed. Nevertheless, a buffersize of 1024 is setup by default and can be adapted when the device is active. Devices can be produced by adding the filename as a string via property `open_filename`. If the file exists it will be associated to the device which should be autoconnected to a Converter and a Forward Buffer.
+
+In the processing chain, the module forwards buffers of type `JVX_DATAFORMAT_BYTE` with format group `JVX_DATAFORMAT_GROUP_AUDIO_CODED_GENERIC`. Since the format of the transmitted byte field is not described in the bitstream a `format_spec` token is passed from component to component. This file reader can be identified by the family assignment in the format specification, e.g.,
+
+```
+format_spec = 
+```
+
+The entries in the format specification are as follows:
+
+- fam = `jvx`
+
+
 ### Special Features of the _Converter_
 
 The converter of type `jvxAuNBitstreamDecoder` is a proxy to hold the appropriate decoder for the byte buffers as received from the reader. Within the connection towards the next components, the filereader adds a config token in the `jvxLinkDataDescriptor`, sub field `jvxLinkDataDescriptor_con_params`, variable `format_descriptor`. This config token is used by the converter to select a codec family and the decoder. Then, if the correct decoder is available, it will be integrated into the processing chain by using a [fixed connection](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavior%3A-Processing-Subchains).
