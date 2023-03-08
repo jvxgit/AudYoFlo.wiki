@@ -74,7 +74,7 @@ During processing, the reader expects the chain to pull data from the file. It t
 
 The converter of type `jvxAuNBitstreamDecoder` is a proxy to hold the appropriate decoder for the byte buffers as received from the reader. Within the connection towards the next components, the filereader adds a config token in the `jvxLinkDataDescriptor`, sub field `jvxLinkDataDescriptor_con_params`, variable `format_descriptor`. This config token is used by the converter to select a codec family and the decoder. Then, if the correct decoder is available, it will be integrated into the processing chain by using a [fixed connection](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavior%3A-Processing-Subchains).
 
-## Special Features of the _Buffer_
+### Special Features of the _Buffer_
 
 The buffer, or _forward buffer_, collects the data obtained from the reader and decoded by the decoder. It uses internally a linear multi channel audio sample buffer that acts as a FIFO. On the side towards the file reader, data is obtained from the file source whereas on the side towards the output, the component provides data. The data is obtained by the following connected component on the basis of the `jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL` principle to [request data](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo:-Continous-Development-of-this-Documentation).
 
@@ -82,9 +82,11 @@ The buffer typically decouples the following two threads
 1) The thread to obtain data from the source in the chain where the forward buffer is located. This thread is owned by the buffer and drives all components to the left (direction: towards source).
 2) The thread where data is requested from the forward buffer. This might be driven by the output processing thread or a similar task. Often, the thread is driven by any kind of mixer where all data is brought together. This part is on the right side of the forward buffer - towards the sink.
 
-This buffer is denoted as forward buffer: in this buffer, the signal delay from input to output does not play any important role. This is specifically given for **input only** and **output only** sources and sinks. 
+This buffer is denoted as _forward buffer_: in this buffer, the signal delay from input to output does not play any important role. This is specifically given for **input only** and **output only** sources and sinks. 
 
-The forward buffer can be used on the input side (as it is the case in this example) as well as on the output side (example of file writer). The implementation must be switched to be used as input or output buffer by means of the property ``.
+The forward buffer can be used on the input side (as it is the case in this example) as well as on the output side (example of file writer). The implementation must be switched to be used as input or output buffer by means of the property `/buffer_location`.
+
+Besides the functionality to hold samples in a buffer the forward buffer may have different buffersize constraints for input and output. Also, a simple dynamic channel mapper is available via property `/channel_selection`.
 
 
 
