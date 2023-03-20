@@ -3,5 +3,7 @@
 [[ AudYoFlo: Behavior: Running the Test Operation on Chains ]]
 
 [[ AudYoFlo: Behavior: Processing Subchains ]]
+
+[[ AudYoFlo: Behavior: Report of Property Set Triggers ]]
  
 [[ AudYoFlo: Behavior: Http Commands (Curl) to Control the AudYoFlo Web Host ]]
