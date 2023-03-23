@@ -69,3 +69,27 @@ https://www.python.org/ftp/python/2.7.15/
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218399688-1a431564-82d9-4e02-b19e-294cd580e7e0.png)
 
+# Installation of Msys2
+
+Install `msys2` for ffmpeg and other more recent parts of AudYoFlo. We need to further install yasm, make base-devel and unzip:
+
+```
+pacman -S yasm
+pacman -S make
+pacman -S base-devel
+pacman -S unzip
+```
+
+Then, add the installation folder to the system path - you should be able to run `msys2_shell.cmd` from the x64 VS native command tool.
+
+Finally, open `msys2.ini`, uncomment line `MSYS2_PATH_TYPE=inherit`:
+
+![image](https://user-images.githubusercontent.com/90890203/227139112-c4a7d1ed-3aea-4ca9-b042-bc4a12671e7e.png)
+
+From the x64 native command shell we can run
+
+```
+msys2_shell.cmd -use-full-path -where "%cd%" -c "./prepareModules.sh"
+```
+
+to start an msys2 shell with all paths set to find all VS tools since all variables are inherited.
