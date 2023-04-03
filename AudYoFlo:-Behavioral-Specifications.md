@@ -7,3 +7,5 @@
 [[ AudYoFlo: Behavior: Report of Property Set Triggers ]]
  
 [[ AudYoFlo: Behavior: Http Commands (Curl) to Control the AudYoFlo Web Host ]]
+
+[[ AudYoFlo: Behavior: Dynamic Birth and Death of Devices ]]
