@@ -159,6 +159,34 @@ The movement is done by adding the pointer into the list stored in variable `_co
 jvxErrorType IjvxReportSystem::request_command(const CjvxReportCommandRequest& request);
 ```
 
+The implementation of the class `IjvxAutomation` in most cases involves the class `CjvxAutomation`. This class is defined in the library `jvx-automate` and provides default implementations. In the case of the report of a new born device, the class maps the `request_command` call to a call of the function 
+
+```
+jvxErrorType handle_report_ident(jvxReportCommandRequest req,
+	jvxComponentIdentification tp, const std::string& ident,
+	CjvxAutomation::callSpecificParameters* params);
+```
+
+In that function, at the end, the call to the implementation of `handle_report_ident` must be called,
+
+```
+jvxErrorType 
+classDerived::handle_report_ident(jvxReportCommandRequest req,
+	jvxComponentIdentification tp, const std::string& ident,
+	CjvxAutomation::callSpecificParameters* params)
+{
+   // ===================================================================
+   ...
+   // ===================================================================
+
+   return CjvxAutomation::handle_report_ident(req, tp, ident, params);
+}
+```
+
+The involved default implementation automatically activates the new born device.
+
+
+
 
 
 
