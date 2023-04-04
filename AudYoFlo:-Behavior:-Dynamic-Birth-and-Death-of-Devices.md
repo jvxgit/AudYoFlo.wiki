@@ -6,9 +6,11 @@ In this chapter, the typical procedures to integrate spawning devices into the s
 
 Note that the dynamic functionality is closely coupled to an implementation of the class of interface type `IjvxAutomation` which is in detail described [here](https://git.binauricsaudio.com/jvxrt/jvxrt/-/tree/master/base/sources/jvxLibraries/jvx-micro-connection).
 
-The steps to be taken to handle dynamic audio streams are the following for the case of a new device being created:
+# Principle Involved Steps
 
-1) Report that a new stream is pending in a dedicated non-main thread,
+The steps to be principally taken to handle dynamic media streams by spawning new devices are the following:
+
+Step 1) Report that a new stream is pending in a dedicated non-main thread,
 2) map the pending stream to become a device in the main thread,
 3) activate the device in the main thread,
 4) connect the procesing chain with the new device as the master,
