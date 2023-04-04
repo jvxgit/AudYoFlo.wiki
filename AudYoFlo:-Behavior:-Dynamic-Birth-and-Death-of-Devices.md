@@ -39,7 +39,7 @@ The following logic steps as listed previously, Step (1)-(6), are involved if a 
 
 Typically, incoming i/o streams are detected in threads which operate outside of the main thread. Once this happens, a device shall be created to logically map the i/o stream. Each i/o stream is stored in a list of containers in the technology component, and the logic access to the i/o stream is granted by exposing a device. This is demonstrated by the following figure:
 
-![image](https://user-images.githubusercontent.com/90890203/229828799-a8bb0e73-4132-4854-b040-82a01b06c18f.png)
+![image](https://user-images.githubusercontent.com/90890203/229844567-c0bb4d21-f1fc-4b5e-95a6-b6143e3a5a92.png)
 
 In the example application as mentioned in the beginning, the first indication of an incoming i/o stream is reported whenever there is incoming data on the socket which is operated in a thread bound to the message receive loop of the sub module `CjvxSocketsServer` waiting for incoming connections. In that case the following callback is triggered:
 
@@ -71,9 +71,11 @@ CjvxSignalProcessingTechnologySocket::report_server_connect(const char* descript
 
 We already allocate a device in this thread but we store it in a private list `pending_active` at this moment. Naturally, the allocation of the device must be secured by a mutex since the list will be accessed from within the dedicated as well as from within the main thread in the future. The devices in the `pending_active` list are not yet ready for exposure.
 
+## Mapping the Pending Device to become a valid Device in the Main Thread
+
 After the first allocation steps, in the object to represent an i/o stream in the `jvxSpTSocketSignal` project, additional network traffic and handshake communication happens to establish the underlying network connection for the i/o stream. Finally, a callback `report_new_connection` indicates that the connection is fully established. At this moment, the new device can be reported to be available for operation in the main thread in AudYoFlo. Just for the sake of completeness: the thread in which `report_new_connection` is triggered is bound to the message receive thread of the sub module `CjvxSocketsServer` which waits for incoming connections on a socket. The `report_new_connection` is the member function of the interface class `IjvxSocketsServer_report`.
 
-All object state switches and other AudYoFlo specific issues are required to happen within the (single) main thread. So far, the incoming i/o streams, however, do not yet live in the main thread. Therefore, in the callback, the event of the new connection is mapped to the main thread by emitting an object of type `CjvxReportCommandRequest_rm`. By emitting this object will trigger a callback which is re-scheduled to return in the main thread:
+All object state switches and other AudYoFlo specific issues are required to happen within the (single) main thread. So far, the incoming i/o streams, however, do not yet live in the main thread. Therefore, in the callback, the event of the new connection is mapped to the main thread by emitting an object of type `CjvxReportCommandRequest_rm`. Emitting this object will trigger a callback which is re-scheduled to return in the main thread:
 
 ```
 jvxErrorType
@@ -88,12 +90,11 @@ CjvxSignalProcessingTechnologySocket::report_new_connection(IjvxSocketsConnectio
 }
 ```
 
-In this re-schedule operation the connection pointer is passed as an argument that will transfer from the dedicated to the main thread. The id `JVX_SCHEDULE_ID_NEW_CONNECTION` can be used to allow multiple re-schedule operation which is not necessary here. 
+In this re-schedule operation the connection pointer is passed as an argument that will transfer from the dedicated to the main thread. The id `JVX_SCHEDULE_ID_NEW_CONNECTION` can be used to allow multiple re-schedule operation which is not necessary here. The callback to actually run the re-scheduled operation is function `schedule_main_loop`. The re-scheduling is outlined in the following figure.
 
-## Mapping the Pending Device to become a valid Device in the Main Thread
+![image](https://user-images.githubusercontent.com/90890203/229844651-b8c70932-9901-4d68-b109-a2f3fe97f266.png)
 
-The re-scheduled event will then pop-up in the main thread in the callback
-`schedule_main_loop(jvxSize rescheduleId, jvxHandle* user_data)` which is part of the same class and sees the passed id and the connection pointer in arguments `rescheduleId` and `user_data`. In the rescheduling callback, the pending device is _moved_ into the list of regular devices:
+The callback `schedule_main_loop(jvxSize rescheduleId, jvxHandle* user_data)` is part of the technology class but the call happens in the main thread now. The callback receives the passed id and the connection pointer in arguments `rescheduleId` and `user_data`, respectively. At this time, the pending device is _moved_ into the list of regular devices by adding an entry to the device list of the technology:
 
 ```
 jvxErrorType 
@@ -166,11 +167,20 @@ CjvxSignalProcessingTechnologySocket::schedule_main_loop(jvxSize rescheduleId, j
 }
 ```
 
-The movement is done by adding the pointer into the list stored in variable `_common_tech_set.lstDevices`. Then, in the final step, the call of member function `report_device_was_born(ident)` will inform the system that there is actually a new device available. The call to `report_device_was_born` emits an object of type `CjvxReportCommandRequest` to the host with request type `jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_UPDATE_AVAILABLE_COMPONENT_LIST` and emit another object of type `CjvxReportCommandRequest_id` with the request type `jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_REPORT_BORN_SUBDEVICE` towards the object of type `IjvxAutomation`. The latter request will show up in the implementation of the class for interface ``, function
+The process involves adding the device pointer from the `pending_active` list into the list stored in variable `_common_tech_set.lstDevices`. From here, the AudYoFlo host now can access the exposed devices via the technology/device API.
+
+![image](https://user-images.githubusercontent.com/90890203/229844929-6554edd3-bbfd-4586-ba5b-a6c007d0df5a.png)
+
+Even though principally accessible, in the final step, the call of member function `report_device_was_born(ident)` informs the system that there is a new device available. The call to `report_device_was_born` emits an object of type `CjvxReportCommandRequest` to the host with request type `jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_UPDATE_AVAILABLE_COMPONENT_LIST`. 
+
+A user could at this point activate the new device manually. However, in most cases, the automation should be used from here on to procede with all steps required to bring the new device into the processing state. Therefore, in `report_device_was_born` another object of type `CjvxReportCommandRequest_id` is emitted with the request type `jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_REPORT_BORN_SUBDEVICE`. This emission, however, with the object of type `IjvxAutomation`, has the clear target. 
+
+The new born device hence shows up in the implementation of the class for interface `IjvxAutomation`, in member function
 
 ```
 jvxErrorType IjvxReportSystem::request_command(const CjvxReportCommandRequest& request);
 ```
+
 
 ## Activation of the newly Born Device
 
