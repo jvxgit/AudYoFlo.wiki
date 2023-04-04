@@ -10,12 +10,12 @@ Note that the dynamic functionality is closely coupled to an implementation of t
 
 The steps to be principally taken to handle dynamic media streams by spawning new devices are the following:
 
-Step 1) Report that a new stream is pending in a dedicated non-main thread,
-2) map the pending stream to become a device in the main thread,
-3) activate the device in the main thread,
-4) connect the procesing chain with the new device as the master,
-5) testing the processing chain to distribute the processing parameters and finally
-6) Start processing.
+- **Step (1):** Accept an event to indicate that a new stream is pending - typically reported within a dedicated thread otther that the main thread.
+- **Step (2):** Map the pending stream indication to be logically linked to a new device in the main thread.
+- **Step (3):** Activate the device in the main thread.
+- **Step (4):** Connect the processing chain with the new device as the master.
+- **Step (5):** Test the processing chain to distribute the processing parameters towards all involved processing components.
+- **Step (6):** Trigger the sequencer to start and run data processing.
 
 Once processing is over, the following steps are required to allow the new device to be deactivated and to be killed. In detail, this involves the following steps for the device to be removed:
 
