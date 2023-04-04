@@ -201,7 +201,33 @@ The involved default implementation automatically activates the new born device.
 
 If the lifetime of a device ends, all active structures must be removed. Typically, again, this is triggered by an event in a thread other than the main thread. What will be required first is that the condition of the end-of-lifecycle will bring the device in a state in which there is no more real data io happening. An approach could be to set a flag to indicate the state of shutting down the device.
 
-Then, a command request is emitted to transport the information about the device which is going to be removed into the main thread and there to the object of type `IjvxAutomation`. Typically, the request ends up in the class `CjvxAutomation` where the following steps are realized:
+Then, a command request is emitted to synchronize the event that the device will no longer be active in the main thread. By emitting this event, the next steps will be under control of the object of type `IjvxAutomation`. In the mentioned example, the indication about the lifecycle of the device is handled as follows:
+
+```
+jvxErrorType
+CjvxSignalProcessingTechnologySocket::report_server_disconnect(const char* description, IjvxSocketsConnection* newConnection)
+{
+	std::string ident;
+	JVX_LOCK_MUTEX(safeAccessConnections);
+	auto elm = pendig_activate.find(newConnection);
+	if (elm != pendig_activate.end())
+	{
+		assert(elm->second->connection);
+		ident = elm->second->_common_set_min.theDescription;
+		
+		// Indicate that this connection is no longer in use after this function call
+		elm->second->terminate_connection();		
+		pendig_activate.erase(elm);
+	}
+	JVX_UNLOCK_MUTEX(safeAccessConnections);
+
+	report_device_died(ident);
+
+	return JVX_NO_ERROR;
+}
+```
+
+The last call to the function `report_device_died(ident)` will emit the event to trigger the automation object to take care of all following steps.
 
 ## Stopping the Processing Chain
 
