@@ -153,5 +153,6 @@ CjvxSignalProcessingTechnologySocket::schedule_main_loop(jvxSize rescheduleId, j
 }
 ```
 
-The movement is done by adding the pointer into the list stored in variable `_common_tech_set.lstDevices`. Then, in the final step, the call of member function `report_device_was_born(ident)` will inform the system that there is actually a new device available.
+The movement is done by adding the pointer into the list stored in variable `_common_tech_set.lstDevices`. Then, in the final step, the call of member function `report_device_was_born(ident)` will inform the system that there is actually a new device available. The call to `report_device_was_born` emits an object of type `CjvxReportCommandRequest` to the host with request type `jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_UPDATE_AVAILABLE_COMPONENT_LIST` and emit another object of type `CjvxReportCommandRequest_id` with the request type `jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_REPORT_BORN_SUBDEVICE` towards the object of type `IjvxAutomation`.
+
 
