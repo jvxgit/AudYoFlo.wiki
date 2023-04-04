@@ -4,7 +4,7 @@ In these kinds of cases, a good approach is to let devices of a technology be _b
 
 In this chapter, the typical procedures to integrate spawning devices into the signal processing chain for processing and their way back to the initial state will be explained in detail in the following. The description will start from the very first indication to report a new stream all the way to the last indication that indicates that the device has been killed and is no longer present in the signal processing main functional graph.
 
-Note that the dynamic functionality is closely coupled to an implementation of the class of interface type IjvxAutomation which is in detail described (at this location)[http:\\www.bild.de].
+Note that the dynamic functionality is closely coupled to an implementation of the class of interface type IjvxAutomation which is in detail described (http:\\www.bild.de)[at this location].
 
 The steps to be taken to handle dynamic audio streams are the following for the case of a new device being created:
 
