@@ -201,18 +201,69 @@ The involved default implementation automatically activates the new born device.
 
 If the lifetime of a device ends, all active structures must be removed. Typically, again, this is triggered by an event in a thread other than the main thread. What will be required first is that the condition of the end-of-lifecycle will bring the device in a state in which there is no more real data io happening. An approach could be to set a flag to indicate the state of shutting down the device.
 
-Then, the following steps are involved:
+Then, a command request is emitted to transport the information about the device which is going to be removed into the main thread and there to the object of type `IjvxAutomation`. Typically, the request ends up in the class `CjvxAutomation` where the following steps are realized:
 
 ## Stopping the Processing Chain
 
-## Disconnecting the Processing Chain
+When the class `CjvxAutomation` sees a device to be removed, it finds the list of process tasks the device was involved with as obtained at startup time. Each task is flagged to be completed immediately and the sequencer is triggered to run the task immediately by emitting an object with request type `jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_TRIGGER_SEQUENCER_IMMEDIATE`. This object has the _immediate_ flag set and will force the sequencer to run immediately until the task has been completed. After being run to complete, the task itself is removed from the list of open tasks. Since the task was initially created to startup the processing chain, once the immediate sequencer operation is done the device is still active but no longer in operation.
 
-## Deactivating the Device
+## Disconnecting the Processing Chain, Deactivating the Device and Removal from the Technology Devices List
 
+In the next step, the device will be deactivated. While doing so, the data connection sub system will automatically disconnect the connections that the device was connected to earlier. In the last step, the device will be unselected. When doing so, the member function `return_device(IjvxDevice* dev)` will be called. Here is now the right place to remove all structures which were allocated before:
 
+```
+jvxErrorType
+CjvxSignalProcessingTechnologySocket::return_device(IjvxDevice* dev)
+{
+	jvxErrorType res = CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::return_device(dev);
+	if(res == JVX_NO_ERROR)
+	{
+		jvxBool stillWaiting = true;
+		while (stillWaiting)
+		{
+			jvxBool stillAlive = false;
 
-## Removing all Remaining Structures
+			JVX_LOCK_MUTEX(safeAccessConnections);
+			auto elm = pendig_activate.begin();
+			for (; elm != pendig_activate.end(); elm++)
+			{
+				if (static_cast<IjvxDevice*>(elm->second) == dev)
+				{
+					stillAlive = true;
+					break;
+				}
+			}
+			JVX_UNLOCK_MUTEX(safeAccessConnections);
+			if (stillAlive)
+			{
+				elm->second->connection->disconnect();
+				JVX_SLEEP_MS(200);
+			}
+			else
+			{
+				stillWaiting = false;
+			}
+		}
+		
+		auto elm = _common_tech_set.lstDevices.begin();
+		for (; elm != _common_tech_set.lstDevices.end(); elm++)
+		{
+			if (static_cast<IjvxDevice*>(elm->hdlDev) == dev)
+			{
+				break;
+			}
+		}
+		if (elm != _common_tech_set.lstDevices.end())
+		{
+			delete elm->hdlDev;
+			_common_tech_set.lstDevices.erase(elm);
+		}
+	}
+	return res;
+};
+```
 
+The shown function here plays an important role as it needs to wait for the connection to complete successfully.
 
 
 
