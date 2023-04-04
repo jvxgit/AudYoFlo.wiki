@@ -17,26 +17,31 @@ The steps to be principally taken to handle dynamic media streams by spawning ne
 - **Step (5):** Test the processing chain to distribute the processing parameters towards all involved processing components.
 - **Step (6):** Trigger the sequencer to start and run data processing.
 
-Once processing is over, the following steps are required to allow the new device to be deactivated and to be killed. In detail, this involves the following steps for the device to be removed:
+The data processing operates as long as the i/o process is connected. Typically, another event indicates that data processing is over at a later time. If that is the case, the following steps are required to allow the new device to be deactivated and to be removed to achieve the initial state.
 
-7) Stop processing of the chain,
-8) disconnect the chain,
-9) deactivate the device and 
-10) Cleanup the device and remove it from the devices list.
+- **Step (7):** Accept incoming event to indicate that the i/o streaming shall no longer be active in a dedicated thread other than he main thread.
+- **Step (8):** Stop processing of the data processing chain.
+- **Step (9):** Disconnect the data processing chain.
+- **Step (10):** Deactivate the device.
+- **Step (11):** Cleanup the device and remove it from the devices list in the technology component.
 
-The steps in detail will be subject to the remainder of this document section. We will guide all code fragements along with the example of the technology `jvxSPTSocketSignal` which is located in the folder 
+The description of the steps in detail will be subject to the remainder of this chapter. We will guide the reader based on code fragments taken mostly from the example of the technology `jvxSPTSocketSignal` which is located in the folder 
 
 ```
 <AudYoFlo>/sources/jvxComponents/jvxSignalProcessingTechnologies/jvxSpTSocketSignal
 ```
 
-# New Devices Appearing
+# Spawning and Integration of Devices to represent new i/o Data Streams.
 
-The following logic steps are involved when a new device started to live:
+The following logic steps as listed previously, Step (1)-(6), are involved if a new data stream is reported to be started:
 
 ## Reporting a Pending Device in a Dedicated Thread
 
-Typically, pending new devices are detected in threads which operate outside of the main thread. A new connection is spawned in this thread on the very first sign of activity and stored in a list for objects in state pending. In the example application, the first indication of a new device is reported whevener there is incoming data on the socket which is operated in a thread which is bound to the message receive thread of the sub module `CjvxSocketsServer` waiting for incoming connections. In that case the following callback is triggered:
+Typically, incoming i/o streams are detected in threads which operate outside of the main thread. Once this happens, a device shall be created to logically map the i/o stream. Each i/o stream is stored in a list of containers in the technology component, and the logic access to the i/o stream is granted by exposing a device. This is demonstrated by the following figure:
+
+![image](https://user-images.githubusercontent.com/90890203/229828799-a8bb0e73-4132-4854-b040-82a01b06c18f.png)
+
+In the example application as mentioned in the beginning, the first indication of an incoming i/o stream is reported whenever there is incoming data on the socket which is operated in a thread bound to the message receive loop of the sub module `CjvxSocketsServer` waiting for incoming connections. In that case the following callback is triggered:
 
 ```
 jvxErrorType 
@@ -64,9 +69,9 @@ CjvxSignalProcessingTechnologySocket::report_server_connect(const char* descript
 }
 ```
 
-This function allocates a device in that thread and stores it in the list of pending devices. Naturally, the allocation must be secured by a mutex since the list will be accessed also from the main thread in the future. The devices in the `pending_active` list are not yet ready for exposure.
+We already allocate a device in this thread but we store it in a private list `pending_active` at this moment. Naturally, the allocation of the device must be secured by a mutex since the list will be accessed by the dedicated as well as the main thread in the future. The devices in the `pending_active` list are not yet ready for exposure.
 
-After this first allocation steps, additional network traffic and handshake communication is expected to be happening. Finally, a callback `report_new_connection` is the location where a new device is reported to be pending ready for operation. Again, the underlying thread is bound to the message receive thread of the sub module `CjvxSocketsServer` which waits for incoming connections on a socket. The `report_new_connection` is the member function of the interface class `IjvxSocketsServer_report`.
+After this first allocation steps, additional network traffic and handshake communication is expected to be happening. Finally, a callback `report_new_connection` is the location where the connection is fully established such that a new device can be reported to be avaiable  for operation. Again, the underlying thread is bound to the message receive thread of the sub module `CjvxSocketsServer` which waits for incoming connections on a socket. The `report_new_connection` is the member function of the interface class `IjvxSocketsServer_report`.
 
 Whenever the `report_new_connection` function is called, a lot of message-send-and-receive-activity was already done such that we can expect that all connection communication is complete. In the callback, the event of the new connection is mapped to the main thread by emitting an object of type `CjvxReportCommandRequest_rm`. This object has the purpose to re-schedule an event to return in the main thread:
 
