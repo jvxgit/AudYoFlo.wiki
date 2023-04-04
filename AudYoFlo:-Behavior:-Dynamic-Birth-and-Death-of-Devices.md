@@ -28,7 +28,37 @@ The steps in detail will be subject to the remainder of this document section. W
 
 # Reporting a Pending Device in a Dedicated Thread
 
-Typically, pending new devices are detected in threads which operate outside of the main thread. In the example, a callback called `report_new_connection` is the location where a new device is reported to be pending. The underlying thread is bound to the message receive thread of the sub module `CjvxSocketsServer` which waits for incoming connections on a socket. The `report_new_connection` is the member function of the interface class `IjvxSocketsServer_report`.
+Typically, pending new devices are detected in threads which operate outside of the main thread. A new connection is spawned in this thread on the very first sign of activity and stored in a list for objects in state pending. In the example application, the first indication of a new device is reported whevener there is incoming data on the socket which is operated in a thread which is bound to the message receive thread of the sub module `CjvxSocketsServer` waiting for incoming connections. In that case the following callback is triggered:
+
+```
+jvxErrorType 
+CjvxSignalProcessingTechnologySocket::report_server_connect(const char* description, IjvxSocketsConnection* newConnection)
+{
+	jvxCBitField prio = 0;
+	std::string nm = deviceNamePrefix + "#" + jvx_size2String(uId);
+	uId++;
+	CjvxSignalProcessingDeviceSocket* newDevice =
+		new CjvxSignalProcessingDeviceSocket(
+			nm.c_str(), false,
+			description,
+			_common_set.theFeatureClass,
+			_common_set.theModuleName.c_str(),
+			JVX_COMPONENT_ACCESS_SUB_COMPONENT,
+			(jvxComponentType)(_common_set.theComponentType.tp + 1),
+			"", NULL);
+	newDevice->init_connection(newConnection, this);
+
+	JVX_LOCK_MUTEX(safeAccessConnections);
+	pendig_activate[newConnection] = newDevice;
+	JVX_UNLOCK_MUTEX(safeAccessConnections);
+
+	return JVX_NO_ERROR;
+}
+```
+
+This function allocates a device in that thread and stores it in the list of pending devices. Naturally, the allocation must be secured by a mutex since the list will be accessed also from the main thread in the future. The devices in the `pending_active` list are not yet ready for exposure.
+
+After this first allocation steps, additional network traffic and handshake communication is expected to be happening. Finally, a callback `report_new_connection` is the location where a new device is reported to be pending ready for operation. Again, the underlying thread is bound to the message receive thread of the sub module `CjvxSocketsServer` which waits for incoming connections on a socket. The `report_new_connection` is the member function of the interface class `IjvxSocketsServer_report`.
 
 Whenever the `report_new_connection` function is called, a lot of message-send-and-receive-activity was already done such that we can expect that all connection communication is complete. In the callback, the event of the new connection is mapped to the main thread by emitting an object of type `CjvxReportCommandRequest_rm`. This object has the purpose to re-schedule an event to return in the main thread:
 
@@ -45,5 +75,83 @@ CjvxSignalProcessingTechnologySocket::report_new_connection(IjvxSocketsConnectio
 }
 ```
 
-The purpose of the message is to pass the connection pointer toegether with the id `JVX_SCHEDULE_ID_NEW_CONNECTION`. The re-scheduled event will then pop-up in the main thread in the callback
-`schedule_main_loop(jvxSize rescheduleId, jvxHandle* user_data)` which is part of the same class and sees the passed id and the connection pointer in arguments `rescheduleId` and `user_data`.
+The purpose of the message is to pass the connection pointer toegether with the id `JVX_SCHEDULE_ID_NEW_CONNECTION`. 
+
+# Map the pending Device to Become Device in the main Thread
+
+The re-scheduled event will then pop-up in the main thread in the callback
+`schedule_main_loop(jvxSize rescheduleId, jvxHandle* user_data)` which is part of the same class and sees the passed id and the connection pointer in arguments `rescheduleId` and `user_data`. In the rescheduling callback, the pending device is _moved_ into the list of regular devices:
+
+```
+jvxErrorType 
+CjvxSignalProcessingTechnologySocket::schedule_main_loop(jvxSize rescheduleId, jvxHandle* user_data)
+{
+	std::string ident;
+	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
+	switch (rescheduleId)
+	{
+	case JVX_SCHEDULE_ID_NEW_CONNECTION:
+	{
+		// New Connection established
+		JVX_LOCK_MUTEX(safeAccessConnections);
+		auto elm = pendig_activate.begin();
+		for (; elm != pendig_activate.end();elm++)
+		{
+			if (elm->second->theSMachine.localState == jvxAudioSocketsState::JVX_AUDIOSTATE_XCHANGE_INIT)
+			{
+				jvxBool nmSet = false;
+				jvxSize cnt = 0;
+				std::string uniqueName;
+				jvxAudioSocketParameters params;
+				elm->second->data_slave(&params);
+				uniqueName = params.nameConnection;
+				while (1)
+				{
+					uniqueName = params.nameConnection;
+					if (cnt != 0)
+					{
+						uniqueName += "<" + jvx_size2String(cnt) + ">";					
+					}
+					cnt++;
+					jvxBool foundIt = false;
+					auto elmD = _common_tech_set.lstDevices.begin();
+					for (;elmD != _common_tech_set.lstDevices.end(); elmD++)
+					{
+						jvxApiString astr;
+						elmD->hdlDev->description(&astr);
+						if(astr.std_str() == uniqueName)
+						{
+							foundIt = true;
+							break;
+						}
+					}
+					if (!foundIt)
+					{
+						params.nameConnection = uniqueName;
+						break;
+					}
+				}
+
+				res = elm->second->accept_slave(&params);
+				assert(res == JVX_NO_ERROR); // <- this must be observed :-)
+
+				oneDeviceWrapper elmAdd;
+				elmAdd.hdlDev = static_cast<IjvxDevice*>(elm->second);
+				ident = elm->second->_common_set_min.theDescription;
+				_common_tech_set.lstDevices.push_back(elmAdd);
+			}
+		}
+		JVX_UNLOCK_MUTEX(safeAccessConnections);
+
+		report_device_was_born(ident);
+
+		res = JVX_NO_ERROR;
+	}
+	break;	
+	}
+	return res;
+}
+```
+
+The movement is done by adding the pointer into the list stored in variable `_common_tech_set.lstDevices`. Then, in the final step, the call of member function `report_device_was_born(ident)` will inform the system that there is actually a new device available.
+
