@@ -69,11 +69,11 @@ CjvxSignalProcessingTechnologySocket::report_server_connect(const char* descript
 }
 ```
 
-We already allocate a device in this thread but we store it in a private list `pending_active` at this moment. Naturally, the allocation of the device must be secured by a mutex since the list will be accessed by the dedicated as well as the main thread in the future. The devices in the `pending_active` list are not yet ready for exposure.
+We already allocate a device in this thread but we store it in a private list `pending_active` at this moment. Naturally, the allocation of the device must be secured by a mutex since the list will be accessed from within the dedicated as well as from within the main thread in the future. The devices in the `pending_active` list are not yet ready for exposure.
 
-After this first allocation steps, additional network traffic and handshake communication is expected to be happening. Finally, a callback `report_new_connection` is the location where the connection is fully established such that a new device can be reported to be avaiable  for operation. Again, the underlying thread is bound to the message receive thread of the sub module `CjvxSocketsServer` which waits for incoming connections on a socket. The `report_new_connection` is the member function of the interface class `IjvxSocketsServer_report`.
+After the first allocation steps, in the object to represent an i/o stream in the `jvxSpTSocketSignal` project, additional network traffic and handshake communication happens to establish the underlying network connection for the i/o stream. Finally, a callback `report_new_connection` indicates that the connection is fully established. At this moment, the new device can be reported to be available for operation in the main thread in AudYoFlo. Just for the sake of completeness: the thread in which `report_new_connection` is triggered is bound to the message receive thread of the sub module `CjvxSocketsServer` which waits for incoming connections on a socket. The `report_new_connection` is the member function of the interface class `IjvxSocketsServer_report`.
 
-Whenever the `report_new_connection` function is called, a lot of message-send-and-receive-activity was already done such that we can expect that all connection communication is complete. In the callback, the event of the new connection is mapped to the main thread by emitting an object of type `CjvxReportCommandRequest_rm`. This object has the purpose to re-schedule an event to return in the main thread:
+All object state switches and other AudYoFlo specific issues are required to happen within the (single) main thread. So far, the incoming i/o streams, however, do not yet live in the main thread. Therefore, in the callback, the event of the new connection is mapped to the main thread by emitting an object of type `CjvxReportCommandRequest_rm`. By emitting this object will trigger a callback which is re-scheduled to return in the main thread:
 
 ```
 jvxErrorType
@@ -88,7 +88,7 @@ CjvxSignalProcessingTechnologySocket::report_new_connection(IjvxSocketsConnectio
 }
 ```
 
-The purpose of the message is to pass the connection pointer toegether with the id `JVX_SCHEDULE_ID_NEW_CONNECTION`. 
+In this re-schedule operation the connection pointer is passed as an argument that will transfer from the dedicated to the main thread. The id `JVX_SCHEDULE_ID_NEW_CONNECTION` can be used to allow multiple re-schedule operation which is not necessary here. 
 
 ## Mapping the Pending Device to become a valid Device in the Main Thread
 
