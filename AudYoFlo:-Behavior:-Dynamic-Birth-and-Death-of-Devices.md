@@ -181,8 +181,9 @@ The new born device hence shows up in the implementation of the class for interf
 jvxErrorType IjvxReportSystem::request_command(const CjvxReportCommandRequest& request);
 ```
 
+![image](https://user-images.githubusercontent.com/90890203/229846935-4025ae47-d2f6-4125-b1b8-fa75fff6a767.png)
 
-## Activation of the newly Born Device
+## Activation of the New Born Device
 
 The implementation of the class `IjvxAutomation` in most cases involves the class `CjvxAutomation`. This class is defined in the library `jvx-automate` and provides default implementations. In the case of the report of a new born device, the class maps the `request_command` call to a call of the function 
 
@@ -209,6 +210,9 @@ classDerived::handle_report_ident(jvxReportCommandRequest req,
 ```
 
 The involved default implementation automatically activates the new born device.
+
+![image](https://user-images.githubusercontent.com/90890203/229847962-8c30bfb1-c457-4a1a-9d64-b4dbbb1435d4.png)
+
 
 ## Connecting the New Device
 
