@@ -4,7 +4,7 @@ In these kinds of cases, a good approach is to let devices of a technology be _b
 
 In this chapter, the typical procedures to integrate new born devices into the signal processing chain will be explained in detail in the following, starting from the very first indication to report a new stream all the way to the last indication that indicates that the device has been killed and is not longer present in the signal processing main functional graph.
 
-The steps to be taken to handle dynamic audio streams are the following:
+The steps to be taken to handle dynamic audio streams are the following for the case of a new device being created:
 
 1) Report that a new stream is pending in a dedicated non-main thread,
 2) map the pending stream to become a device in the main thread,
@@ -13,7 +13,7 @@ The steps to be taken to handle dynamic audio streams are the following:
 5) testing the processing chain to distribute the processing parameters and finally
 6) Start processing.
 
-Once processing is over, the following steps are required to allow the new device to be deactivated and to be killed. In detail, this involves the following steps:
+Once processing is over, the following steps are required to allow the new device to be deactivated and to be killed. In detail, this involves the following steps for the device to be removed:
 
 7) Stop processing of the chain,
 8) disconnect the chain,
@@ -26,7 +26,11 @@ The steps in detail will be subject to the remainder of this document section. W
 <AudYoFlo>/sources/jvxComponents/jvxSignalProcessingTechnologies/jvxSpTSocketSignal
 ```
 
-# Reporting a Pending Device in a Dedicated Thread
+# New Devices Appearing
+
+The following logic steps are involved when a new device started to live:
+
+## Reporting a Pending Device in a Dedicated Thread
 
 Typically, pending new devices are detected in threads which operate outside of the main thread. A new connection is spawned in this thread on the very first sign of activity and stored in a list for objects in state pending. In the example application, the first indication of a new device is reported whevener there is incoming data on the socket which is operated in a thread which is bound to the message receive thread of the sub module `CjvxSocketsServer` waiting for incoming connections. In that case the following callback is triggered:
 
@@ -77,7 +81,7 @@ CjvxSignalProcessingTechnologySocket::report_new_connection(IjvxSocketsConnectio
 
 The purpose of the message is to pass the connection pointer toegether with the id `JVX_SCHEDULE_ID_NEW_CONNECTION`. 
 
-# Map the pending Device to Become Device in the main Thread
+## Mapping the Pending Device to become a valid Device in the Main Thread
 
 The re-scheduled event will then pop-up in the main thread in the callback
 `schedule_main_loop(jvxSize rescheduleId, jvxHandle* user_data)` which is part of the same class and sees the passed id and the connection pointer in arguments `rescheduleId` and `user_data`. In the rescheduling callback, the pending device is _moved_ into the list of regular devices:
@@ -159,6 +163,8 @@ The movement is done by adding the pointer into the list stored in variable `_co
 jvxErrorType IjvxReportSystem::request_command(const CjvxReportCommandRequest& request);
 ```
 
+## Activation of the newly Born Device
+
 The implementation of the class `IjvxAutomation` in most cases involves the class `CjvxAutomation`. This class is defined in the library `jvx-automate` and provides default implementations. In the case of the report of a new born device, the class maps the `request_command` call to a call of the function 
 
 ```
@@ -185,7 +191,27 @@ classDerived::handle_report_ident(jvxReportCommandRequest req,
 
 The involved default implementation automatically activates the new born device.
 
+## Connecting the New Device
 
+## Testing the Data Processing Chain Involving the New Device
+
+## Starting the New Device
+
+# End of Lifetime of a Dynamic Device
+
+If the lifetime of a device ends, all active structures must be removed. Typically, again, this is triggered by an event in a thread other than the main thread. What will be required first is that the condition of the end-of-lifecycle will bring the device in a state in which there is no more real data io happening. An approach could be to set a flag to indicate the state of shutting down the device.
+
+Then, the following steps are involved:
+
+## Stopping the Processing Chain
+
+## Disconnecting the Processing Chain
+
+## Deactivating the Device
+
+
+
+## Removing all Remaining Structures
 
 
 
