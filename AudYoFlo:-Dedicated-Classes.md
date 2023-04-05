@@ -2,6 +2,6 @@ This section contains some class specific descriptions and there is one page for
 
 [[ AudYoFlo: Classes: CjvxBareNode1ioRearrange ]]
 
-[[ AudYoFlo: Class Templates: Extending CjvxBareNode1io_xx Classes with Sub Chains ]]
+[[ AudYoFlo: Class Templates: Extending CjvxBareNode1ioX Classes with Sub Chains ]]
 
 [[ AudYoFlo: Classes: HjvxMicroConnection ]]
