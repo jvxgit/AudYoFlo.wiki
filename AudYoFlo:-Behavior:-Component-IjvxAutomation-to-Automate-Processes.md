@@ -1,0 +1,8 @@
+Simple audio processing applications are organized in a straight forward way: there is an audio device which provides input data which is processed by the audio node. The output from the audio node is forwarded to the audio device and finally rendered by the connected soundcard. The involved mechanisms of automation are the _connection rules_ as well as the inherent parameter negotiations. These mechanisms allow the user to select different audio technologoes, audio devices and also audio nodes if desired.
+
+In more complex processing schemes, however, connections are added and removed dynamically. Every connection typically involves a device component that has been dynamically spawned. From the spawned device to the running connection, several steps are often required to have the chain up and running propperly. The mentioned default mechansims _connection rules_ and parameter negotiations are in use but no longer sufficient. Therefore, another component type is defined that helps applications to **automate** all required steps: The component of type `JVX_COMPONENT_SYSTEM_AUTOMATION`.
+
+# Interfaces of Components of Type `JVX_COMPONENT_SYSTEM_AUTOMATION`
+
+The component of type is a component to fulfill interface type `IjvxSimpleComponent`. Two additional interfaces are defined to receive events from the host that drive automation steps, interface `IjvxReportSystem`  and interface `IjvxAutoDataConnect`. The interface `IjvxReportSystem` allows the automation component to receive event objects that are emitted to the host via the `IjvxReportSystem` interface exposed by the host. 
+
