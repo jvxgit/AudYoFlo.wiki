@@ -314,6 +314,33 @@ CjvxSignalProcessingTechnologySocket::return_device(IjvxDevice* dev)
 
 The shown function here plays an important role as it needs to wait for the connection to complete successfully.
 
+## Special Consideration: Disconnect on End of Program
 
+A special consideration is required to properly deal with the end of program executaion with an active dynamic device. In this case, we need to shutdown the device and the associated i/o stream properly. This is typically required in the device `deactivate` function. This function is typically part of the main thread and is the location at which we trigger the end of the i/o stream. The shutdown will then completely finish in the thread related to the involved technology but has some contact requests to structures from the main struct and is always in danger to produce a deadlock.
 
+Every connected technology provides different constraints and demands a good design to operate without deadlock. An example implementation of the `deactivate` function of a sip device is given as follows:
+
+```
+jvxErrorType
+CayfBaresipDevice::deactivate()
+{
+	jvxErrorType res = _pre_check_deactivate();
+	if (res == JVX_NO_ERROR)
+	{
+		...
+
+		if(theCall)
+		{ 
+			parentTech->baresip_ayfctrl_trigger_command(CayfBaresipTechnology::ayfBaresipSyncCommands::BARESIP_SYNC_COMMAND_HUP, theCall);
+			while (theCall)
+			{
+				JVX_SLEEP_MS(200);
+			}
+		}
+	}
+	return (res);
+}
+```
+
+The i/o streaming technology is shutdown by calling the function `baresip_ayfctrl_trigger_command` in which the streaming thread is driven to hang up the connection. The important handle is the argument `theCall`: It indicates that a call is up and running when entering the loop to drive the hangup. The end of the connection actually happens in the specific thread and indicates that the connection has gone if the variable `theCall `becomes a `nullptr`. This, however, happens in the parallel non-main thread! In the case of this example, it is very important that the trigger function is **outside** the protecting lock - otherwise, the non-main thread would not be able to take the lock to protect `theCall` and a deadlock would be the result.
 
