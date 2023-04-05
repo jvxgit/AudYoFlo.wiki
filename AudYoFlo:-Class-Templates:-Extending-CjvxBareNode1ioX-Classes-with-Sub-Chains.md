@@ -44,11 +44,11 @@ Principally, the sub chaining simplfies interacting from the outside: From the h
 
 ## Creating a class for the Integrating Component
 
-In order to create the "integrating component", a new class must be implemented on the basis of the base class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` or `AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange>`. In the following we will run the template `CayfAuNFixedConnection` on the class `CjvxBareNode1io_rearrange`. However, the mechanism also works with class `CjvxBareNode1io_zerocopy` due to the parameterization as a template.
+In order to create the "integrating component", a new class must be implemented on the basis of the base class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange> >` or `AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange>`. In the following we will run the template `CayfAuNFixedConnection` on the class `CjvxBareNode1ioRearrange`. However, the mechanism also works with class `CjvxBareNode1io_zerocopy` due to the parameterization as a template.
 
 ```plaintext
 #include "CjvxAuNSubChain.h"
-#include "jvxNodes/CjvxBareNode1io_rearrange.h"
+#include "jvxNodes/CjvxBareNode1ioRearrange.h"
 #include "CayfAuNFixedConnection.h"
 ```
 
@@ -56,13 +56,13 @@ Then, the new class is declared as
 
 ```plaintext
 class CayfAuNMyNewClass : 
-      public CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >
+      public CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange> >
 {
   ...
 }
 ```
 
-This class can be realized with all hints and tricks as described in the documentation for the base class `CjvxBareNode1io_rearrange`. However, the sub chain may be involved as desired when processing is performed. 
+This class can be realized with all hints and tricks as described in the documentation for the base class `CjvxBareNode1ioRearrange`. However, the sub chain may be involved as desired when processing is performed. 
 
 ### Specifying the Integrated Components by Location
 
@@ -96,7 +96,7 @@ Here, the argument `moduleName` is used to identify the integrated component. Th
 
 ### Adressing the Integrating Component via Interface Reference
 
-The call to attach the components may be called from within the new component. In this case, it is sufficient to derive our class from base class `AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange>`. If it is desired that the components shall be specified from outside our integrating component, there is an additional property `/iface/ex_interface` which can be adressed through the property interface, e.g.,
+The call to attach the components may be called from within the new component. In this case, it is sufficient to derive our class from base class `AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange>`. If it is desired that the components shall be specified from outside our integrating component, there is an additional property `/iface/ex_interface` which can be adressed through the property interface, e.g.,
 
 ```plaintext
 IjvxPropertyExtender* pExt = nullptr; 
@@ -140,7 +140,7 @@ public:
 		const char* str, jvxSize uniqueId = JVX_SIZE_UNSELECTED) = 0;
 };
 ```
-This option can be activated by using the class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1io_rearrange> >` as the base class.
+This option can be activated by using the class `CayfAuNSubChain<AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange> >` as the base class.
 
 Principally, the specified integrated components are linked in a linear chain in the order as specified. 
 
