@@ -2,6 +2,8 @@
 
 [[ AudYoFlo: Behavior: Running the Test Operation on Chains ]]
 
+[[ AudYoFlo: Behavior: Negotiation of Processing Parameters ]]
+
 [[ AudYoFlo: Behavior: Processing Subchains ]]
 
 [[ AudYoFlo: Behavior: Report of Property Set Triggers ]]
