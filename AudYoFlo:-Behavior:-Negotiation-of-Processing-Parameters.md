@@ -1,1 +1,3 @@
-![grafik](https://user-images.githubusercontent.com/90890203/235425644-1c8a8b5d-1e84-4101-9b30-90d9bdc296bb.png)
+![grafik](https://user-images.githubusercontent.com/90890203/235500609-d44db97c-c7c2-49f5-b38b-c144add00759.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/235500666-7cbd9a49-7782-4c05-9e05-56bb7f3c5a06.png)
