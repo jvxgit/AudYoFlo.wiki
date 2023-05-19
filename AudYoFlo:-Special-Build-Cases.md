@@ -46,6 +46,7 @@ The msys2 system is prepared by taking the following steps:
 pacman -S yasm
 pacman -S make
 pacman -S base-devel
+pacman -S unzip
 ```
 
 2) In file `msys2.ini`which is part of the `msys2` installation, uncomment line 
