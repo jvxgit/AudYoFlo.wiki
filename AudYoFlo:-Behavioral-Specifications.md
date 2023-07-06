@@ -10,6 +10,8 @@
  
 [[ AudYoFlo: Behavior: Http Commands (Curl) to Control the AudYoFlo Web Host ]]
 
+[[ AudYoFlo: Behavior: Interaction of Webserver and AudYoFlo Host ]]
+
 [[ AudYoFlo: Behavior: Component IjvxAutomation to Automate Processes ]]
 
 [[ AudYoFlo: Behavior: Dynamic Birth and Death of Devices ]]
