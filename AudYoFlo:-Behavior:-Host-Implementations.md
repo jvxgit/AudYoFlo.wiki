@@ -1,0 +1,1 @@
+Every AudYoFlo application comes along with a central component, denoted as the host. This host holds all components and is addressed from external to involve, connect and start components.
