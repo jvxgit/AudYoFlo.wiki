@@ -4,4 +4,42 @@ Depending on the application characteristic, a different type of host is require
 
 In the following diagram, the two main hosts and the involved interfaces are summarized:
 
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/bad2b8f2-689f-4266-aca2-61ce3209a95e)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/148f1d11-2dd0-453e-82e4-631a2599d954)
+
+Obviously, the interfaces ``IjvxFactoryHost`` defines a subset of interfaces of the interface ``IjvxHost``. Besides the interfaces within the derivation graph, in particular the inter ``IjvxToolsHost`` is exposed by both variants whereas the implementation naturally is different due to different feature sets.
+
+# Exposed Interfaces
+
+The involved classes expose interface functions, in particular as described in the following chapters.
+
+## Interface ``IjvxHostInteraction``
+This interface defines options to control the host bindings. E.g., libraries can be added and controlled. The member functions in detail are:
+
+```
+JVX_INTERFACE IjvxHostInteraction
+{
+	
+public:
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_external_report_target(IjvxReport* hdl) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_external_report_on_config(IjvxReportOnConfig* callbackStruct) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_report_state_switch(IjvxReportStateSwitch* callbackStruct, const char* tag) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_report_state_switch(IjvxReportStateSwitch* callbackStruct) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_component(
+		IjvxObject* theObj, IjvxGlobalInstance* theGlob,
+		const char* locationDescription, 
+		jvxBool allowMultipleInstance = false, 
+		jvxInitObject_tp funcInit = NULL, 
+		jvxTerminateObject_tp funcTerm = NULL) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_component(IjvxObject* theObj) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_interface(jvxHandle* theHdl, jvxInterfaceType theIFacetype) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_interface(jvxHandle* theHdl, jvxInterfaceType theIFacetype) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_component_load_blacklist(jvxComponentType theTp, jvxBool targetBlackList = true) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION remove_component_load_blacklist(jvxComponentType theTp, jvxBool targetBlackList = true) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_component_load_filter_function(jvxLoadModuleFilterCallback, jvxHandle* priv) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION store_config(const char* token, const char* cfgToken, jvxBool overwrite_old = true) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION copy_config(const char* token, jvxApiString* strReturn) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_config(const char* token) = 0;
+};
+```
+
