@@ -59,5 +59,5 @@ public:
 
 The host categories are implemented in different host implementations as shown in the following. The main goal in all host implementations is to avoid the existance of code duplicates, therefore, derived classes as well as template mixins are used.
 
-![grafik]("https://github.com/jvxgit/AudYoFlo/assets/90890203/665bb2ea-0b11-453b-93c7-ebaadaa6d4a0" "width=20")
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/665bb2ea-0b11-453b-93c7-ebaadaa6d4a0)
 
