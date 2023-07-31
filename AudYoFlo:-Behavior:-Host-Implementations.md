@@ -55,3 +55,9 @@ public:
 };
 ```
 
+# Class Implementations
+
+The two host categories are implemented in different host implementations as shown in the following:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/665bb2ea-0b11-453b-93c7-ebaadaa6d4a0)
+
