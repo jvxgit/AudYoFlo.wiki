@@ -168,20 +168,35 @@ and
 
 In this case, the new component is the component with id 7 for the type ``JVX_COMPONENT_AUDIO_NODE``.
 
+## Testing that the New Component is Loaded
 
+Now, we can already run the application and see how the new component is loaded by revieweing the applications output:
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ff339a8e-b7b8-449a-a2ac-f1204f5af4b8)
 
+Another way to review it is to list all available audio node components in the UI:
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/dd46cb5d-9f3b-4f91-8df3-1ca966669df1)
 
+The new component is loaded but it is not yet active.
 
+## Activating the New Component on Initialization
 
+The activation of the new component at boot time can be achieved by adding an entry to the table ``componentsOnLoad_algorithms`` which is located in the file ``ayfbinrender-hostconfig.cpp`` in our example file:
 
-Then, we need to re-run the cmake build command for the latest modifications to take effect.
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/1ad7fd53-ac9c-4e3e-9889-5b403005a57d)
 
+This field is associated in function ``jvx_configure_factoryhost_features`` which is also part of the file ``ayfbinrender-hostconfig.cpp``:
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/df128d66-9433-489d-bb8a-521de99338fc)
 
+Note that the component can only be activated if the number of slots is setup large enough. This happens further down in function ``jvx_configure_factoryhost_features``:
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2d1d8b74-0b46-401b-8861-ea4c57c2da4f)
 
+In this case it means that the number of audio nodes is unlimited.
 
- The latter is required to 
+The new component can be reviewed in the host in slot #1 as demonstrated in the following:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/8b3126cb-5df4-4b79-bfd2-d7f8e1529207)
 
