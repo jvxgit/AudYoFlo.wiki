@@ -1,0 +1,2 @@
+An in-place audionode is one that processes input audio data into output audio data. The term ``in-place`` indicates that the input data format is identical to that of the output data. Therefore, the processing may operate on the outputbuffer directly since input and output data buffers may be identical. Note, however, that even though foreseen as an in-place processor, it may be the case that input and output buffers are not identical buffers- e.g., if the node is operated in a multithreaded, pipelined environment.
+
