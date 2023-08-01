@@ -136,6 +136,41 @@ This includes the ``activate/deactivate`` functions called on the beginning of t
 
 The new component is now ready to be used in an application to test parameter forwarding and signal processing.
 
+# Involving the New Component in the Application
+
+The new component is involved in the main host application by attaching the static library to the main application and exposing the entry functions. 
+
+## Adding the Header and the Library of the New Component to the Application
+
+At first, we add the include path for our component to the search path of the host application:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/0b7c2300-e102-48b1-80d5-ec8ba7d9865f)
+
+Then, we add the library:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/316a3ee9-f688-4bc0-b14b-ce9b42971929)
+
+Note that the component may be required in different versions of the host application, e.g. the web host or the flutter import library dll. In the example, we do add it only the QT host application.
+
+## Loading the Library Entry Functions in the Initialization Loop
+
+The components required in the application are deployed to the application in the call to function ``jvx_access_link_objects`` which is called in the application initialization code. Therefore, we add header file include as well as initialization code to the file ``ayfbinrender-components.cpp`` which is part of the QT application host application,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/a44e9055-6115-4004-ad5a-bbb2bbde50b1)
+
+Here, we add the include file and an entry in function ``jvx_access_link_objects`` on the case of component type ``JVX_COMPONENT_AUDIO_NODE``:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/31ba4cee-d5ac-4870-9485-976fe2027bb6)
+
+and
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/94167ee8-528e-439a-8a3e-d79a861e25fc)
+
+In this case, the new component is the component with id 7 for the type ``JVX_COMPONENT_AUDIO_NODE``.
+
+
+
+
 
 
 
