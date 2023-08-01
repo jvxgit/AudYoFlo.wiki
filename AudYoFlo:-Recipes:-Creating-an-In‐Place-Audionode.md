@@ -212,7 +212,27 @@ The green connectors indicate that no connections are established. The connectio
 
 The new component shall run between the binaural audio mixer and the output device connector:
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/15c5ba3f-ce8c-46fd-b9a0-ec17a453b3a9)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2c96b3d3-4364-4203-a06f-1ba85391798b)
 
-The component is addressed by the slot id which is "1" for the new component.
+The component is addressed by the slot id which is "1" for the new component. The bridge defined by 
+
+```
+res = theDataConnectionDefRuleHdl->add_bridge_specification(
+	jvxComponentIdentification(JVX_COMPONENT_AUDIO_NODE, 0, 0),
+	"*", "default",
+	jvxComponentIdentification(JVX_COMPONENT_AUDIO_NODE, 1, 0),
+	"*", "default", "ABridge_mixer_to_ctc_node", false, false);
+```
+
+defines the linkage between the binaural mixer and the CTC component. 
+
+When starting the host this time, the module shows up as connected:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ea3c4cb1-d53a-4606-b481-179c72e554de)
+
+The component also shows up in the generic property viewer,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/376de05d-9996-4421-bd7b-de1c9022bf10)
+
+At this position, the connection parameters are valid since the new component integrates into the overall data signal processing chain.
 O:\ayfdevelop\AudYoFlo\sources\sub-projects\ayfbinrender\sources\shared\
