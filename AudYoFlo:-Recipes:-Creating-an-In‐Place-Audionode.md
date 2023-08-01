@@ -200,3 +200,19 @@ The new component can be reviewed in the host in slot #1 as demonstrated in the 
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/8b3126cb-5df4-4b79-bfd2-d7f8e1529207)
 
+## Involving the New Component in the Signal Processing Chain
+
+In the current setup, the new component is not part of the signal processing chain:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/20dfc8ce-509c-46df-ac4a-6fd8998026d7)
+
+The green connectors indicate that no connections are established. The connections are defined as a connection rule which is setup in file ``ayfbinrender-connectrules.cpp`` in function ``jvx_default_connection_rules_add``:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/d70ef3d1-12d4-4223-8852-02f42bc50509)
+
+The new component shall run between the binaural audio mixer and the output device connector:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/15c5ba3f-ce8c-46fd-b9a0-ec17a453b3a9)
+
+The component is addressed by the slot id which is "1" for the new component.
+O:\ayfdevelop\AudYoFlo\sources\sub-projects\ayfbinrender\sources\shared\
