@@ -57,8 +57,7 @@ Finally, we need to adapt the file ``componentEntry.cpp`` to make sure the modif
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/4bea6d14-932a-4267-82b3-1093e6a4323f)
 
-
-
+Then, we need to re-run the cmake build command for the latest modifications to take effect.
 
 
 
