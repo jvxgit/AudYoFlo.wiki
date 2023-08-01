@@ -1,6 +1,6 @@
 An in-place audionode is one that processes input audio data into output audio data. The term ``in-place`` indicates that the input data format is identical to that of the output data. Therefore, the processing may operate on the output buffers directly since input and output data buffers may be identical. Note, however, that even though foreseen as an in-place processor, it may be the case that input and output buffers are **not** identical buffers - e.g., if the node is operated in a multithreaded, pipelined environment.
 
-In this section, we will start to add a signal processing node which we will then configure to become an audio node. We will then add a C library to realize the core algorthm.
+In this section, we will start to add a signal processing node which we will then configure to become an audio node. This audio node will then become part of an application and involved in the processing chain. Finally, we will add a C library to realize the core algorithm. The new class is part of a project denoted as ``ayfbinrender`` which is not part of the ``AudYoFlo`` repository. This project shall be extended by a cross talk canceller component which is our new component. Even though the project ``ayfbinrender`` is not available here, the structure of the project is identical to all other sub-projects. Hence, all relations described in the following also apply to every other sub project.
 
 # Create the Signal Processing Audio Node
 At first, we will create and involve a signal processing audio node. This implies multiple steps to be described in this chapter.
@@ -92,7 +92,49 @@ We re-compile the component in order to check functionality:
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/f4992b1e-9b1e-4897-b080-e5f15f6ccfaf)
 
+## Basic Functionality of the Class
 
+The new class implements only the most commonly used member functions:
+
+```
+class CAyfAuNCTC: public CjvxBareNode1io, public genAuNCTC_node
+{
+	 
+private:
+public:
+
+	JVX_CALLINGCONVENTION CAyfAuNCTC(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
+	~CAyfAuNCTC();
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
+
+	// ===============================================================
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)override;
+
+	// ===============================================================
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
+		IjvxConfigProcessor* processor,
+		jvxHandle* sectionToContainAllSubsectionsForMe,
+		const char* filename,
+		jvxInt32 lineno)override;
+
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
+		IjvxConfigProcessor* processor,
+		jvxHandle* sectionWhereToAddAllSubsections)override;
+
+	// ===============================================================
+
+	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_bypass_mode);
+}; 
+```
+
+This includes the ``activate/deactivate`` functions called on the beginning of the lifecycle of the component and the function 
+``process_buffers_icon`` which is the main processing bufferswitch callback. The functions ``put_configuration/get_configuration`` are optional to store and read entries in the configuration file. The function ``set_bypass_mode`` is a callback in the property code that is called whenever the property ``bypass`` is set.
+
+The new component is now ready to be used in an application to test parameter forwarding and signal processing.
 
 
 
