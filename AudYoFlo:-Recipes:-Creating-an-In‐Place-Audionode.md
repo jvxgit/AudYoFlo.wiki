@@ -47,19 +47,20 @@ Now, the new project is part of the build solution in Visual Studio:
 
 In the next step, we need to adapt the filenames to match our new project. We can do this in Visual Studio, e.g.:
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/5c132fba-463d-40a0-a4c4-1f4cc9a3bdf9)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/c5c20348-d8a5-4244-b9e8-d735d1fbfaa8)
 
 Also, we need to adapt the ``CMakeLists.txt`` file as follows:
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2813659c-ff13-4ec1-88e4-2d9d4a37468c)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ba0d3084-0bf0-4658-b2fc-3ee98852f8d3)
 
 Finally, we need to adapt the file ``componentEntry.cpp`` to make sure the modified filenames, the desired component type as well as the descriptor tags match our need,
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/4bea6d14-932a-4267-82b3-1093e6a4323f)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2a39e09a-5392-413b-aa56-3d7721049da9)
 
-and the include statement in the file ``CayfSpNCTC.cpp``,
+and the include statement in the file ``CayfAuNCTC.cpp`` to match the new filenames,
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/d4772259-9654-4f74-aeba-2eb392c586a7)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/8bef8916-06bb-4547-9c28-fe534b588cc4)
+
 
 
 Then, we need to re-run the cmake build command for the latest modifications to take effect.
