@@ -53,9 +53,14 @@ Also, we need to adapt the ``CMakeLists.txt`` file as follows:
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2813659c-ff13-4ec1-88e4-2d9d4a37468c)
 
-Finally, we need to adapt the file ``componentEntry.cpp`` to make sure the modified filenames, the desired component type as well as the descriptor tags match our need:
+Finally, we need to adapt the file ``componentEntry.cpp`` to make sure the modified filenames, the desired component type as well as the descriptor tags match our need,
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/4bea6d14-932a-4267-82b3-1093e6a4323f)
+
+and the include statement in the file ``CayfSpNCTC.cpp``,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/d4772259-9654-4f74-aeba-2eb392c586a7)
+
 
 Then, we need to re-run the cmake build command for the latest modifications to take effect.
 
