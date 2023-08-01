@@ -1,2 +1,40 @@
-An in-place audionode is one that processes input audio data into output audio data. The term ``in-place`` indicates that the input data format is identical to that of the output data. Therefore, the processing may operate on the outputbuffer directly since input and output data buffers may be identical. Note, however, that even though foreseen as an in-place processor, it may be the case that input and output buffers are not identical buffers- e.g., if the node is operated in a multithreaded, pipelined environment.
+An in-place audionode is one that processes input audio data into output audio data. The term ``in-place`` indicates that the input data format is identical to that of the output data. Therefore, the processing may operate on the output buffers directly since input and output data buffers may be identical. Note, however, that even though foreseen as an in-place processor, it may be the case that input and output buffers are **not** identical buffers - e.g., if the node is operated in a multithreaded, pipelined environment.
+
+# Getting Started: Copy Example Code
+
+There is a base class which acts as a template for in-place components: class ``CjvxBareNode1io``. We start the development of a new component by creating a project which exposes a component. We can do so by copying the example code from 
+
+```
+sources/jvxComponents/jvxSignalProcessingNodes/templates/jvxSpNSimpleZeroCopy
+```
+
+to the desired location of our new component:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/0f96ccb3-2b58-4e93-a995-405709072a65)
+
+Then, we change the name of the folder and the project to yield the new project denoted as ``ayfAuNCTC`` in this example:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/8e333209-2bd6-4fcb-9e85-300d6ddcb7b9)
+
+Then, we need to involve the new project to become part of our cmake build tree. In the example, the project ``ayfbinrender`` of which the new component shall become part of, has a project specific ``CMakeLists.txt`` file which we need to edit at the following location:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2ef3bf06-7370-4c67-8de4-5c93f7a37e11)
+
+Finally, our new project must get a unique name. We therefore open the local ``CMakeLists.txt`` file to edit the project name:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/eb1ff44e-955d-49a3-b1af-12c104d9d0d8)
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/9a8329b6-8dd1-49e4-9ea8-c52f1ef29d47)
+
+We can still keep the original names of the involved source files for now and then run the main cmake configuration step:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/47781f84-84f1-47f7-9066-9a2204013f3a)
+
+## Editing the Source Code Filenames
+
+
+
+
+
+ The latter is required to 
 
