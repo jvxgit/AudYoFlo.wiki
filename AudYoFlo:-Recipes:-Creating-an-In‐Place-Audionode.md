@@ -59,7 +59,43 @@ Finally, we need to adapt the file ``componentEntry.cpp`` to make sure the modif
 
 and the include statement in the file ``CayfAuNCTC.cpp`` to match the new filenames,
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/8bef8916-06bb-4547-9c28-fe534b588cc4)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/1cbafcde-2783-4ba5-bd12-94ec712ad777)
+
+## Modifying the Class Names
+Next, the name of the main component class shall be modified. This can be done by editing the header file, the implementation and the file componentEntry.cpp:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/651d4b57-ef10-4470-8737-efb2570abdbf)
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/f4142d45-d417-4385-b8a3-bf77001c464f)
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/3014ff72-0bab-4b78-ad78-15c9bd86f2a8)
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/999d76e6-12a9-4448-8bdf-4c3b6f6c2cd3)
+
+In the last step we may modify the name of the property code generation in file ``exports_node.pcg``:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/3e15bff6-d375-44c6-99ca-2550096fbcce)
+
+and need to adapt that name also in the component class definition:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/725bdcd6-d620-4d54-9e90-418cba06ee71)
+
+and in the class implementation by search and replace,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/1362a17e-b050-4f14-9e74-67994a491c9f)
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2600b31d-3e97-437f-99bd-430f49b17a0f)
+
+We re-compile the component in order to check functionality:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/d66c49d5-e0b8-4c91-ac83-b5d2418abc86)
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/f4992b1e-9b1e-4897-b080-e5f15f6ccfaf)
+
+
+
+
+
 
 
 
