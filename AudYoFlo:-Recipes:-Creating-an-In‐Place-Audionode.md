@@ -1,6 +1,11 @@
 An in-place audionode is one that processes input audio data into output audio data. The term ``in-place`` indicates that the input data format is identical to that of the output data. Therefore, the processing may operate on the output buffers directly since input and output data buffers may be identical. Note, however, that even though foreseen as an in-place processor, it may be the case that input and output buffers are **not** identical buffers - e.g., if the node is operated in a multithreaded, pipelined environment.
 
-# Getting Started: Copy Example Code
+In this section, we will start to add a signal processing node which we will then configure to become an audio node. We will then add a C library to realize the core algorthm.
+
+# Create the Signal Processing Audio Node
+At first, we will create and involve a signal processing audio node. This implies multiple steps to be described in this chapter.
+
+## Getting Started with the Audio Node: Copy Example Code
 
 There is a base class which acts as a template for in-place components: class ``CjvxBareNode1io``. We start the development of a new component by creating a project which exposes a component. We can do so by copying the example code from 
 
