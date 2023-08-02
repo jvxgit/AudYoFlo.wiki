@@ -235,4 +235,19 @@ The component also shows up in the generic property viewer,
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/376de05d-9996-4421-bd7b-de1c9022bf10)
 
 At this position, the connection parameters are valid since the new component integrates into the overall data signal processing chain.
-O:\ayfdevelop\AudYoFlo\sources\sub-projects\ayfbinrender\sources\shared\
+
+# Processing Parameter Negotiations
+
+The new component is now engaged into the signal processing chain. The processing parameters, however, are not constraint when using the default configuration. The component accepts all kinds of data at any samplerate in buffers of any size for any numbr of channels. The only constraint is that input and output data is identical - yielding in-place processing.
+
+The default behavior can be modified as follows:
+## Deactivating In-Place Processing
+
+The involved processing is in-place - that is, the input and the output buffers are identical. This requires that the data struct to link the objects is forwarded in the prepare step. We can prevent this by setting 
+
+```
+_common_set_ldslave.zeroCopyBuffering_cfg = true;
+```
+ 
+in the destructor. In that case, however, we need to obtain input and output buffers in the processing callback.
+
