@@ -278,6 +278,28 @@ If a zerocopy component shall not forward the request to change processing param
 forward_complain = false;
 ```
 
+## More Insights to Negotiations
+
+The proper design of a class to allow automatic parameter setup sometimes can be tricky. Principally, the base classes provide member variables to paramterize the negotiation constraints and all the rest is setup without any additional code being required. However, sometimes, it is needed to debug the test function run to find possible problems.
+
+It is recommended to add the member function for the test function in the new class with 
+
+```
+jvxErrorType test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override;
+```
+
+to become part of the class declaration and 
+
+```
+jvxErrorType 
+CAyfAuNCTC::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
+{
+	return CjvxBareNode1io::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+}
+```
+to become part of the class implementation. This function only calls the base class function but it may be used in the debugger to add a break point and follow the called function with a debugger stepping.
+
+
 
 
 
