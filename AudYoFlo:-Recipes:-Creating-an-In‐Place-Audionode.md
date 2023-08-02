@@ -264,7 +264,20 @@ If, e.g., we want to support only 2 channels, we can specify
 neg_input._update_parameters_fixed(2);
 ```
 
-in the constructor.
+in the constructor. Within the function ``_update_parameters_fixed``, all processing parameters can be adapted given the value at the appropriate position in the call. The default values - in most cases ``JVX_SIZE_SELECTED`` - causes the function not to update the constraining parameter.
+ 
+Note that to transform a constrained parameter into an unconstrained parameter requires to call the function ``_clear_parameters_fixed`` to clear the appropriate positions.
+
+## Solution of Parameter Conflicts by Forwarding
+
+The zerocopy components typically can not modify the output processing parameters if the input parameters are given since the zerocopy requires that input and output are equal. In that case, the requested output parameter can be forwarded to the components successor in the backward negotiation. This is at the same time the default behavior. If the successor agrees with the proposed modification of the paramaters as passed from the zerocopy component, it changes its output parameter which is a new input parameter for the zerocopy component such that successor as well as zerocopy component can change the processing parameter if it is allowed.
+
+If a zerocopy component shall not forward the request to change processing parameters, it can be setup accordingly in the constructor:
+
+```
+forward_complain = false;
+```
+
 
 
 
