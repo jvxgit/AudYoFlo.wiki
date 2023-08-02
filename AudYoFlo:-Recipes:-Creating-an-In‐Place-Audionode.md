@@ -241,13 +241,30 @@ At this position, the connection parameters are valid since the new component in
 The new component is now engaged into the signal processing chain. The processing parameters, however, are not constraint when using the default configuration. The component accepts all kinds of data at any samplerate in buffers of any size for any numbr of channels. The only constraint is that input and output data is identical - yielding in-place processing.
 
 The default behavior can be modified as follows:
+
 ## Deactivating In-Place Processing
 
 The involved processing is in-place - that is, the input and the output buffers are identical. This requires that the data struct to link the objects is forwarded in the prepare step. We can prevent this by setting 
 
 ```
-_common_set_ldslave.zeroCopyBuffering_cfg = true;
+_common_set_ldslave.zeroCopyBuffering_cfg = false;
 ```
  
-in the destructor. In that case, however, we need to obtain input and output buffers in the processing callback.
+in the constructor. In that case, however, we need to obtain input and output buffers in the processing callback and move data forward from the input to the output to prevent that the output is silence.
+
+## Constraining the Processing Parameters
+
+The new component principally accepts all processing formats on the input side. Due to its in-place procesing, the output side must always be identical to the input side with respect to the processing parameters.
+
+If we desire to only accept one specific configuration or to provide a range of processing parameter configurations, we can do this by using the member variable ``neg_input``.
+
+If, e.g., we want to support only 2 channels, we can specify 
+
+```
+neg_input._update_parameters_fixed(2);
+```
+
+in the constructor.
+
+
 
