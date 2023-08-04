@@ -98,4 +98,6 @@ The interfaces as shown for the three host categories have been defined. In the 
 
 Note that three different host implementations are currently in use within the overall system - depending on the requirements and with the target in mind to safe complexity and memory.
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ff345d31-a8d1-4cfc-97b1-46a1a9d6dc18)
+
 
