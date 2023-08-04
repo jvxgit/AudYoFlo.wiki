@@ -2,7 +2,7 @@ Every `AudYoFlo` application comes along with a central component, denoted as th
 
 Depending on the application characteristics, a different type of host is required, starting from the _minimal host_ to the full _signal processing host_. The host functionality is defined by the amount of interfaces it exposes. In the following diagram, the main host variants are summarized in a interface derivation chart:
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/a59ba105-6786-4e08-b9fc-0fc06e642b32)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/28a5517c-0c62-4628-b82f-78f2feda50db)
 
 The three host categories _minimal host_ (`IjvxMinHost`), _factory host_ (`IjvxFactoryHost`) and _full host_ (`IjvxHost`) are goghlighted by the grey background ellipses. From host to host the complexity increases due to additional interfaces that are added - for example, the interface `IjvxFactoryHost` comprises a set of sub interfaces whereas the interface `IjvxHost` derives all interfaces of `IjvxFactoryHost` but adds additional functionalities (interface `IjvxComponentHost`). 
 
