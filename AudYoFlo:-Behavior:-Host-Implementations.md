@@ -1,12 +1,12 @@
-Every AudYoFlo application comes along with a central component, denoted as the host. This host holds all components and is addressed from external to involve, connect and start components.
+Every `AudYoFlo` application comes along with a central component, denoted as the host. This host holds references to all involved components and can be addressed from external to involve, connect and start components. Typically, all user interaction involves the host!
 
-Depending on the application characteristic, a different type of host is required, from the minimal factory host to the full host. The host functionality is defined by the amount of interfaces it exposes. 
+Depending on the application characteristics, a different type of host is required, starting from the _minimal host_ to the full _signal processing host_. The host functionality is defined by the amount of interfaces it exposes. In the following diagram, the main host variants are summarized in a interface derivation chart:
 
-In the following diagram, the two main hosts and the involved interfaces are summarized:
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/a59ba105-6786-4e08-b9fc-0fc06e642b32)
 
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/148f1d11-2dd0-453e-82e4-631a2599d954)
+The three host categories _minimal host_ (`IjvxMinHost`), _factory host_ (`IjvxFactoryHost`) and _full host_ (`IjvxHost`) are goghlighted by the grey background ellipses. From host to host the complexity increases due to additional interfaces that are added - for example, the interface `IjvxFactoryHost` comprises a set of sub interfaces whereas the interface `IjvxHost` derives all interfaces of `IjvxFactoryHost` but adds additional functionalities (interface `IjvxComponentHost`). 
 
-Obviously, the interfaces ``IjvxFactoryHost`` defines a subset of interfaces of the interface ``IjvxHost``. Besides the interfaces within the derivation graph, in particular the inter ``IjvxToolsHost`` is exposed by both variants whereas the implementation naturally is different due to different feature sets.
+Besides the interfaces within the derivation graph which can be addressed via host reference pointers, additional functionalities can be addressed via the _hidden interface_ extensions which can be queries and requested at runtime. In particular the interface `IjvxToolsHost` is exposed by both variants of the host, the _factory host_ as well as the _full host_ when querying with the hidden interface request function. For the sake of completeness, it must be noted here that the implementation of the `IjvxToolsHost` interface is diffferent in both casesdue to different feature sets.
 
 # Exposed Interfaces
 
