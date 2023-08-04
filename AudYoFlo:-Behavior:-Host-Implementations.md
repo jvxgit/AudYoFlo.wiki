@@ -90,10 +90,12 @@ public:
 };
 ```
 
-# Class Implementations
+# Host Class Implementations
 
-The host categories are implemented in different host implementations as shown in the following. The main goal in all host implementations is to avoid the existance of code duplicates, therefore, derived classes as well as template mixins are used.
+The interfaces as shown for the three host categories have been defined. In the implementation, however, besides the realization of these interfaces additional _hidden interfaces_ are added in different host implementations to be explained in the following. The main goal in all host implementations is to avoid code duplicates, therefore, derived classes as well as _template mixins_ are used in a derivation scheme that is shown in the following diagram:
 
-<img src="https://github.com/jvxgit/AudYoFlo/assets/90890203/665bb2ea-0b11-453b-93c7-ebaadaa6d4a0">
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b6b46d98-236b-4be4-8c4f-73d7103b3058)
+
+Note that three different host implementations are currently in use within the overall system - depending on the requirements and with the target in mind to safe complexity and memory.
 
 
