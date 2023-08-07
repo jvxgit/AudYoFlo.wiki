@@ -18,8 +18,6 @@ The principle to all the function in file `jvx_init_callback.m` during the boot 
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/316d5fb5-d73f-4377-94f0-8382f6a380b8)
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/21230ea8-3161-4e9d-9db1-ab4af40957e7)
-
 ## Callbacks when Processing Audio Data
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/1815b2ce-f8b4-4ea0-9163-8f6032b837f0)
@@ -38,7 +36,7 @@ in the repository file hierarchie.
 
 The project contains the following subfolders:
 
-FIG 4
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/623f1eaf-505a-4406-9b20-bca077551d51)
 
 The C/C++-code is located in folders `src` and `target`. The pcg files for property exposure and the mcg files for Matlab function exposure are located in folder `codeGen`. The project itself and all build related aspects are given in the local `CMakeList.txt` file. The two folders `matlab-in` and `matlab-local` contain some functions in files to be described later. In folder scripts, a template for the generation of a Matlab startup script is located.
 
@@ -46,7 +44,7 @@ The C/C++-code is located in folders `src` and `target`. The pcg files for prope
 
 At first we review the `CMakeList.txt` file which defines all project configurations of the C/C++ code and other generated files. Principally, this file follows the same principle as all other `CMakeList.txt` files. However, it defines an additional target which is particularly suited for Matlab interaction:
 
-FIG 5
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/c80215fb-73f2-436c-8fc5-0be9494dcdfe)
 
 The second project has the same name as the original project with a "m" following. The commands have the following meaning:
 
@@ -65,11 +63,11 @@ and
 
 `ayfAuNMatlabm,`
 
-FIG 6
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/a9003ac2-bc3e-4c7b-801c-f8129d4d9dc3)
 
 Once the install target has been run, there is a start-script in the build directory,
 
-FIG 7
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/a66fe867-7355-4af0-8aac-934cfbf8a761)
 
 By double-clicking that script, Matlab will be started and displays the next steps to start the processing host.
 
@@ -77,7 +75,7 @@ By double-clicking that script, Matlab will be started and displays the next ste
 
 The functions to interact with Matlab are encapsulated in the dedicated class `CjvxMexCalls` which the main component in this project can be derived from:
 
-FIG 8
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/d14549bd-8cca-4863-9062-0cc41f36cbd1)
 
 The member functions of this class must then be invoked in the state switching function implementations
 
@@ -90,35 +88,41 @@ The member functions of this class must then be invoked in the state switching f
 
 If an implementation of any of the functions already exists, you can just add the corresponding function call:
 
-FIG 9
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/4f045678-9d81-4120-8bcb-bc3901b56da7)
 
 If the function does NOT exist in the class, there are macros defined to realize the required functions:
 
-FIG 10
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/005f2369-dea9-49d0-9a92-c10817ec0589)
 
 With these functions, the class can be opened in the Matlab host and selected as follows:
 
-FIG 11
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/96e701b6-bc5b-4004-8d5d-03ea1a631449)
 
 The host can be started and used for audio processing now. However, there still is an error:
 
-FIG 12
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/6d51dbb1-9cf3-4df7-9c88-b6881e49e7d3)
 
 The reason for this error is that we have not setup a processing callback yet. The environment to involve the processing callbacks is realized as follows:
 
 1. A call to start processing can be implemented by calling the two function `CjvxMexCalls::prepare_sender_to_receiver` and `CjvxMexCalls::prepare_complete_receiver_to_sender` within the context of the `prepare_connect_icon` member function.
 
-   ![image](uploads/d3908fc6d7006626beec900b7abdddab/image.png)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/be0ea6a0-462e-4aba-88ad-1bad3576740e)
+
 2. A call to stop processing can be implemented by calling the two functions `CjvxMexCalls::before_postprocess_receiver_to_sender` and `CjvxMexCalls::postprocess_sender_to_receiver` within the context of the member function `postprocess_connect_icon`.
 
-   ![image](uploads/5f83ba4328e476ddb64215f2688905e3/image.png)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/82b326a1-e004-45bf-8af0-d31e4989238b)
+
 3. A call to actually process an input buffer is realized in the core processing function. \
-   \
-   ![image](uploads/edff7ce8d3db32335cb0cd8b37fb7180/image.png)There are options that may influence how the processing buffer is involved which are evaluated right before the call:\
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ba454a84-0081-43d8-aedd-dafe0e7394f5)
+   
+There are options that may influence how the processing buffer is involved which are evaluated right before the call:\
    a) The call to `is_extcall_reference_present` returns a bool if the external call reference is present. It is typically present if the algorithm is called in a debug call context being part of the Matlab host.\
    b) The other option is obtained by calling the function `is_matlab_processing_engaged` and is linked to the selection of "Engage Matlab" in the Matlab host UI. An execution of the code fragments in Matlab may only happen if the checkbox is active.\
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b727c496-519a-44f1-8842-43dd565ad7b7)
 
-FIG 13
+
+
 
 
 
