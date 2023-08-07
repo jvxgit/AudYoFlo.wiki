@@ -36,10 +36,10 @@ Next, we create two version of our algorithm by adding some lines in the `CMakeL
 
 Note that we keep two entries unused at this point:
 
-`` 
+```
 # set(LOCAL_START_SCRIPT_MATLAB ${CMAKE_CURRENT_SOURCE_DIR}/scripts/${JVX_OS}/start_mat)
 # set(LOCAL_SOURCES ${LOCAL_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/src/CayfAuNMatlab_matlab.cpp)
-``
+```
 
 In order to work properly, a project configuration file is required. We can add this configuration file by adding the subfolder `matlab-in` folder to our project. It is the easies approach to copy the folder in our template project `jvxAuNMatlab`,
 
