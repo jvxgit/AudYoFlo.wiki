@@ -28,6 +28,67 @@ and in the `CMakeLists.txt` file
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/06c8d2f3-1742-42ed-92a2-9004a665f5dc)
 
+## Step II: Create two Versions of the Algorithm
+
+Next, we create two version of our algorithm by adding some lines in the `CMakeLists.txt` file:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/64ea854b-9937-44ef-8b84-be59cbab31ef)
+
+Note that we keep two entries unused at this point:
+
+`` 
+# set(LOCAL_START_SCRIPT_MATLAB ${CMAKE_CURRENT_SOURCE_DIR}/scripts/${JVX_OS}/start_mat)
+# set(LOCAL_SOURCES ${LOCAL_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/src/CayfAuNMatlab_matlab.cpp)
+``
+
+In order to work properly, a project configuration file is required. We can add this configuration file by adding the subfolder `matlab-in` folder to our project. It is the easies approach to copy the folder in our template project `jvxAuNMatlab`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/62548530-b4bb-43e5-bef3-bb6ec7c328a8)
+
+to the project folder,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/4003ffda-3a70-487b-8df1-0d1d24995417)
+
+We need to run a full `INSTALL` build to review the output from the latest modifications in the release folder `<BINARY_RELEASE>/release/runtime/matlab/m-files/subprojects-audionode/+ayfAuNCtc`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/079c3061-e9c9-4e0c-965e-15237c2fcd39)
+
+The file `jvx_init_callback.m` is the output of a code generation process in which the location of the development project is given,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/a42a85b4-2b34-4b91-8116-06f6f88ae2e8)
+
+## Provide Callback Implementations for the Main Processing Hooks
+
+While processing in the Matlab host, the system callbacks are linked in via the other files in the folder `<BINARY_RELEASE>/release/runtime/matlab/m-files/subprojects-audionode/+ayfAuNCtc`. For example, in the main processing call, the local function implementation refers to a function
+`jvxProcessOffline_local`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f3c05679-b015-4182-a6c2-6417cce2a270)
+
+This function is expected to be located in our project folder of project `ayfAuNCtc` in subfolder `matlab-local`. We therefore copy this folder from the template project `ayfAuNMatlab`
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/eeeb1660-2997-473c-8875-5b4e6c2e04fa)
+
+to our new project folder
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/eed2a46a-faea-41cd-8f4f-07debb72837d)
+
+## Provide a Start Script
+
+In the next step, we need to provide a start script for our new project. This start script is mainly used to define a pre-defined configuration file and to output some project specific information. In order to provide this start script, again, we copy the folder `scripts` from the folder of project `ayfAuNMatlab` to the project folder,
+ 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/c107e82a-8cb4-49e7-8864-b233a37e2789)
+
+In that file, we make modifications of the startup-script as required, e.g., we provide a project specific configuration file:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/037596f4-e83c-4a5d-9adc-38f02cc32e7b)
+
+
+
+
+
+
+
+
 
 
 
