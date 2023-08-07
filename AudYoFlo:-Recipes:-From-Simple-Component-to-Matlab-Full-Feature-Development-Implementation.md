@@ -98,6 +98,25 @@ If everything has been setup properly, the runtime folder now contains the start
 
 which we should from now on use to start Matlab and our new algorithm. So far, we have not realized the config file `ayfctc-mat.jvx`.
 
+## Step VI: Starting the Matlab Host and Creating a Config File
+
+Now, we can start the Matlab host and setup processing. Before we do so, however, we need to provide the location of Matlab in an environment variable:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/8a316876-1d12-4be3-b3f3-ceac4b1acebf)
+
+We start the host by double-clicking the generated start script. This starts Matlab and displays the following text lines:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/b961a1e4-c3a3-447a-b0f2-688e6e1bc75b)
+
+The options include only the line to start the offline host with the config file ``ayfctct-mat.jvx``. The offline host is then started by copying the text and pasting it to the console:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/e02f7872-47c9-4ae5-b0fa-97c4bd4845e3)
+
+
+
+
+
+
 
 
 
