@@ -6,11 +6,15 @@ We start this demonstration in a moment where the new algorithm has not function
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/eb920c19-97ce-4721-9f8f-c8e6768ec34d)
 
-In order to extend our algorithm to run in the Matlab host, we refer to the project ayfAuNMatlab,
+In order to extend our algorithm to run in the Matlab host, we refer to the (template) project `ayfAuNMatlab`,
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/a5567a75-e6aa-4685-aac2-89175cb17a05)
 
 which is also the basis for the explanations in [the Wiki](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo:-Use-Cases:-Run-First-Version-of-Algorithm-in-Matlab-Implementations). 
+
+# Getting the Component Running in Matlab
+
+In the first part, we explain what is required to compile the component and to provide additional files which are useful for the Matlab host intergation. 
 
 ## Step I: Move Component into a Namespace
 
@@ -30,7 +34,7 @@ and in the `CMakeLists.txt` file
 
 ## Step II: Create two Versions of the Algorithm
 
-Next, we create two version of our algorithm by adding some lines in the `CMakeLists.txt` file:
+Principally, all `AudYoFlo` components can be operated in the Matlab host. However, some instrumentations help to provide simplifications and hooks to better support functionality to better interact C/C++ code with Matlab. Therefore, next, we create two version of our algorithm by adding some lines in the `CMakeLists.txt` file:
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/4e8c88b0-bb9d-40e5-8570-80fb1e8a4a55)
 
@@ -41,6 +45,11 @@ Note that we keep two entries unused at this point:
 # set(LOCAL_SOURCES ${LOCAL_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/src/CayfAuNMatlab_matlab.cpp)
 ```
 
+Also, it is useful to create a build specific component descriptor in file `componentEntry.cpp` to better distinguish between the instrumented ad the non-instrumented version of the algorithm:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/e1632934-3e5e-4491-8abf-20f2286152c0)
+
+The pre-processor macro `JVX_EXTERNAL_CALL_ENABLED` is set in case the algorithm provides Matlab instrumentation. 
 In order to work properly, a project configuration file is required. We can add this configuration file by adding the subfolder `matlab-in` folder to our project. It is the easies approach to copy the folder in our template project `jvxAuNMatlab`,
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/62548530-b4bb-43e5-bef3-bb6ec7c328a8)
@@ -111,6 +120,16 @@ We start the host by double-clicking the generated start script. This starts Mat
 The options include only the line to start the offline host with the config file ``ayfctct-mat.jvx``. The offline host is then started by copying the text and pasting it to the console:
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/e02f7872-47c9-4ae5-b0fa-97c4bd4845e3)
+
+The host pops up but it shows that no valid connection is currently available:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/99d16869-e071-4969-bdc6-7261a8285a30)
+
+This is due to the fact that the provided config file does not exist yet.
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/8e96d4cb-bee8-49d9-8e89-7fb33888ad28)
+
+In order to configure the host for later runs, we need to select our new algorithm in the host
 
 
 
