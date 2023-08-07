@@ -12,4 +12,23 @@ In order to extend our algorithm to run in the Matlab host, we refer to the proj
 
 which is also the basis for the explanations in [the Wiki](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo:-Use-Cases:-Run-First-Version-of-Algorithm-in-Matlab-Implementations). 
 
-## Step I: 
+## Step I: Move Component into a Namespace
+
+Our new algorithm component has a rather simple `CMakeLists.txt` build definition:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/9f1ba9f6-2c7e-4d33-a0ee-859cf6422887)
+
+There is no hint to add any kind of Matlab support. 
+
+At first, we need to define a project namespace for our new class to prevent any duplicate symbols when linking statically:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/c56e56f9-8c4f-4ab1-9aa7-f686fd38c4ef)
+
+and in the `CMakeLists.txt` file
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/06c8d2f3-1742-42ed-92a2-9004a665f5dc)
+
+
+
+
+
