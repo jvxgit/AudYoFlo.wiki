@@ -32,7 +32,7 @@ and in the `CMakeLists.txt` file
 
 Next, we create two version of our algorithm by adding some lines in the `CMakeLists.txt` file:
 
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/64ea854b-9937-44ef-8b84-be59cbab31ef)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/4e8c88b0-bb9d-40e5-8570-80fb1e8a4a55)
 
 Note that we keep two entries unused at this point:
 
@@ -78,7 +78,7 @@ In the next step, we need to provide a start script for our new project. This st
  
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/c107e82a-8cb4-49e7-8864-b233a37e2789)
 
-In that file, we make modifications of the startup-script as required, e.g., we provide a project specific configuration file `ayfctct-mat.jvx`:
+In that file, we make modifications of the startup-script as required, e.g., we provide a project specific configuration file `ayfctc-mat.jvx`:
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/037596f4-e83c-4a5d-9adc-38f02cc32e7b)
 
@@ -88,7 +88,7 @@ We need to activate the option to provide the start script in the CMakeLists.txt
 set(LOCAL_START_SCRIPT_MATLAB ${CMAKE_CURRENT_SOURCE_DIR}/scripts/${JVX_OS}/start_mat)
 ```
 
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/d62a68b6-02a3-4a1c-8c4d-1a93805dfff8)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/41c7f251-6698-4660-972e-de1e9b34f3c7)
 
 So far, we leave the config file `ayfctct-mat.jvx` open and build our code basis to have the latest changes take effect.
 
