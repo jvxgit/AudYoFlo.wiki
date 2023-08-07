@@ -10,6 +10,6 @@ In order to extend our algorithm to run in the Matlab host, we refer to the proj
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/a5567a75-e6aa-4685-aac2-89175cb17a05)
 
-which is also the basis for the explanations in (the Wiki)[https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo:-Use-Cases:-Run-First-Version-of-Algorithm-in-Matlab-Implementations]. 
+which is also the basis for the explanations in [the Wiki](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo:-Use-Cases:-Run-First-Version-of-Algorithm-in-Matlab-Implementations). 
 
 ## Step I: 
