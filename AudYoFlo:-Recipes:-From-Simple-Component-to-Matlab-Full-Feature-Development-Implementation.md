@@ -129,7 +129,29 @@ This is due to the fact that the provided config file does not exist yet.
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/8e96d4cb-bee8-49d9-8e89-7fb33888ad28)
 
-In order to configure the host for later runs, we need to select our new algorithm in the host
+In order to configure the host for later runs, we need to select the instrumented version of our new algorithm in the host:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/94138d96-5d53-46b0-8549-b691860174cf)
+
+Then, we finally save the current configuration by pushing the ``Save`` button in the lower left corner and shutdown the host.
+
+## Step VII: Adding the Config File to the Project
+
+Whenever we start the Matlab again, the new module will be automatically selected due to the config file. Thwerefore, it is very useful to store the config file to be part of the project so that the host will start properly on every build system. We do so by adding the new config file in the ``install/common`` folder of our project. We therefore copy the file from the relase/runtime folder of our project,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/1480067a-c34f-43c5-801b-75526a7b3bd8)
+ 
+to this location:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/9c1deb42-a9d5-4d88-aef5-10ba0fdcfdb9)
+
+The file will be installed after the next call to the cmake build command and running the ``INSTALL`` build target.
+
+
+
+
+
+
 
 
 
