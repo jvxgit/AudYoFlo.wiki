@@ -2,7 +2,13 @@ The ayf Matlab host is a specific host that is operated from within Matlab. It p
 
 The Matlab host itself is a common piece of software that can be used for every new algorithm. When building the runtime of jvxrt, the Matlab host will popup in the runtime folder and can be started within the Matlab environment for every kind of algorithm. The algorithm is selected in a combobox and is loaded dynamically as a DLL,
 
-FIG1
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/9e5a55ce-1a9e-4b40-b2dd-a90e6a452d6b)
+
+If the algorithm is operated in the development phase, the Matlab code based implementation is not part of the runtime folder. Instead, it is located in the project folder. During the cmake based build of jvxrt, the C/C++ of the algorithm is compiled into the DLL but the Matlab code part should resist and edited within the corresponding project folder.
+
+In order to allow this distribution of executable and source code at different locations, in jvxrt, a link is created in the runtime to allow to link the project specific functions into the runtime environment. The result of this linkage can be reviewed in the following Figure where the Matlab host and all common functions are part of the Matlab Runtime Environment whereas the Matlab functions are part of the Project Specific Implementation (Func1(), Func2(), Func3().
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2f5bea5f-4023-4318-ac59-67215bdd8fc9)
 
 ## Matlab Boot Process & Project References
 
@@ -10,11 +16,13 @@ In order to link the project specific parts to the Matlab runtime, during the bo
 
 The principle to all the function in file `jvx_init_callback.m` during the boot process is shown in the following figure:
 
-FIG 2
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/316d5fb5-d73f-4377-94f0-8382f6a380b8)
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/21230ea8-3161-4e9d-9db1-ab4af40957e7)
 
 ## Callbacks when Processing Audio Data
 
-FIG 3
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/1815b2ce-f8b4-4ea0-9163-8f6032b837f0)
 
 ## Preparation of the Code
 
