@@ -147,6 +147,45 @@ to this location:
 
 The file will be installed after the next call to the cmake build command and running the ``INSTALL`` build target.
 
+## Step VIII: Setting up the Host for Processing
+
+In the last step, the new component will be involved in offline signal processing. For this purpose, we select a wav file as a source and specify two output channels. The selection of the input file is done by pushing the file selection button (``...``) in the ``Input Specification`` section in the left upper quarter of the user control. 
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/809858d3-ec94-4c6e-87cc-71ffd9159cf0)
+
+We select the file ``wavs/music_stereo_48000Hz.wav`` 
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/18d6bf9e-5b77-4d75-8888-5cc358f8df72)
+
+and acknowledge. Next, the waveform is viewed. For processing, we add two channels (``+``) in the ``Output Specification`` section of the UI:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/5ebd4c59-188d-40ee-9797-f979483791ae)
+
+The host is now ready for processing:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/19746c14-60f7-40e0-b38c-822262b3c824)
+
+At first, we push the ``Save`` button to store the configuration for next time. Then, we can push the ``start`` button in the lower area of the host.
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/4edacde6-109a-4b54-ae21-7e774166bdde)
+
+We will see the progress bar indicate the progress of processing,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/19a53901-cf4b-4951-a9ee-1177c5f19c3f)
+
+and finally can view the output signals in the wavform viewer under ``Data Management'':
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/04b09ccf-4ecb-4a72-90f9-bee9017f4dcc)
+
+
+
+
+
+
+
+
+
+
 
 
 
