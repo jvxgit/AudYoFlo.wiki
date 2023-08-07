@@ -82,7 +82,7 @@ In that file, we make modifications of the startup-script as required, e.g., we 
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/037596f4-e83c-4a5d-9adc-38f02cc32e7b)
 
-We need to activate the option to provide the start script in the CMakeLists.txt file in order to be deployed on build:
+We need to activate the option to provide the start script in the CMakeLists.txt file in order to be deployed on build,
 
 ```
 set(LOCAL_START_SCRIPT_MATLAB ${CMAKE_CURRENT_SOURCE_DIR}/scripts/${JVX_OS}/start_mat)
@@ -90,7 +90,13 @@ set(LOCAL_START_SCRIPT_MATLAB ${CMAKE_CURRENT_SOURCE_DIR}/scripts/${JVX_OS}/star
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/41c7f251-6698-4660-972e-de1e9b34f3c7)
 
-So far, we leave the config file `ayfctct-mat.jvx` open and build our code basis to have the latest changes take effect.
+and run the `INSTALL` target build to let the latest modifications take effect. Note that in the section of the `CMakeLists.txt` file as shown, always the option `JVX_ACTIVATE_VERSION_MATLAB(${PROJECT_NAME} JVX_EXTERNAL_CALL_ENABLED)` must be last.
+
+If everything has been setup properly, the runtime folder now contains the start script 
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/5177dd7d-02d2-4c3e-8e64-fc06667e4da7)
+
+which we should from now on use to start Matlab and our new algorithm. So far, we have not realized the config file `ayfctc-mat.jvx`.
 
 
 
