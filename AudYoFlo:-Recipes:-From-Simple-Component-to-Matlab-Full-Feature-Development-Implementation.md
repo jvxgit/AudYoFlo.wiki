@@ -57,7 +57,7 @@ The file `jvx_init_callback.m` is the output of a code generation process in whi
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/a42a85b4-2b34-4b91-8116-06f6f88ae2e8)
 
-## Provide Callback Implementations for the Main Processing Hooks
+## Step III: Provide Callback Implementations for the Main Processing Hooks
 
 While processing in the Matlab host, the system callbacks are linked in via the other files in the folder `<BINARY_RELEASE>/release/runtime/matlab/m-files/subprojects-audionode/+ayfAuNCtc`. For example, in the main processing call, the local function implementation refers to a function
 `jvxProcessOffline_local`,
@@ -72,15 +72,18 @@ to our new project folder
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/eed2a46a-faea-41cd-8f4f-07debb72837d)
 
-## Provide a Start Script
+## Step IV: Provide a Start Script
 
 In the next step, we need to provide a start script for our new project. This start script is mainly used to define a pre-defined configuration file and to output some project specific information. In order to provide this start script, again, we copy the folder `scripts` from the folder of project `ayfAuNMatlab` to the project folder,
  
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/c107e82a-8cb4-49e7-8864-b233a37e2789)
 
-In that file, we make modifications of the startup-script as required, e.g., we provide a project specific configuration file:
+In that file, we make modifications of the startup-script as required, e.g., we provide a project specific configuration file `ayfctct-mat.jvx`:
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/037596f4-e83c-4a5d-9adc-38f02cc32e7b)
+
+So far, we leave the config file `ayfctct-mat.jvx` open and build our code basis to have the latest changes take effect.
+
 
 
 
