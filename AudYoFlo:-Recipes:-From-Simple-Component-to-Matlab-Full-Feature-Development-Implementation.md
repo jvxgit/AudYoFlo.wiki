@@ -82,6 +82,14 @@ In that file, we make modifications of the startup-script as required, e.g., we 
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/037596f4-e83c-4a5d-9adc-38f02cc32e7b)
 
+We need to activate the option to provide the start script in the CMakeLists.txt file in order to be deployed on build:
+
+```
+set(LOCAL_START_SCRIPT_MATLAB ${CMAKE_CURRENT_SOURCE_DIR}/scripts/${JVX_OS}/start_mat)
+```
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/d62a68b6-02a3-4a1c-8c4d-1a93805dfff8)
+
 So far, we leave the config file `ayfctct-mat.jvx` open and build our code basis to have the latest changes take effect.
 
 
