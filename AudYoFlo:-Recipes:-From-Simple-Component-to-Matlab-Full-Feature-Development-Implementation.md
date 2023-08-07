@@ -45,9 +45,9 @@ Note that we keep two entries unused at this point:
 # set(LOCAL_SOURCES ${LOCAL_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/src/CayfAuNMatlab_matlab.cpp)
 ```
 
-Also, it is useful to create a build specific component descriptor in file `componentEntry.cpp` to better distinguish between the instrumented ad the non-instrumented version of the algorithm:
+Also, it is useful to create a build specific component descriptor in file `componentEntry.cpp` to better distinguish between the instrumented and the non-instrumented version of the algorithm:
 
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/e1632934-3e5e-4491-8abf-20f2286152c0)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f6e7c902-4313-43c1-a193-6992ecc350af)
 
 The pre-processor macro `JVX_EXTERNAL_CALL_ENABLED` is set in case the algorithm provides Matlab instrumentation. 
 In order to work properly, a project configuration file is required. We can add this configuration file by adding the subfolder `matlab-in` folder to our project. It is the easies approach to copy the folder in our template project `jvxAuNMatlab`,
