@@ -366,11 +366,15 @@ to list all function entry points. We can use the object filter to only view the
 b
 ```
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/aa69769a-3e9f-4b76-9026-ec9df44c6afe)
+
 We can finally call the entry function by running the following command:
 
 ```
 [str, b] = jvx_host_call_global('external_call', 'CayfAuNCTC', 'myFirstAlgorithm', [1 2 3 4])
 ```
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/56aaf8bf-5f68-4ec3-b3e7-35763a6e6905)
 
 The returned vector is available in variable ``b``.
 
