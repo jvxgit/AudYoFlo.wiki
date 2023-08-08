@@ -302,6 +302,44 @@ are indeed output from the code generation procedure.
 
 ## Example Function Definition
 
+An example for a function definition is the following:
+
+```
+SECTION MATLAB_EXPORTS
+{
+
+	//USE_MATLAB_CALL_AS_LIBRARY = "YES";
+	REFERENCE_CLASS = "CayfAuNCTC";
+	OUTPUTFILE_NAME = "CayfAuNCTC_external";	
+
+	SECTION myFirstAlgorithm
+	{
+		DESCRIPTION = "Christians Algo";
+		ACCEPT_INPUT_TYPES = { "JVX_DATAFORMAT_DATA"};
+		DIMENSION_INPUT_FIELD = {"1D"};
+		DESCRIPTION_INPUT_PARAMETERS = { "Input Signal"};
+		ACCEPT_INPUT_NUMBER_MIN = 1;
+		ACCEPT_INPUT_NUMBER_MAX = 1;
+		PRODUCE_OUTPUT_TYPES = {"JVX_DATAFORMAT_DATA"};
+		DIMENSION_OUTPUT_FIELD = {"1D"};
+		DESCRIPTION_OUTPUT_PARAMETERS = { "Output Signal"};
+		ACCEPT_OUTPUT_NUMBER_MIN = 1;
+		ACCEPT_OUTPUT_NUMBER_MAX = 1;
+
+		//INPUT_OUTPUT_CROSS_REFERENCE_X = {1};
+		//INPUT_OUTPUT_CROSS_REFERENCE_Y = {1};
+	};
+};
+```
+
+This entry defines a function entry with name `myFirstAlgorithm` that expects one input and one output argument. In order to function properly, we need to adapt the code of our algorithm to include the callback function in file `CayfAuNCTC.h` as a declaration,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/d27aca50-d635-4b75-96b2-10f9ae543b0f)
+
+and in file `CayfAuNCTC_matlab.cpp` as a function definition,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/83da90d7-20bc-4f20-839e-c6cce9b4482e)
+
 
 
 
