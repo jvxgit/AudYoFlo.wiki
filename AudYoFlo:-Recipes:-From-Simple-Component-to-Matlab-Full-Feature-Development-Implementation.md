@@ -340,45 +340,39 @@ and in file `CayfAuNCTC_matlab.cpp` as a function definition,
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/83da90d7-20bc-4f20-839e-c6cce9b4482e)
 
+The callback function is implemented such that a (1xM) vector input is simply returned.
 
+## Calling Functions in our Component from within Matlab
 
-
+With the new callback, dedicated functions can be directly called from Matlab. The component must be loaded (by starting the Matlab host) and we must access the backend via backend handle by using
 
 ```
-jvx_host_call_global('external_call')
+global jvx_host_call_global;
 ```
 
+in Matlab. Once the access function is available, we can use the function call
 
+```
+[str, b] = jvx_host_call_global('external_call');
+b
+```
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/6725ee44-6782-47b5-86ae-4f6a07b8549b)
 
+to list all function entry points. We can use the object filter to only view the function entry points for our new module:
 
+```
+[str, b] = jvx_host_call_global('external_call', 'CayfAuNCTC');
+b
+```
 
+We can finally call the entry function by running the following command:
 
+```
+[str, b] = jvx_host_call_global('external_call', 'CayfAuNCTC', 'myFirstAlgorithm', [1 2 3 4])
+```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+The returned vector is available in variable ``b``.
 
 
 
