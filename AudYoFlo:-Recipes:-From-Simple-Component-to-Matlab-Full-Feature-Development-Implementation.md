@@ -268,6 +268,9 @@ The right most combobox is setup to adress subfolder ``jvxDefault``. This option
 
 In the final step, we need to save the configuration such that the setup will be available at future starts. Note also that the modified configuration file may have to be stored in the project to be part of releases at other installation locations.
 
+```
+jvx_host_call_global('external_call')
+```
 
 
 
