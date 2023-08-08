@@ -268,6 +268,44 @@ The right most combobox is setup to adress subfolder ``jvxDefault``. This option
 
 In the final step, we need to save the configuration such that the setup will be available at future starts. Note also that the modified configuration file may have to be stored in the project to be part of releases at other installation locations.
 
+## Signal Processing Modes
+
+With the instrumented version of our algorithm we may run the signal processing either in C/C++ (as usual) or we may engage the Matlab callbacks. In the UI section for the Matlab callbacks the user may activate Matlab processing by activating the checkbox to _Engage Matlab_,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/158ee79a-158e-440b-a019-6214ffc20993)
+
+If the option is active, processing is always file or data based, that is, processing starts, procedes and ends. The output data is stored in a variable in the workspace. The sequence for processing involves the callbacks as listed in the UI:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b39785d7-9b75-48d0-b55e-73c698459deb)
+
+1) When processing is started, at first the callback `jvxStartOffline` is called once. The callback may allocate storage and initialize everything for processing.
+2) After the processing has been started, the callback 'jvxBeforeProcessingOffline' is called. In contrast to the call`back `jvxStartOffline in this callback all information about the following processing such as the number of frames that will be processed are provided. We may hence allocate data structures to hold all samples in all frames about to follow. This callback is always called only once.
+3) Then, we run the main processing loop in which the actual processing callback `jvxProcessingOffline` is called for every input frame. Typically, the algorithm produces an output buffer and returns it to the host.
+4) Once all frames had been processed, the callback 'jvxStopOffline` is called. In this callback, processing elements may be deallocated or otherwise cleaned up.
+
+Note that, typically, the Matlab processing is much slower than the C/C++ based processing. 
+
+## Switching Context: Calling C/C++ from within Matlab
+
+Once our component is active in the Matlab host we may call C/C++ functions from within Matlab. In order to do so, the component defines entry points that we may address from within the Matlab environment. The definition of the entries is done in file ``codeGen/export_project.mcg``. From this file, the `AudYoFlo` code generation tools generate the header ``mcg_export_project.h`` which we add to our project in the file ``CayfAuNCTC_matlab.cpp``:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/c06948ac-d5ad-49f8-a8d4-8d16265d533d)
+
+All functions,
+
+- requestExternalCallHandle
+- initExternalCallhandler
+- terminateExternalCallhandler
+- returnExternalCallHandle
+
+are indeed output from the code generation procedure.
+
+## Example Function Definition
+
+
+
+
+
 ```
 jvx_host_call_global('external_call')
 ```
