@@ -19,3 +19,5 @@
 [[ AudYoFlo: Behavior: Dynamic Birth and Death of Devices ]]
 
 [[ AudYoFlo: Behavior: Logfile Output and Log Levels ]]
+
+[[ AudYoFlo: Behavior: The Console Host]]
