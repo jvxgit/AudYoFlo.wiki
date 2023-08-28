@@ -194,7 +194,12 @@ The module receives the following repsonses from the connected backend:
 
 ## Backend ``CjvxConsoleHost_be_print``
 
-This backend is very simple as it only prints out the commands from the frontend. However, it defines some functions that can be overridden to forward events to a parent class.
+This backend is very simple as it only prints out the commands from the frontend. However, it defines some functions that can be overridden to forward events to a parent class. It accepts the following events:
+
+- Event ``JVX_EVENTLOOP_EVENT_ACTIVATE`` is accepted if the system is started. this event triggers a call to ``process_init`` which starts the host.
+- Event ``JVX_EVENTLOOP_EVENT_DEACTIVATE`` is accepted if the system shall be stopped. The event triggers a call to ``process_shutdown``.
+- Event ``JVX_EVENTLOOP_EVENT_TEXT_SHOW`` is accepted if a text token shall be shown.
+- Event ``JVX_EVENTLOOP_EVENT_TEXT_INPUT`` is the control input event that accepts characters as well as full strings. The event handler composes tokens if characters are passed over from the frontend and runs the function ``process_full_command`` in case an end-of-input is received (newline).
 
 ## Backend ``CjvxConsoleHost_be_drivehost``
 
