@@ -175,12 +175,14 @@ This frontend accepts user inputs from the console. It loops in the ``start`` fu
 
 The module emits the following events towards the primary backend:
 
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/1b489e62-e4c6-410f-ae7e-ded778d059c7)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/2fde386d-7cde-4862-ad74-728f85b1fbe5)
 
 - Event ``JVX_EVENTLOOP_EVENT_ACTIVATE`` provides an event of type ``JVX_EVENTLOOP_DATAFORMAT_COMMAND_LINE`` which yields a pointer to ``IjvxCommandLine``.
 - Event ``JVX_EVENTLOOP_EVENT_TEXT_INPUT`` to report any kind of user input. The data reaches from single characters to full text token.
-- Event ``JVX_EVENTLOOP_EVENT_TEXT_SHOW``
-- Event ``JVX_EVENTLOOP_EVENT_DEACTIVATE``
+- Event ``JVX_EVENTLOOP_EVENT_TEXT_SHOW`` to report a text to be simply shown.
+- Event ``JVX_EVENTLOOP_EVENT_DEACTIVATE`` to report that the host shall be deactivated.
+
+
 
 
 
