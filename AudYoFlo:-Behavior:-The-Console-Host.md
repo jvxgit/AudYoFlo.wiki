@@ -196,7 +196,7 @@ The module receives the following repsonses from the connected backend:
 
 This backend is very simple as it only prints out the commands from the frontend. However, it defines some functions that can be overridden to forward events to a parent class.
 
-##Backend ``CjvxConsoleHost_be_drivehost``
+## Backend ``CjvxConsoleHost_be_drivehost``
 
 This backend stacks on top of the backend ``CjvxConsoleHost_be_print`` and controls the actual AudYoFlo core host. It receives the following events.
 
