@@ -22,7 +22,7 @@ The interaction of the frontends, the backend and the event loop is depicted in 
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f0fa0d33-927c-4bc6-9122-77e07324bfad)
 
-There always needs to be a primary frontend and a primary backend. In additional multiple secondary frontends and backends can be linked.
+There always needs to be a _primary_ frontend and a primary backend. In addition, multiple _secondary_ frontends and backends can be linked.
 In the example diagram, the class ``CjvxConsoleHost_fe_console`` defines the primary frontend - the frontend which accepts the text inputs on the console command prompt. The primary backend is the class ``CjvxConsoleHost_be_drivehost`` which forwards all commands to address the involved host.
 A secondary frontend is linked in the example which is class ``CjvxWebControl_fe`` which involves a web server to accepts and process http commands.
 
@@ -30,4 +30,122 @@ Every user interaction enters the system via a frontend. The frontend then forwa
 
 ## Defining and Linking Frontends and Backends
 
-Each application that involves the console host may define its own frontends and backends. The console host library  actual integration is typically done  can be linked in function calls which are part of the 
+Each application that involves the console host may define its own frontends and backends. Weak function references are involved in the console host library that may be overriden to modify the default behavior. 
+
+The allocated frontend and backend singletons are typically stored in global variables, e.g., 
+
+```
+static CjvxConsoleHost_fe_console* theConsole_fe = NULL;
+static CjvxWebControl_fe* theWeb_fe = NULL;
+static CjvxConsoleHost_be_drivehost* main_be = NULL;
+```
+
+The weak function entries are the following:
+
+### Function ``jvx_manage_frontends``
+
+```
+extern "C"
+{
+   jvxErrorType jvx_manage_frontends(IjvxEventLoop_frontend_ctrl** theFrontend, jvxSize cnt, jvxCBool is_init)
+   {
+      if (cnt == 0)
+      {
+         if (is_init == c_true)
+         {
+            JVX_DSP_SAFE_ALLOCATE_OBJECT(theConsole_fe, CjvxConsoleHost_fe_console);
+            *theFrontend = static_cast<IjvxEventLoop_frontend_ctrl*>(theConsole_fe);
+         }
+         else
+         {
+            JVX_DSP_SAFE_DELETE_OBJECT(theConsole_fe);
+            theConsole_fe = NULL;
+            *theFrontend = NULL;
+         }
+	 return JVX_NO_ERROR;
+      }
+      else if (cnt == 1)
+      {
+         if (is_init == c_true)
+         {
+            JVX_DSP_SAFE_ALLOCATE_OBJECT(theWeb_fe, CjvxWebControl_fe);
+            *theFrontend = static_cast<IjvxEventLoop_frontend_ctrl*>(theWeb_fe);
+         }
+         else
+         {
+            JVX_DSP_SAFE_DELETE_OBJECT(theWeb_fe);
+            *theFrontend = NULL;
+         }
+         return JVX_NO_ERROR;
+      }
+      return JVX_ERROR_WRONG_STATE;
+   }
+}
+```
+
+The function ``jvx_manage_frontends`` is called on bootup as well as on shutdown time. The frontend is allocated and deallocated for an increasing value of ``cnt`` to allocate frontends and return to the library.
+
+### Function ``jvx_manage_frontends``
+
+```
+extern "C"
+{
+   jvxErrorType jvx_manage_backends(IjvxEventLoop_backend_ctrl** theBackend, jvxSize cnt, jvxCBool is_init)
+   {
+      if (cnt == 0)
+      {
+         if (is_init == c_true)
+         {
+            CjvxConsoleHost_be_drivehost* thePrinter = NULL;
+            JVX_DSP_SAFE_ALLOCATE_OBJECT(main_be, CjvxConsoleHost_be_drivehost);
+            *theBackend = static_cast<IjvxEventLoop_backend_ctrl*>(main_be);
+         }
+         else
+         {
+            JVX_DSP_SAFE_DELETE_OBJECT(*theBackend);
+            *theBackend = NULL;
+         }
+         return JVX_NO_ERROR;
+      }
+      return JVX_ERROR_WRONG_STATE;
+   }
+}
+```
+
+The function ``jvx_manage_backends`` is called in analogie to the allocation of the frontends to allocate backends with an increasing counter ``cnt``. 
+
+### Function ``jvx_link_frontends_backends``
+
+```
+extern "C"
+{
+   jvxErrorType jvx_link_frontends_backends(jvxCBool is_init)
+   {
+      jvxErrorType res = JVX_NO_ERROR;
+      if (is_init)
+      {
+         // Create the cross references
+         // Both frontends control the same backend as primary target
+         res = theConsole_fe->set_pri_reference_event_backend(main_be);
+         res = theWeb_fe->set_pri_reference_event_backend(main_be);
+
+         // The main backend gets references to both frontends
+         res = main_be->set_pri_reference_frontend(theConsole_fe);
+         res = main_be->add_sec_reference_frontend(theWeb_fe);
+      }
+      else
+      {
+         // Unlink the cross references
+         res = main_be->clear_sec_reference_frontend(theWeb_fe);
+         res = main_be->clear_pri_reference_frontend(theConsole_fe);
+         res = theWeb_fe->clear_pri_reference_event_backend(main_be);
+         res = theConsole_fe->clear_pri_reference_event_backend(main_be);
+      }
+      return JVX_NO_ERROR;
+   }
+};
+```
+
+In this function, the frontends are linked to each other. We define the only backend as the primary backend for both frontends, and we link the console frontend as the primary frontend for the backend, and the web frontend as the secondary frontend for the backend.
+
+
