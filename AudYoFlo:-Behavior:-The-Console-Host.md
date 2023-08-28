@@ -201,6 +201,11 @@ This backend is very simple as it only prints out the commands from the frontend
 - Event ``JVX_EVENTLOOP_EVENT_TEXT_SHOW`` is accepted if a text token shall be shown.
 - Event ``JVX_EVENTLOOP_EVENT_TEXT_INPUT`` is the control input event that accepts characters as well as full strings. The event handler composes tokens if characters are passed over from the frontend and runs the function ``process_full_command`` in case an end-of-input is received (newline).
 
+In case a command was issued, the output text is a json string. The output is at first passed to the primary frontend: if the origin of the command was the primary frontend, the output is assigned to the primary frontend by means of a call to member function ``report_assign_output``: 
+If the origin was another frontend, the output is only passed to the primary frontend if the configuration is setup for outputting all coammand outputs via the ``silent out`` option. 
+
+Next, the output is assigned to all secondary frontends via the ``report_assign_output`` member function. If the secondary frontend is at the same time the origin of the command, the third argument of the call to ``report_assign_output`` is a non-null pointer to hold private data passed when the command was emitted. In case the secondary frontend was another one, the third argument is a null pointer. Typically, secondary frontends only accept assigned output from the same secondary frontend.
+
 ## Backend ``CjvxConsoleHost_be_drivehost``
 
 This backend stacks on top of the backend ``CjvxConsoleHost_be_print`` and controls the actual AudYoFlo core host. It receives the following events.
