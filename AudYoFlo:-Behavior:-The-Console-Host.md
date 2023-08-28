@@ -1,0 +1,1 @@
+The console host is a very special host implementation that is suited to help different kinds of host realizations. The idea is to embed the host functionality in an application that has no specific UI - instead, the host can be controlled from the command line by issuing text command.
