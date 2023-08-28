@@ -22,5 +22,12 @@ The interaction of the frontends, the backend and the event loop is depicted in 
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f0fa0d33-927c-4bc6-9122-77e07324bfad)
 
-Every user interaction enters the system via a frontend. The frontend then forwards the event to the event loop where the user interaction is synchronized to the main thread and forwarded to the addressed backend in the main thread. 
-The frontend-backend mechanism of the console host 
+There always needs to be a primary frontend and a primary backend. In additional multiple secondary frontends and backends can be linked.
+In the example diagram, the class ``CjvxConsoleHost_fe_console`` defines the primary frontend - the frontend which accepts the text inputs on the console command prompt. The primary backend is the class ``CjvxConsoleHost_be_drivehost`` which forwards all commands to address the involved host.
+A secondary frontend is linked in the example which is class ``CjvxWebControl_fe`` which involves a web server to accepts and process http commands.
+
+Every user interaction enters the system via a frontend. The frontend then forwards the event to the event loop where the user interaction is synchronized to the main thread and forwarded to the addressed backend in the main thread. Typically, a successful command is then reported backwards to the frontend from where a command was issued to give any kind of feedback (console host frontend) or send a response (web control frontend).
+
+## Defining and Linking Frontends and Backends
+
+Each application that involves the console host may define its own frontends and backends. The console host library  actual integration is typically done  can be linked in function calls which are part of the 
