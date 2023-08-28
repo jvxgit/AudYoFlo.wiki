@@ -182,7 +182,15 @@ The module emits the following events towards the primary backend:
 - Event ``JVX_EVENTLOOP_EVENT_TEXT_SHOW`` to report a text to be simply shown.
 - Event ``JVX_EVENTLOOP_EVENT_DEACTIVATE`` to report that the host shall be deactivated.
 
+The module receives the following repsonses from the connected backend:
 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/df870ea2-9285-4931-8921-b44f15f26714)
+
+- Event ``JVX_EVENTLOOP_EVENT_SELECT`` to report that the host has been selected.
+- Event ``JVX_EVENTLOOP_EVENT_ACTIVATE``.
+- Event ``JVX_EVENTLOOP_EVENT_TEXT_INPUT``.
+- Event ``JVX_EVENTLOOP_EVENT_DEACTIVATE``.
+- Event ``JVX_EVENTLOOP_EVENT_UNSELECTED``.
 
 
 
