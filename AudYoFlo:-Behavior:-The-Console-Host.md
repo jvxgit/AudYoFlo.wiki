@@ -165,5 +165,12 @@ JVX_INTERFACE IjvxEventLoop
 
 An element of type ``TjvxEventLoopElement`` defines how the event loop shall manage the request. For example, a call can be a ``trigger`` functionality only where the requested operation is executed sometime after in the main loop, or a ``trigger`` with a call to an acknowledge function to report completion of the requested function or even a blocking call in which the thread in which the frontend requests the command is blocked until the command is complete.
 
+# Implementations
 
+In the following the available frontends and backends are briefly described.
+
+# Frontend ``CjvxConsoleHost_fe_console``
+
+This frontend accepts user inputs from the console. It waits for single characters and forwards the characters if occurred.
+``JVX_EVENTLOOP_EVENT_TEXT_INPUT``
 
