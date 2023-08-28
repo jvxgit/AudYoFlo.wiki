@@ -169,7 +169,7 @@ An element of type ``TjvxEventLoopElement`` defines how the event loop shall man
 
 In the following the available frontends and backends are briefly described.
 
-# Frontend ``CjvxConsoleHost_fe_console``
+## Frontend ``CjvxConsoleHost_fe_console``
 
 This frontend accepts user inputs from the console. It loops in the ``start`` function and waits for single characters. The characters are forwarded to the primary backend.
 
@@ -187,11 +187,24 @@ The module receives the following repsonses from the connected backend:
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/df870ea2-9285-4931-8921-b44f15f26714)
 
 - Event ``JVX_EVENTLOOP_EVENT_SELECT`` to report that the host has been selected.
-- Event ``JVX_EVENTLOOP_EVENT_ACTIVATE``.
-- Event ``JVX_EVENTLOOP_EVENT_TEXT_INPUT``.
-- Event ``JVX_EVENTLOOP_EVENT_DEACTIVATE``.
-- Event ``JVX_EVENTLOOP_EVENT_UNSELECTED``.
+- Event ``JVX_EVENTLOOP_EVENT_ACTIVATE`` to report that the host has been activated.
+- Event ``JVX_EVENTLOOP_EVENT_TEXT_INPUT`` to report a text input from the frontend.
+- Event ``JVX_EVENTLOOP_EVENT_DEACTIVATE`` to report that the host has been deactivated.
+- Event ``JVX_EVENTLOOP_EVENT_UNSELECTED`` to report that the host has been unselected.
 
+## Backend ``CjvxConsoleHost_be_print``
 
+This backend is very simple as it only prints out the commands from the frontend. However, it defines some functions that can be overridden to forward events to a parent class.
+
+##Backend ``CjvxConsoleHost_be_drivehost``
+
+This backend stacks on top of the backend ``CjvxConsoleHost_be_print`` and controls the actual AudYoFlo core host. It receives the following events.
+
+- Event ``JVX_EVENTLOOP_EVENT_SPECIFIC`` is accepted by the backend to run a periodic wake. When this event occurs, the sequencer is triggered to execute one sequencer step.
+- Event ``JVX_EVENTLOOP_EVENT_SPECIFIC + 1`` is accepted to forward a call to ``report_internals_have_changed`` to all registered interfaces of type ``JVX_INTERFACE_REPORT``.
+- Event ``JVX_EVENTLOOP_EVENT_SPECIFIC + 2`` is accepted to forward a call to ``report_command_request_inThread`` .
+- Event ``JVX_EVENTLOOP_EVENT_FWD_REQUEST_COMMAND`` is emitted in case of an asynchronous command request in the core host. The command request is typically synchronized to the main thread. Then, the command request is forwarded to all secondary backends.
+
+Events which are not processed are forwarded to the base class  ``CjvxConsoleHost_be_print``.
 
 
