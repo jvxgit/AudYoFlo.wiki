@@ -206,6 +206,8 @@ If the origin was another frontend, the output is only passed to the primary fro
 
 Next, the output is assigned to all secondary frontends via the ``report_assign_output`` member function. If the secondary frontend is at the same time the origin of the command, the third argument of the call to ``report_assign_output`` is a non-null pointer to hold private data passed when the command was emitted. In case the secondary frontend was another one, the third argument is a null pointer. Typically, secondary frontends only accept assigned output from the same secondary frontend.
 
+Typically, commands are triggered in one thread by a blocking request (thread waits until processing is complete), then synchronized to the main thread and finally reported to the origin. The private data then helps to map the output from the command back to the thread in which the event was originally triggered.
+
 ## Backend ``CjvxConsoleHost_be_drivehost``
 
 This backend stacks on top of the backend ``CjvxConsoleHost_be_print`` and controls the actual AudYoFlo core host. It receives the following events.
@@ -217,4 +219,21 @@ This backend stacks on top of the backend ``CjvxConsoleHost_be_print`` and contr
 
 Events which are not processed are forwarded to the base class  ``CjvxConsoleHost_be_print``.
 
+## Frontend ``CjvxWebControl_fe``
+
+The frontend ``CjvxWebControl_fe`` is frontend and backend at the same time and involves a web server that accepts http requests and web socket connections. The request typically arrive in worker threads and hence outside the main thread. 
+
+Http requests arrive in function  ``synchronizeWebServerCoEvents`` and are translated into command tokens depending on the actual request. The command token is then forwarded towards the primary backend to address the host.
+
+Web socket events arrive in member function ``synchronizeWebServerWsEvents``. These requests typically need not be translated into a command token since their impact is local to the frontend. However, the requests must first be synchronized to the main thread by emitting the following events to itself - from frontend part to backend part:
+
+- Event ``JVX_EVENT_LOOP_EVENT_WS_READY`` (``JVX_EVENTLOOP_EVENT_SPECIFIC + 1``).
+- Event ``JVX_EVENT_LOOP_EVENT_WS_CLOSE`` (``JVX_EVENTLOOP_EVENT_SPECIFIC + 2``).
+- Event ``JVX_EVENT_LOOP_EVENT_WS_TIMEOUT`` (``JVX_EVENTLOOP_EVENT_SPECIFIC + 3``).
+- Event ``JVX_EVENT_LOOP_EVENT_WS_TIMEOUT_RECONF``  (``JVX_EVENTLOOP_EVENT_SPECIFIC + 4``).
+- Event ``JVX_EVENT_LOOP_EVENT_WS_ADD_PROP_LIST``  (``JVX_EVENTLOOP_EVENT_SPECIFIC + 5``).
+- Event ``JVX_EVENT_LOOP_EVENT_WS_REM_PROP_LIST``  (``JVX_EVENTLOOP_EVENT_SPECIFIC + 6``).
+- Event ``JVX_EVENT_LOOP_EVENT_WS_FLOW_EVENT``  (``JVX_EVENTLOOP_EVENT_SPECIFIC + 7``).
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/ea106f02-6420-4f37-9cb5-cdda70609151)
 
