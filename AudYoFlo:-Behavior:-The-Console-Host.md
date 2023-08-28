@@ -85,7 +85,7 @@ extern "C"
 
 The function ``jvx_manage_frontends`` is called on bootup as well as on shutdown time. The frontend is allocated and deallocated for an increasing value of ``cnt`` to allocate frontends and return to the library.
 
-### Function ``jvx_manage_frontends``
+### Function ``jvx_manage_backends``
 
 ```
 extern "C"
