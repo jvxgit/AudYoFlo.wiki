@@ -171,6 +171,17 @@ In the following the available frontends and backends are briefly described.
 
 # Frontend ``CjvxConsoleHost_fe_console``
 
-This frontend accepts user inputs from the console. It waits for single characters and forwards the characters if occurred.
-``JVX_EVENTLOOP_EVENT_TEXT_INPUT``
+This frontend accepts user inputs from the console. It loops in the ``start`` function and waits for single characters. The characters are forwarded to the primary backend.
+
+The module emits the following events towards the primary backend:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/1b489e62-e4c6-410f-ae7e-ded778d059c7)
+
+- Event ``JVX_EVENTLOOP_EVENT_ACTIVATE`` provides an event of type ``JVX_EVENTLOOP_DATAFORMAT_COMMAND_LINE`` which yields a pointer to ``IjvxCommandLine``.
+- Event ``JVX_EVENTLOOP_EVENT_TEXT_INPUT`` to report any kind of user input. The data reaches from single characters to full text token.
+- Event ``JVX_EVENTLOOP_EVENT_TEXT_SHOW``
+- Event ``JVX_EVENTLOOP_EVENT_DEACTIVATE``
+
+
+
 
