@@ -206,7 +206,10 @@ If the origin was another frontend, the output is only passed to the primary fro
 
 Next, the output is assigned to all secondary frontends via the ``report_assign_output`` member function. If the secondary frontend is at the same time the origin of the command, the third argument of the call to ``report_assign_output`` is a non-null pointer to hold private data passed when the command was emitted. In case the secondary frontend was another one, the third argument is a null pointer. Typically, secondary frontends only accept assigned output from the same secondary frontend.
 
-Typically, commands are triggered in one thread by a blocking request (thread waits until processing is complete), then synchronized to the main thread and finally reported to the origin. The private data then helps to map the output from the command back to the thread in which the event was originally triggered.
+Typically, commands are triggered in one thread by a blocking request (thread waits until processing is complete), then synchronized to the main thread and finally reported to the origin. The private data (PV) then helps to map the output from the command back to the thread in which the event was originally triggered. The principle is depicted in the following:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/95ec2d94-716d-4bfd-b67d-7d579481c237)
+
 
 ## Backend ``CjvxConsoleHost_be_drivehost``
 
