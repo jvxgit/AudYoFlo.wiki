@@ -148,4 +148,22 @@ extern "C"
 
 In this function, the frontends are linked to each other. We define the only backend as the primary backend for both frontends, and we link the console frontend as the primary frontend for the backend, and the web frontend as the secondary frontend for the backend.
 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/e7b3a2e9-b9c4-4e71-9571-dae655c34d66)
+
+## Frontend / Backend Roles
+
+The frontend typically receives user inputs. The user input is then forwarded to the event queue, synchronzed and finally forwarded to the backend. A call to the event loop typically involves a reference to an instance of type ``IjvxEvenetLoop`` adressing the member function 
+
+```
+JVX_INTERFACE IjvxEventLoop
+{
+   // ....
+   virtual jvxErrorType JVX_CALLINGCONVENTION event_schedule(TjvxEventLoopElement* newElm, jvxErrorType* res_scheduled_event, jvxHandle* blockPrivate) = 0;
+   // ...
+}
+```
+
+An element of type ``TjvxEventLoopElement`` defines how the event loop shall manage the request. For example, a call can be a ``trigger`` functionality only where the requested operation is executed sometime after in the main loop, or a ``trigger`` with a call to an acknowledge function to report completion of the requested function or even a blocking call in which the thread in which the frontend requests the command is blocked until the command is complete.
+
+
 
