@@ -6,7 +6,7 @@ So far, this is only a very compact representation of the options you have to co
 - Command <show(system)>: curl 127.0.0.1:8000/jvx/host/system/status
 - Command <show(system, version)>: curl 127.0.0.1:8000/jvx/host/system/version
 - ----
-- Command <show(audio node<1>, properties, full): curl "127.0.0.1:8000/jvx/host/components/audio_node?purpose=full&slotid=1" - note the quotes to protect the "&"
+- Command <show(audio node<1>, properties, full)>: curl "127.0.0.1:8000/jvx/host/components/audio_node?purpose=full&slotid=1" - note the quotes to protect the "&"
 - Command <act(audio node, get_property, /allow_overwrite)>: curl 127.0.0.1:8000/jvx/host/components/audio_node/allow_overwrite
 - Command <act(audio node, set_property, /allow_overwrite, yes)>: curl -d "yes" -X PUT 127.0.0.1:8000/jvx/host/components/audio_node/allow_overwrite
 - ----
