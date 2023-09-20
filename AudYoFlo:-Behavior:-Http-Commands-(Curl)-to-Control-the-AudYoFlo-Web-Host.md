@@ -6,6 +6,8 @@ So far, this is only a very compact representation of the options you have to co
 - Command <show(system)>: curl 127.0.0.1:8000/jvx/host/system/status
 - Command <show(system, version)>: curl 127.0.0.1:8000/jvx/host/system/version
 - ---- 
+- Command <show(audio technology, devices)>: curl "127.0.0.1:8000/jvx/host/components/audio_technology/devices?slotid=0"
+- ---- 
 - Command <show(audio node<1>, properties, full)>: curl "127.0.0.1:8000/jvx/host/components/audio_node?purpose=full&slotid=1" 
 - Command <show(signal processing node<1>, properties, fullp|x, [/eq/equalizer_15,/eq/equalizer_14]): curl "127.0.0.1:8000/jvx/host/components/signal_processing_node/multi?purpose=fullp|x&slotid=0&multi=\[/eq/equalizer_15,/eq/equalizer_14\]"
 - Command <act(audio node, get_property, /allow_overwrite)>: curl 127.0.0.1:8000/jvx/host/components/audio_node/allow_overwrite
