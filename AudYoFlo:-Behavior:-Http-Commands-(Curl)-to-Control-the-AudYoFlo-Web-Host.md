@@ -13,7 +13,7 @@ So far, this is only a very compact representation of the options you have to co
 - Command <act(audio node, get_property, /allow_overwrite)>: curl 127.0.0.1:8000/jvx/host/components/audio_node/allow_overwrite
 - Command <act(audio node, set_property, /allow_overwrite, yes)>: curl -d "yes" -X PUT 127.0.0.1:8000/jvx/host/components/audio_node/allow_overwrite
 - Command <act(audio node, get_property, [/inout/system/framesize,/inout/system/rate])>: curl "127.0.0.1:8000/jvx/host/components/audio_node/multi?multi=\[/inout/system/framesize,/inout/system/rate\]"
-- Command <act(audio node, get_property, [(/inout/system/framesize, offs, _num_, content-only, ctxt),/inout/system/rate])>: curl "127.0.0.1:8000/jvx/host/components/audio_node/multi?multi=\[(/inout/system/framesize,_offs_,_num_,_content-only_,_ctxt_),/inout/system/rate\]"
+- Command <act(audio node, get_property, [(/inout/system/framesize, _offs_, _num_, _content-only_, _ctxt_),/inout/system/rate])>: curl "127.0.0.1:8000/jvx/host/components/audio_node/multi?multi=\[(/inout/system/framesize,_offs_,_num_,_content-only_,_ctxt_),/inout/system/rate\]"
 
 - _Note: Put the arguments in quotes if the special characters cause problems!!_
 - ----
