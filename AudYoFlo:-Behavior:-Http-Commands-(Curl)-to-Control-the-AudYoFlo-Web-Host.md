@@ -21,4 +21,7 @@ So far, this is only a very compact representation of the options you have to co
 - Command <act(sequencer, start)>: curl -d "" -X POST 127.0.0.1:8000/jvx/host/sequencer/start
 - Command <act(sequencer, stop)>: curl -d "" -X POST 127.0.0.1:8000/jvx/host/sequencer/stop
 - ----
+- Command <act(audio device, unselect)>: curl -d "" -X POST 127.0.0.1:8000/jvx/host/components/audio_device/unselect
+- Command <act(audio device, activate, 5)>: curl -d "" -X POST 127.0.0.1:8000/jvx/host/components/audio_device/activate?id=5
+- ----
 - Any command as given for <show(system)>: curl -d "show(system)" -X POST 127.0.0.1:8000/jvx/host/commands/
