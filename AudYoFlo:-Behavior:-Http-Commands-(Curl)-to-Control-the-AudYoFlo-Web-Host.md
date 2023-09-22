@@ -3,6 +3,7 @@ So far, this is only a very compact representation of the options you have to co
 - Command <show(connections)>: curl 127.0.0.1:8000/jvx/host/connections/list
 - Command <show(connections, path)>: curl 127.0.0.1:8000/jvx/host/connections/path
 - Command <show(connections, upath, 12)>: curl 127.0.0.1:8000/jvx/host/connections/path?uid=12
+- COmmand <show(connections, ready)>: curl 127.0.0.1:8000/jvx/host/connections/ready
 - ----
 - Command <show(system)>: curl 127.0.0.1:8000/jvx/host/system/status
 - Command <show(system, version)>: curl 127.0.0.1:8000/jvx/host/system/version
