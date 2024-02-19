@@ -70,13 +70,17 @@ jvxErrorType res = AYF_AUDIO_NODE_BASE_CLASS::postprocess_connect_icon(JVX_CONNE
 
 The `process` function involves two additional function calls:
 
-- A function is typically called to get access to the audio data frame-by-frame. It is good idea to use these functions to best support the buffer pipelining in the processing,
+## Access to the audio data
+
+A function is typically called to get access to the audio data frame-by-frame. It is good idea to use these functions to best support the buffer pipelining in the processing,
 ```
 jvxData** buffers_in = jvx_process_icon_extract_input_buffers<jvxData>(_common_set_icon.theData_in, idx_stage);
 jvxData** buffers_out = jvx_process_icon_extract_output_buffers<jvxData>(_common_set_ocon.theData_out);
 ```
 The buffer pointers can be used safely until the end of this function.
-- At the end of the processing function, the chain must be forwarded to propagate the data from input to output. Therefore, the call
+
+## Forwarding data in the processing chain
+At the end of the processing function, the chain must be forwarded to propagate the data from input to output. Therefore, the call
 ```
 return fwd_process_buffers_icon(mt_mask, idx_stage);
 ```
