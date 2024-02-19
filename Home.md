@@ -14,4 +14,6 @@ This Wiki is the main resource for information about AudYoFlo.
 
 [[ AudYoFlo: Continous Development of this Documentation ]]
 
+[[ AudYoFlo: Tutorial I: Creating a new audio node component ]]
+
 
