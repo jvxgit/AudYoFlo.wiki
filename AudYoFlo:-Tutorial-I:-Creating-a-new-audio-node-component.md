@@ -1,4 +1,4 @@
-In this tutorial, we will demonstrate how to create a new audio node algorithm component. The tutorial will be described based on the sub-project '''ayfstarter''' which can be found at [this location](https://github.com/jvxgit/AudYoFlo/tree/master/sources/sub-projects/jvx-myNewProject).
+In this tutorial, we will demonstrate how to create a new audio node algorithm component. The tutorial will be described based on the sub-project '''ayfstarter''' which can be found at [this location](https://github.com/jvxgit/AudYoFlo/tree/master/sources/sub-projects/ayfstarter).
 
 [[ AudYoFlo: Tutorial I: Pre-requisites]]
 
