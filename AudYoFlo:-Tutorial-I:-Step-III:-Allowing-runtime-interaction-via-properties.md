@@ -87,7 +87,19 @@ JVX_MAIN_CENTRAL_DETACH_TREE_WIDGET(propertyTreeWidget, tabWidget);
 ```
 to connect and disconnect the generic property viewer widget with the tab widget, respectively, 
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/27fcbf9f-639d-46a1-82fa-56ff7b9c0bda)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/7f7f05ef-3ce7-4885-8193-bbcc93051a56)
+
+## In functions `inform_active` and `inform_inactive`
+
+In these functions, we need to add entries
+```
+JVX_MAIN_CENTRAL_TREE_WIDGET_ACTIVE(propRef, propertyTreeWidget);
+JVX_MAIN_CENTRAL_TREE_WIDGET_INACTIVE(theProps, propertyTreeWidget);
+```
+
+These entries attach and detach a property handler to the generic property viewer, respectively.
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/7608b798-f3cd-4bcb-a27b-35218dce9595)
 
 
 
