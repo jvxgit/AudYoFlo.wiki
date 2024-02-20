@@ -1,0 +1,36 @@
+In step III of our tutorial, we want to allow the user to control the runtime parameter `volume` while signal processing is running. In order to do so we need to add a dedicated property to our new algorithm and to add support for the generic property editor in the qt host.
+
+# Properties in the involved base class
+
+At first, we start off by investigating the properties that our audio node component already exposes. We can do so by using the web host and running the console command
+
+```
+show(audio node, properties, list)
+```
+
+which outputs the following properties:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/fb36ec1e-ec67-4d41-9b81-75d843e59631)
+
+These properties expose the current parameters impacting audio signal processing, that is,
+
+1) `/inout/system/framesize`: Current buffersize
+2) `/inout/system/rate`: Current samplerate
+3) `/inout/system/dataformat`: Processing dataformat
+4) `/inout/num_channels`: Number of channels
+5) `/inout/system/segmentsizex`, `/inout/system/segmentsizey`, `/inout/system/datasubformat`, `/inout/system/dataflow`, `/inout/system/formatspec`: soiphisticated connection arguments which depend on the context of the connection type.
+
+We notice that there is only one property to expose the channel number. This is due to the fact that we have started our audio node to realize a zero-copy component by deriving from base class `CjvxBareNode1io`,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/02b857b2-3ae9-4f8c-b27c-957213c8f982)
+
+# Activation of property inspector in the qt host
+
+Next and since the web host is somewhat complex to be used via the console interface, in this section, we will activate the generic property viewer in the qt host. For this purpose, we review the source code of the main widget in the qt host project,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b8b5b878-8922-48c4-aca1-e38c653250e7)
+
+Here, we add the following entries:
+
+
+
