@@ -6,6 +6,8 @@ In this tutorial, we will demonstrate how to create a new audio node algorithm c
 
 [[ AudYoFlo: Tutorial I: Step II: Involving a Signal Processing Library]]
 
+[[ AudYoFlo: Tutorial I: Step III: Allowing runtime interaction via properties]]
+
 
 
 
