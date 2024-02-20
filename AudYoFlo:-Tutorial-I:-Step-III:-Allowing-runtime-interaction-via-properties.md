@@ -120,4 +120,23 @@ Once the modifications have been integrated and the project has been rebuilt, we
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ed9f1e42-7665-4a45-9be3-cd48f859c02e)
 
+# Adding a volume property to our audio node
+
+Next, we want to allow users to change the volume while our algorithm is running. As we learned in step II of this tutorial, the low-level signal processing library already allows to involve a variable `volume` to be considered within the core process loop:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/352f296a-a6c1-4767-ac73-e49ac22312db)
+
+However, we need to make this variable to be modifiable from outside the processing core by a user. And this is where the property mechanism comes into play:
+
+## Exposure of variables via property
+
+In order to expose our variable as a property, we need to extend the audio node to expose a single volume property. We do so by adding a property description file in the audio node project, file `exports_node.pcg` which is located in folder `pcg`,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/a1ea86d3-27e7-441a-a156-e476d89e22b0)
+
+The content of this description file is rather simplistic:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/1b45d0df-86d6-4b11-a504-e2b4fb424ab3)
+
+In that file, mainly the single property 
 
