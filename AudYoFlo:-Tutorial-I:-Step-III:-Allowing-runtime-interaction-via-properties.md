@@ -30,7 +30,65 @@ Next and since the web host is somewhat complex to be used via the console inter
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b8b5b878-8922-48c4-aca1-e38c653250e7)
 
-Here, we add the following entries:
+## Modifications in `myCentralWidget.h`
+
+In the header file for our main widget `myCentralWidget`, we add the following entries:
+
+### Entries to include headers
+
+We will involve additional headers to include the proper classes:
+
+```
+#include "MjvxCentralWidgetMacros.h"
+#include "jvxQtCentralWidgets.h" 
+```
+
+### Member variables
+
+We add a member variable by adding the macro command
+
+```
+JVX_MAIN_CENTRAL_DECLARE_TREE_WIDGET(propertyTreeWidget);
+```
+ 
+### Derive from class `IjvxQtSpecificWidget_report`
+
+We need to derive from class `IjvxQtSpecificWidget_report` to allow backward communication from the generic property viewer towards the main central widget:
+
+```
+class myCentralWidget: public mainCentral_host_ww, public IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
+```
+
+As we have derived from that class, we need to implement the two pure virtual abstract interface functions
+
+```
+virtual void report_widget_closed(QWidget* theClosedWidget) override;
+virtual void report_widget_specific(jvxSize id, jvxHandle* spec) override;
+```
+
+## Modifications in `myMainWidget.ui`
+
+The definition of the main central widget in file `myMainWidget.ui` must be extended to realize a central tab widget,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/9538ed41-ba5c-4694-bb63-3b322c2ebf3a)
+
+The generic tab widget property viewer will integrate into the tab widget as a widget in the (only) tab.
+
+## Modifications in `myCentralWidget.cpp`
+
+In file `myCentralWidget.cpp` we have to add single entries in different functions:
+
+## In functions `init_submodule` and `terminate_submodule` 
+
+In these function, we need to add entries
+```
+JVX_MAIN_CENTRAL_ATTACH_TREE_WIDGET(propertyTreeWidget, tabWidget);
+JVX_MAIN_CENTRAL_DETACH_TREE_WIDGET(propertyTreeWidget, tabWidget);
+```
+to connect and disconnect the generic property viewer widget with the tab widget, respectively, 
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/328302d2-4568-4956-96ec-441e0c7bc20a)
+
 
 
 
