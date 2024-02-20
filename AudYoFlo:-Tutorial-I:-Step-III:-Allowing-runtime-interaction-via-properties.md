@@ -87,7 +87,8 @@ JVX_MAIN_CENTRAL_DETACH_TREE_WIDGET(propertyTreeWidget, tabWidget);
 ```
 to connect and disconnect the generic property viewer widget with the tab widget, respectively, 
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/328302d2-4568-4956-96ec-441e0c7bc20a)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/27fcbf9f-639d-46a1-82fa-56ff7b9c0bda)
+
 
 
 
