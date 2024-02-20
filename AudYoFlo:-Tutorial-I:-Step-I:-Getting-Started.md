@@ -30,11 +30,11 @@ When running the cmake based build step, the mentioned projects show up in Visua
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/7d5872c2-05da-471a-b923-afeec0ac4391)
 
-## The Applications: `ayfStarterQt` and `ayfStarterWeb`
+# The Applications: `ayfStarterQt` and `ayfStarterWeb`
 
 AT the very first beginning, there are the two apps `ayfStarterQt` and `ayfStarterWeb` without any specific functionality. We can run these apps and we can also input/output audio. However, in the current version, only talkthrough is possible,
 
-### The Application `ayfStarterQt`
+## The Application `ayfStarterQt`
 
 When starting the `ayfStarterQt` application, a graphical user interface is opened. However, at this moment, it contains only an empty UI:
 
@@ -48,7 +48,7 @@ Here, we can choose a technology and a device to operate for real-time processin
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/0bdd8806-6b5f-48d7-a5fc-12b11df301c1)
 
-### The Application `ayfStarterWeb`
+## The Application `ayfStarterWeb`
 When starting the `ayfStarterWeb` application, a console window will be shown:
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f5471600-a707-4852-99d5-15171ff29f59)
@@ -60,13 +60,13 @@ show(system)
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/99387c88-3946-4cb2-8efd-09bc4b3d9aa9)
 
-## Functionality: Talkthrough with no real-time interaction
+# Functionality: Talkthrough with no real-time interaction
 
 In both cases, the applications can be used to realize a simple talkthrough. That is, the functionality is to simply output the signal that was received on the input:
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/2c7f0d1b-cbba-401c-8798-157788a8f984)
 
-## The Audio Node Implementation
+# The Audio Node Implementation
 
 The audio node is realized in the subfolder `ayfstarter/sources/Components/AudioNodes/ayfAuNStarter`,
 
@@ -84,10 +84,41 @@ Also, the implementation of our class `CayfAuNStarter` is rather simple as only 
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/a4abb7d5-91f4-4bea-95bd-5eaf29e08070)
 
-### Functionality
+## Functionality
 
 Our class `CayfAuNStarter` is a component in the context of a full audio host implementation in AudYoFlo. It is driven by the host such that it receives input audio data on a frame-by-frame basis and forwards the data towards the output. While passing through the processing core, our component `ayfAuNStarter` gets access to the passed data. However, in the current state of implementation, the input data is not changed.
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/d536f3dc-0456-4bfa-a2b8-f295fc2b4af4)
 
+# Create configuration and store in repository
+
+Once we start the host application, at first, we need to activate an audio device to prepare processing. This process is often annoying and can be prevented by creating a configuration file. In order to do so we start the application `ayfstarterQt` from within Visual Studio, we activate the project,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/0e06864f-9e7f-4096-bdef-98d133dfd01a)
+
+at first and run the application by using `F5`. Then, we open the desired audio technology and the desired device via the option `Audio Configuration`,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/206d4621-f781-41c0-9089-53f6d82a0fbe)
+
+In this dialog, we chose the option `Restart Selection Procedure`
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/5b2024f5-98ad-4a3a-a3f1-c026e5a51e14)
+
+and choose the desired audio technology in the next step,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/5b77eae0-ed92-463b-8329-ab815bee7867)
+
+then, we select the desired audio device,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/3c314467-8995-4ab4-a046-75c572541dac)
+
+In the last step, we select an audio file as the source of audio data,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/aca046c4-a918-401a-9d71-c9f353bb2faa)
+
+Once processing is ready, we can save the current configuration by using the `Save` option in the file dialog,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/f1a5f45b-13d0-48ee-8286-502b33300105)
+
+If we start the application the next time, the current configuration will be loaded automatically.
 
