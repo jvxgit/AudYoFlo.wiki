@@ -113,3 +113,11 @@ JVX_MAIN_CENTRAL_TREE_WIDGET_UPDATE_WINDOW_PERIODIC(propertyTreeWidget);
 to update the UI in case a parameter value has been changed,
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/f2b5fa57-7682-45da-ba5e-dc371ddcc0be)
+
+## Application `ayfstarterQt` with generic property editor
+
+Once the modifications have been integrated and the project has been rebuilt, we can view the added property editor,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ed9f1e42-7665-4a45-9be3-cd48f859c02e)
+
+
