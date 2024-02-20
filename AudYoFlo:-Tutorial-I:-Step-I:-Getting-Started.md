@@ -124,4 +124,6 @@ The created configuration file is denoted as `ayfstarterQt.jvx` can be found in 
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/54f3e442-c6fd-4338-a7fb-30986183a99e)
 
-If we start the application the next time, the current configuration will be loaded automatically. Note that the web application `ayfstarterWeb` involves its own configuration file `ayfstarterWeb.jvx` if it is started from within Visual Studio. We may copy `ayfstarterQt.jvx` to `ayfstarterWeb.jvx` to configure the web application at startup.
+If we start the application the next time, the current configuration will be loaded automatically. Note that the web application `ayfstarterWeb` involves its own configuration file `ayfstarterWeb.jvx` if it is started from within Visual Studio. We may copy `ayfstarterQt.jvx` to `ayfstarterWeb.jvx` to configure the web application at startup,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b11e4d26-9988-4dde-843b-4c8fa49cfc22)
