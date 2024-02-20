@@ -236,6 +236,12 @@ The definition of the set posthook is specified in file `ayfstarterlib.pcgf`a t 
 1) `CALLBACKS = {"async_starterlib_set"};` to declare a callback and
 2) `CALLBACK_SET_POSTHOOK = "async_starterlib_set";` to associate the callback to the defined property.
 
+# Controlling the volume property during operation
+
+Once we started the application `ayfstarterQt` and start operating the algorithm, we can set a new value for the volume using the generic property editor:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/612e1ded-8c59-486e-84bc-68198b2b9d21)
+
 
 
 
