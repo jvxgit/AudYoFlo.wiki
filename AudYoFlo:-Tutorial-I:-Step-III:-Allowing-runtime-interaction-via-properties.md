@@ -101,7 +101,15 @@ These entries attach and detach a property handler to the generic property viewe
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/7608b798-f3cd-4bcb-a27b-35218dce9595)
 
+## In functions `inform_update_window` and `inform_update_window_periodic` 
 
+In these functions, we need to add entries
 
+```
+JVX_MAIN_CENTRAL_TREE_WIDGET_UPDATE_WINDOW(propertyTreeWidget, prio);
+JVX_MAIN_CENTRAL_TREE_WIDGET_UPDATE_WINDOW_PERIODIC(propertyTreeWidget);
+```
 
+to update the UI in case a parameter value has been changed,
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/f2b5fa57-7682-45da-ba5e-dc371ddcc0be)
