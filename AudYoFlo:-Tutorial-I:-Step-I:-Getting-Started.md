@@ -120,5 +120,8 @@ Once processing is ready, we can save the current configuration by using the `Sa
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/f1a5f45b-13d0-48ee-8286-502b33300105)
 
-If we start the application the next time, the current configuration will be loaded automatically.
+The created configuration file is denoted as `ayfstarterQt.jvx` can be found in the runtime folder,
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/54f3e442-c6fd-4338-a7fb-30986183a99e)
+
+If we start the application the next time, the current configuration will be loaded automatically. Note that the web application `ayfstarterWeb` involves its own configuration file `ayfstarterWeb.jvx` if it is started from within Visual Studio. We may copy `ayfstarterQt.jvx` to `ayfstarterWeb.jvx` to configure the web application at startup.
