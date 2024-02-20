@@ -242,6 +242,51 @@ Once we started the application `ayfstarterQt` and start operating the algorithm
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/612e1ded-8c59-486e-84bc-68198b2b9d21)
 
+# Adding custom ui elements
+
+So far, the volume was changed when we clicked and specified a new value for the volume parameter as shown in the previous section. Now, we want to create a more custom ui element to control the volume: a slider. For this purpose, we open the file `sources/Applications/ayfstarter-qt/uisrc/myMainWidget.ui` and 
+
+1) Add a tab to the tab widget,
+2) add a horizontal slider and
+3) add a label.
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2fadb61f-2d4e-4b37-a2c1-6b8d088951ef)
+
+The label is renamed to `label_volume`,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/a2522c07-d0ee-4c41-8e40-8c0037cd5bcc)
+
+In the properties for the horizontal slider we set the `accessible description` to the following text:
+
+```
+audio_node:/volume:VERBOSE=no,LABELREF=label_volume,LABELTRANSFORM=JVX_WW_SHOW_DB20,DELTASTEPS=1,NUMDIGITS=1,MINVAL=-40,MAXVAL=0
+```
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/91664ab2-d410-4241-b259-347c840e0f07)
+
+This text sets up some display properties:
+
+- `LABELTRANSFORM=JVX_WW_SHOW_DB20`: show the property energy logarithmic way (20 log10(..))
+- `DELTASTEPS=1`: Allow steps of 1 dB
+- `NUMDIGITS=1': show only one decimal digit
+- `MINVAL=-40`: Minimum value is -40 dB
+- `MAXVAL=0`: Maximum value is 0 dB
+
+The assignment `LABELREF=label_volume` creates a reference to update the label text whenever the slider value has been changed.
+
+In the file `sources/Applications/ayfstarter-qt/src/myCentralWidget.cpp`, we need to associate and de-associate the ui elements to the properties by calling the functions
+
+```
+myWidgetWrapper.associateAutoWidgets(tab, thePropRef_algo, static_cast<IjvxQtSaWidgetWrapper_report*>(this), "audio_node", true);
+myWidgetWrapper.deassociateAutoWidgets("audio_node");
+```
+This will automatically connect the content of property `/volume` with the ui element of the horizontal slider. When starting now the application, we can modify the volume directly by moving the slider:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/6845d736-3c3a-470d-adad-4d5bcd01f2ca)
+
+
+
+
 
 
 
