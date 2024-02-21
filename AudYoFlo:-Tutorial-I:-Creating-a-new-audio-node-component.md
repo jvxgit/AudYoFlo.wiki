@@ -8,6 +8,8 @@ In this tutorial, we will demonstrate how to create a new audio node algorithm c
 
 [[ AudYoFlo: Tutorial I: Step III: Allowing runtime interaction via properties]]
 
+[[ AudYoFlo: Tutorial I: Step IV: Adding support for development and profiling in Matlab]]
+
 
 
 
