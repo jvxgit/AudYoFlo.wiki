@@ -13,3 +13,161 @@ In order to procede, we can double-click on the start script to run Matlab,
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/26330f7a-6bcd-41a1-b088-9c6baad27070)
 
 When doing so, additional Matlab paths are added which are required to start the graphical Matlab host. Also, two optional _first commands_ are shown.
+
+We start the host by using the second of the two options:
+
+```
+jvxHost('off-audio', '--config', 'C:\audyoflo\audio-win64\release\runtime/config.jvx', '--jvxdir', 'C:\audyoflo\audio-win64\release\runtime/jvxComponents');
+```
+
+## Using the Matlab offline host to involve algorithm
+
+Once open, we can start to configure the host to involve our new algorithm:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/a30eac31-ca9c-470b-90e9-b7c8cf6c268e)
+
+At first, we select the new algorithm component `AudYoFlo Starter Project`:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/08d307f2-618c-4a80-98f7-df196b20f4c9)
+
+Then, we setup an input file source and some processing parameter:
+
+1) Select a file source in field `Input Specification` - in this case we engage `wavs/music_stereo_48000Hz.wav`.
+2) Setup two output channels for `Output`.
+3) Setup processing parameter for `Common Parameter` (sample rate: 48000 Hz, in/outputchannels: 2...).
+
+With this setup, we can run the processing by clicking `start` in the host UI:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/807202c0-f8c2-4560-ac72-17e7a42f2156)
+
+Once running, a progress bar will review the curent processing progress:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/d0eb5e45-e90b-497c-b8ac-b996c73639a5)
+
+Once processing is complete, we can review the output signal in the `Data Management` part of the UI:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/2606b23d-c639-407b-8b5b-ac428f3d77d0)
+
+Here, we can ..
+1) export the results to a variable in workspace,
+2) save the output in a wav file,
+3) plot the waveform in a larger plot window,
+4) start and stop playing audio 
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/cef466ac-48ab-42a4-8b38-78cfdc99698d)
+
+## Create a configuration file for our algorithm
+
+Now, we can store the current configuration by using the `Save` button in the `Processing` section. This will write a file named `./config.jvx`. If we restart the host again, the settings in the configuration file (file source, channel, settings) will be considered right from the start.
+
+# Modifications in our audio node for better Matlab integration
+
+So far, we have started the Matlab host and were able to process input data into output data. Often, however, this is not sufficient when developing algorithms with AudYoFlo. In the remainder of this section, we will step-by-step extend the source code to 
+
+1) allow generic property updates in our audio node,
+2) specialize the project to drive our audio node,
+3) accessing properrties using generated property access functions,
+4) run a Matlab reference of our code in Matlab,
+5) involve and verify the core algorithm implementation realized in C 
+6) run the algorithm in Matlab and c and
+7) allow profiling of our algorithm.
+
+# Editing properties from within Matlab
+
+Once our audio node is loaded in the Matlab host, we can access the algorithm properties via Matlab command. Principally, there is a single function that allows to set and get all properties which is used as follows:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/736ac9b2-c13a-452e-96aa-48c88fd0fe48)
+
+```
+global jvx_host_call_global;
+>> [p0 p1] = jvx_host_call_global('get_property_descriptor', 'JVX_COMPONENT_AUDIO_NODE', '/volume');
+>> [p0 p1] = jvx_host_call_global('set_property_descriptor', 'JVX_COMPONENT_AUDIO_NODE', '/volume', 0.1);
+>> [p0 p1] = jvx_host_call_global('get_property_descriptor', 'JVX_COMPONENT_AUDIO_NODE', '/volume');
+```
+
+Unfortunately, the syntax of this type of generic command is rather complex. Therefore we will customize the project to get better control of our algorithm next.
+
+# Specialize the project to customize usage of the audio node
+
+In the next step, we will at first split the algorithm to expose the functionality into two versions of our algorithm:
+
+1) The audio node without any Matlab extension and
+2) the audio with Matlab extensions and options for verification.
+
+In order to do so we enter the `CMakeLists.txt` file in the `ayfAuNstarter` project and make the following modifications:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/7d628478-cfdd-40d3-aecd-e9032df02b54)
+
+In the first highlighted part, we start to introduce a namespace environment for our audio node (namespace `AYFSTARTER`) by setting an additional preprocessor define. 
+
+```
+set(LOCAL_COMPILE_DEFINITIONS_COPY "${LOCAL_COMPILE_DEFINITIONS}")
+set(LOCAL_COMPILE_DEFINITIONS "${LOCAL_COMPILE_DEFINITIONS_COPY};JVX_PROJECT_NAMESPACE=AYFSTARTER")
+```
+
+In the second highlighted, we add lines to create a secondary copy of the component
+
+```
+if(JVX_USE_PART_MATLAB)
+	
+	# Setup namespaces
+	set(LOCAL_COMPILE_DEFINITIONS "${LOCAL_COMPILE_DEFINITIONS_COPY};JVX_PROJECT_NAMESPACE=AYFSTARTERM")
+
+	# Activate the secondary Matlab project
+	JVX_ACTIVATE_VERSION_MATLAB(${PROJECT_NAME} JVX_EXTERNAL_CALL_ENABLED)
+endif()
+```
+
+By using the macro `JVX_ACTIVATE_VERSION_MATLAB`, we generate build steps for a second version of the audio node with special settings for the Matlab integration. Note that, in this case, the namespace deviates from the namespace in the previous version.
+
+In the source, we need to make modifications in the header file `CayfAuNStarter.h` and in the implementation `CayfAuNStarter.cpp` to introduce the namespaces by adding the lines 
+
+```
+#ifdef JVX_PROJECT_NAMESPACE
+namespace JVX_PROJECT_NAMESPACE {
+#endif
+```
+
+as the header and 
+
+```
+#ifdef JVX_PROJECT_NAMESPACE
+}
+#endif
+```
+
+as the footer,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f62dc6da-4499-4d87-b368-48462da1574f)
+
+Also, we have to extend the component allocation entries in `componentEntry.cpp` to allow support for two versions to be distinguished by the preprocessor define `` and to account for the introduced namespace,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/4fd5ab2e-144a-47be-bbe0-153bade0a555)
+
+
+
+
+
+ 
+
+# Implementing a Matlab reference of our algorithm
+
+In order to implement a Matlab reference of our algorithm, we choose another node - in this case the generic `JVX mex call Signal Processing Node',
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/52b3a882-0fbb-4dcf-b7f8-4d28f98b0d5c)
+
+Then, we select a project specific subproject,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
