@@ -66,13 +66,14 @@ So far, we have started the Matlab host and were able to process input data into
 
 1) allow generic property updates in our audio node,
 2) specialize the project to drive our audio node,
-3) accessing properrties using generated property access functions,
-4) run a Matlab reference of our code in Matlab,
-5) involve and verify the core algorithm implementation realized in C 
-6) run the algorithm in Matlab and c and
-7) allow profiling of our algorithm.
+3) accessing properties using generated property access functions,
+4) generate a start script to start the Matlab host with a custom configuration,
+5) run a Matlab reference of our code in Matlab,
+6) involve and verify the core algorithm implementation realized in C 
+7) run the algorithm in Matlab and c and
+8) allow profiling of our algorithm.
 
-# Editing properties from within Matlab
+## Editing properties from within Matlab
 
 Once our audio node is loaded in the Matlab host, we can access the algorithm properties via Matlab command. Principally, there is a single function that allows to set and get all properties which is used as follows:
 
@@ -87,7 +88,7 @@ global jvx_host_call_global;
 
 Unfortunately, the syntax of this type of generic command is rather complex. Therefore we will customize the project to get better control of our algorithm next.
 
-# Specialize the project to customize usage of the audio node
+## Specialize the project to customize usage of the audio node
 
 In the next step, we will at first split the algorithm to expose the functionality into two versions of our algorithm:
 
@@ -143,6 +144,82 @@ as the footer,
 Also, we have to extend the component allocation entries in `componentEntry.cpp` to allow support for two versions to be distinguished by the preprocessor define `` and to account for the introduced namespace,
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/4fd5ab2e-144a-47be-bbe0-153bade0a555)
+
+After building the AudYoFlo system, the two versions of the audio node can be listed in the Matlab host,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/7d4a9ec0-03c4-4b76-bab2-5ea6086649a3)
+
+We will use the version with the postfix `matlab` in the Matlab host for all development, verification and instrumentation while we will use the other version for all projects in which Matlab is not involved.
+
+## Running the code generation to create property access functions
+
+In the next step, we will generate access functions to set and get property values from within Matlab. These functions are based on the `pcg` and `pcgf` files given at build time. As a conclusion, we add the following line in the `CMakeLists.txt` file:
+
+```
+if(JVX_MATLAB_PROPERTY_GENERATOR)
+	jvx_genMatProperties(${JVX_TARGET_NAME} "JVX_COMPONENT_AUDIO_NODE" "node" "${LOCAL_PCG_FILES}" "${LOCAL_PCG_FILE_OPTIONS}")
+endif()
+```
+On running the `install` target, an additional code generation step will be run to generate the access functions. These can be found in folder
+`matlab/m-files/audioProperties/+ayfAuNStarter` in the AudYoFlo release-runtime folder:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/482c3f24-1f17-4fe1-88ed-759de076e8a2)
+
+Once the Matlab host is running and the algorithm is selected, we can set and get the property as follows:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/2b219090-2f90-46f8-9667-4c3f3105c928)
+
+Note that we need to address the correct namespace `ayfAuNStarter` to call the corresponding property functions.
+
+## Generating a custom start script for the Matlab host
+
+In the next step, we will genrate a dedicated start script for our algorithm. We do so by adding the following lines in the `CMakeLists.txt` file:
+
+```
+set(JVX_MATLAB_ORIGIN_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../jvxLibraries/jvx-matlab-testscripts")
+set(LOCAL_START_SCRIPT_MATLAB_SCRIPT_NAME "ayfStarter-mat")
+set(LOCAL_START_SCRIPT_MATLAB ${CMAKE_CURRENT_SOURCE_DIR}/scripts/${JVX_OS}/start_mat)
+```
+
+In addition, a start script file template `start_mat.bat.in` is provided which is located in the folder `scripts/windows`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/809ad767-e4a1-413f-ad69-e6a6ca134e89)
+
+When running the `install` build target, this modification yields the generation of the startscript `start-ayfStarter-mat.bat`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/bcdfc485-cef8-4bc4-8e53-03ba308e67cd)
+
+When double-clicking this start script, Matlab will be started with a dedicated pre-configuration:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/83e061f7-e831-441e-932a-a8415a7f3a41)
+
+This configuration contains project specific presets such as, e.g., the specific configuration file `ayfstarter-mat.jvx`. 
+At this moment, it is a good idea to configure the host and store it in the specified configuration file.
+
+## Creating and running a Matlab reference version of our algorithm
+
+In the next step, we create a Matlab reference version of the new algorithm. For this purpose, we add another folder `matlab-in` in our audio node project with the file `jvx_init_callback.m.in`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f82a303e-1ebe-44e4-85d7-d1df4a617f70)
+
+In addition, we add another entry in the `CMakeLists.txt` file:
+
+```
+set(JVX_INSTALL_MATLAB_MINIMAL_FRAMEWORK TRUE)
+```
+
+When running the `install` build target, additional entries occur in the release-runtime folder at `matlab/m-files/subprojects-audionode/+ayfAuNStarter`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/8b146730-dea7-43a5-988a-d852bb0dff7c)
+
+When running the Matlab host, we select the following project `JVX mex call Audio node` to allow to choose the newly created Matlab implementation,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f262b392-45ba-4da9-9666-34e2f54f7ac6)
+
+Once activated, we select the option `ayfAuNStarter` in the field with label `Subproject`. Then, we save the configuration file, close and afterwards restart the host.
+
+
+
 
 
 
