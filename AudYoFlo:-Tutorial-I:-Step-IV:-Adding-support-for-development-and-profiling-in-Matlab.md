@@ -218,6 +218,31 @@ When running the Matlab host, we select the following project `JVX mex call Audi
 
 Once activated, we select the option `ayfAuNStarter` in the field with label `Subproject`. Then, we save the configuration file, close and afterwards restart the host.
 
+On the restart, we see an important message at startup:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/3f2fc50f-90c6-401a-9c51-374d0801ee92)
+
+Another path is added to the Matlab path which points to the entry to our Matlab reference which will be involved during processing,
+
+```
+sources/Components/AudioNodes/ayfAuNStarter/matlab-local
+```
+
+In that folder, we find 4 Matlab functions:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/633cadcf-ccd7-40df-b4bf-238ae3012791)
+
+These functions are involved in the processing loop as shown in the following Figure:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/8c6c7efc-ada6-43e7-9bf3-7f0ffd0d4341)
+
+1) The function `jvxStartOffline_local` is called at processing startup,
+2) the function `jvxStopOffline_local` is called at processing stop,
+3) the function `jvxProcessOffline_local` is called for every single frame that shall be processed and
+4) the function `jvxBeforeProcessOffline_local`  is called before `jvxProcessOffline_local` but only in the context of the very first frame.
+
+
+
 
 
 
