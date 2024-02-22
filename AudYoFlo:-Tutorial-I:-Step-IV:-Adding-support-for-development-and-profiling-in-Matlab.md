@@ -262,24 +262,33 @@ function [ ] = jvxStopOffline_local( jvx_handle )
 
 ### The function `jvxBeforeProcessOffline_local`
 
-This function is involved in the main processing loop and is called for the very first frame only before the first call to `jvxProcessOffline_local`. Compared to the call to `jvxStartOffline_local`, `jvxBeforeProcessOffline_local` is called as part of the processing loop. Therefore, runtime information is available that may be used to pre-allocate large matrices and other data that requires knowledge of, e.g., the data length (number of frames). It receives the _handle_ may modify data in the _handle_ and finally returns the handle and thus the processing data.
+This function is involved in the main processing loop and is called for the very first frame only before the first call to `jvxProcessOffline_local`. Compared to the call to `jvxStartOffline_local`, `jvxBeforeProcessOffline_local` is called as part of the processing loop. Therefore, runtime information is available that may be used to pre-allocate large matrices and other data that requires knowledge of, e.g., the data length (number of frames). It receives the _handle_ `jvx_handle` and may modify data in that _handle_ to finally return it.
 
 ```
 function [jvx_handle] = jvxBeforeProcessOffline_local(jvx_handle)
 ```
 
 ### The function `jvxProcessOffline_local`
+This function is called on every step to process a buffer of input data into a buffer of output data. The data is passed to the callback as `jvx_in_frame`, and the task of the process function is to return variable `jvx_out_frame`. Audio buffer are moved around with a dimension of NxM with N as the channel number and M as the buffersize. If a wrong format is returned processing stops and an error message is displayed on the Matlab console.
+
+In addition to the input data also the previously allocated _handle_ `jvx_handle` is passed to the function and returned once the processing is done. In `jvx_handle`, typically, algorithm data can be forwarded from frame to frame processing, e.g., to hold and modify filter states as the memory of the algorithm.
 
 ```
 function [jvx_handle, jvx_out_frame] =jvxProcessOffline_local(jvx_handle, jvx_in_frame)
 ```
-
 ### Global helper variable available during processing
 
+While a frame is being processed, runtime meta data can be obtained and used via global variables. Two such variables are tpically in use:
+
 ```
-global inProcessing; % <- access to the current processing data struct, frame counter etc.
-global jvx_host_call_global; % <- access to the underlying AudYoFlo host
+global inProcessing;
+global jvx_host_call_global;
 ```
+
+While `inProcessing` holds processing loop specific data such as the overall number of frames to be processed and the value of a frame counter, `jvx_host_call_global` is the reference to host which may be used to, e.g., set and get property values while processing is active.
+
+
+
 
 
 
