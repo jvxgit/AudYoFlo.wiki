@@ -293,9 +293,23 @@ In the previous section, we have implemented the new algorithm purely in Matlab.
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/0c225aa5-77c3-4f45-86de-42a498938a17)
 
-If we switch back to the audio node for this project, `AudYoFLo Starter Project - matlab`, the options to select the Matlab processing functions disappear and we can only run the C/C++ implementation. Therefore, in the next step, we will activate the feature to involve Matlab code within our algorithm.
+If we switch back to the audio node for this project, `AudYoFLo Starter Project - matlab`, the options to select the Matlab processing functions disappear and we can only run the C/C++ implementation. 
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/e3e8144b-2235-48b4-b3e5-0c58e9a42c70)
+
+Therefore, in the next step, we will activate the feature to involve Matlab code within our algorithm.
 
 ### Activating code to involve Matlab functions in the audio node
+
+For the functionality to involve Matlab code when operating our audio node, at first, we need to make the following modifications in the `CMakeLists.txt` file of the project `ayfAuNStarter`:
+
+#### Add library `jvx-component-templates-mex` in `CMakeLists.txt` 
+
+At first, we need to add library `jvx-component-templates-mex` to our project. Note that this is a header-only template library, therefore, only the include folder has to setp,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f1b4424c-a990-4336-bf1a-defd02b9567d)
+
+
 
 
 
