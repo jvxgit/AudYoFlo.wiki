@@ -327,7 +327,9 @@ prepare_connect_icon -> local_prepare_connect_icon
 postprocess_connect_icon -> local_postprocess_connect_icon
 ```
 
-in the file `CayfAuNStarter.h` as well as in the file `CayfAuNStarter.cpp`.
+in the file `CayfAuNStarter.h`. Of course, this change has to be done also in `CayfAuNStarter.cpp`. There, the code must be slidely simplified as the `local_*` functions are called in a template environment that allows to remove the base class invocations,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/56c4877d-3a34-456d-a0f0-5f307cd0123e)
 
 By doing so, the implementations of the functions `process_buffers_icon`, `prepare_connect_icon`, and `postprocess_connect_icon` from the new base class `CjvxMexCallsProfileTpl<CjvxBareNode1io>` will be called at first. From there, the local versions `local_process_buffers_icon`, `local_process_buffers_icon`, and `local_postprocess_connect_icon` can be called in a specific context. 
 
