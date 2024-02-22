@@ -327,7 +327,11 @@ prepare_connect_icon -> local_prepare_connect_icon
 postprocess_connect_icon -> local_postprocess_connect_icon
 ```
 
-By doing so, the implementations of the functions `process_buffers_icon`, `prepare_connect_icon`, and `postprocess_connect_icon` from the new base class will be called and call the local versions `local_process_buffers_icon`, `local_process_buffers_icon`, and `local_postprocess_connect_icon` in a specific context. By introducing the new base class and renaming the functions, we can change the function call hierarchy from
+in the file `CayfAuNStarter.h` as well as in the file `CayfAuNStarter.cpp`.
+
+By doing so, the implementations of the functions `process_buffers_icon`, `prepare_connect_icon`, and `postprocess_connect_icon` from the new base class `CjvxMexCallsProfileTpl<CjvxBareNode1io>` will be called at first. From there, the local versions `local_process_buffers_icon`, `local_process_buffers_icon`, and `local_postprocess_connect_icon` can be called in a specific context. 
+
+By introducing the new base class and renaming the functions, we can change the function call hierarchy from
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/e4152bf1-9674-4837-ba2c-f5b84c2c1ba4)
 
@@ -335,8 +339,13 @@ to
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/b3436412-c74a-4350-b519-89bb7f9b74fa)
 
-The base class `CjvxMexCallsProfileTpl<CjvxBareNode1io>` then controls when and how to call our local versions of the functions, ` local_process_buffers_icon`, `local_prepare_connect_icon`, and `local_postprocess_connect_icon`.
+With these modifications, we can start the Matlab host again. This time we can select our audio node project (1) and activate the `ayfAuNStarter` sub project.
 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/26e2e8e5-2db5-4e6b-8a99-32bfa44b587f)
+
+We need to restart the host and can run our algorithm in Matlab. By checking the checkbox `Engage Matlab` we can involve or not involve the Matlab version of out algorithm,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/13f9bd49-a884-4870-9cbc-cb9039f573b4)
 
 
 
