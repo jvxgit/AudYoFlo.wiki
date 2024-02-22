@@ -309,7 +309,25 @@ At first, we need to add library `jvx-component-templates-mex` to our project. N
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f1b4424c-a990-4336-bf1a-defd02b9567d)
 
+#### Derive from a new base class in `CayfAuNStarter.h`
 
+In the next step, we modify the code to derive from another base class,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/7a5ca9c4-63ab-45e6-b561-1425745c69d8)
+
+Instead of deriving from class `CjvxBareNode1io`, we involve class `CjvxMexCallsProfileTpl<CjvxBareNode1io>` to add another functionality layer between our class and the original base class.
+
+#### Reimplement functions
+
+Since we have derived from a new class, we need to renamce the following functions:
+
+```
+process_buffers_icon -> local_process_buffers_icon
+prepare_connect_icon -> local_prepare_connect_icon
+postprocess_connect_icon -> local_postprocess_connect_icon
+```
+
+By doing so, the implementations of the functions `process_buffers_icon`, `prepare_connect_icon`, and `postprocess_connect_icon` from the new base class will be called and call the local versions `local_process_buffers_icon`, `local_process_buffers_icon`, and `local_postprocess_connect_icon` in a specific context.
 
 
 
