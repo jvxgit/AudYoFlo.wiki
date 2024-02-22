@@ -241,6 +241,25 @@ These functions are involved in the processing loop as shown in the following Fi
 3) the function `jvxProcessOffline_local` is called for every single frame that shall be processed and
 4) the function `jvxBeforeProcessOffline_local`  is called before `jvxProcessOffline_local` but only in the context of the very first frame.
 
+### The function `jvxStartOffline_local`
+
+This function receives all processing parameters as arguments and returns a _handle_ which is typically used to hold algorithm specific data.
+
+```
+function [ jvx_handle ] = jvxStartOffline_local( ...
+    jvx_bsize_in, jvx_srate_in, jvx_num_in, jvx_format_in, ...
+    jvx_bsize_out, jvx_srate_out, jvx_num_out, jvx_format_out, ...
+    jvx_is_offline, precision, jvx_add_hints)
+```
+
+### The function `jvxStopOffline_local`
+
+This function receives the _handle_ and may postprocess all data that was involved during processing.
+
+```
+function [ ] = jvxStopOffline_local( jvx_handle )
+```
+
 
 
 
