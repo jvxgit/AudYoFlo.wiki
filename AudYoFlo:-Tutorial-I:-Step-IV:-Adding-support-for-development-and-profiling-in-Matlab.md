@@ -225,26 +225,3 @@ Once activated, we select the option `ayfAuNStarter` in the field with label `Su
 
 
 
- 
-
-# Implementing a Matlab reference of our algorithm
-
-In order to implement a Matlab reference of our algorithm, we choose another node - in this case the generic `JVX mex call Signal Processing Node',
-
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/52b3a882-0fbb-4dcf-b7f8-4d28f98b0d5c)
-
-Then, we select a project specific subproject,
-
-
-
-
-
-
-
-
-
-
-
-
-
-
