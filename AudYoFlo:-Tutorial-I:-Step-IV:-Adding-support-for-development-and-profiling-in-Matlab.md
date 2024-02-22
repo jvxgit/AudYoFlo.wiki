@@ -274,8 +274,12 @@ function [jvx_handle] = jvxBeforeProcessOffline_local(jvx_handle)
 function [jvx_handle, jvx_out_frame] =jvxProcessOffline_local(jvx_handle, jvx_in_frame)
 ```
 
+### Global helper variable available during processing
 
-
+```
+global inProcessing; % <- access to the current processing data struct, frame counter etc.
+global jvx_host_call_global; % <- access to the underlying AudYoFlo host
+```
 
 
 
