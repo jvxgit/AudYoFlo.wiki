@@ -349,6 +349,30 @@ We need to restart the host and can run our algorithm in Matlab. By checking the
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/13f9bd49-a884-4870-9cbc-cb9039f573b4)
 
+## Involving and verification of the core algorithm implementation realized in C
+
+So far, the audio node class implementation provides a container in which the core algorithm is linked in as a library realized in C. Often, this library in C is another implementation of a core algorithm which is also available in Matlab. In that context, it is a good idea to allow the direct comparison of a Matlab implementation and the C based implementation of the core application within Matlab. This approach is supported by AudYoFlo by providing code generation tools and methods to define very specific side calls to dedicated exposed functions. This will be explained and demonstrated in the following.
+
+### Principle
+
+Typically, all access to the audio node is via the AudYoFlo APIs. That includes, e.g., the call of functions to switch component states, to process buffers or to produce configuration entries to be stored in a config file. If we desired to invoke a very specific function such as a core processing function realized in a C library, it may be rather difficult to involve that function alone - without the overall system around.
+
+In the Matlab host implementation a feature has been integrated that allows the definition and calls to functions that do not comply with the main APIs. This is demonstrated by the following Figure:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/631e86c4-cb70-4d31-9f6c-57d34fc00b55)
+
+In that Figure, the Matlab console is used to control the host and, in that context the audio node via the AudYoFlo APIs. However, there is one path in the interaction graph highlighted in red color. In order to realize this kind of function, we require
+
+1) A core data processing function realized in C - in our audio node this is the function `ayf_starter_process` which is part of the `ayfstarterlib`, file `ayfstarterlib.c` located in folder `sources/Libraries/ayfstarterlib/src/ayfstarterlib.c`.
+2) A way to let Matlab know that an additional function is exposed besides the given high level API functions in AudYoFlo
+3) A dedicated member function that links Matlab calls to the core library function.
+
+### Code generation to create accessible functions
+
+In AudYoFlo, we can use the `Matlab Code Generation Tool`(MCG) to define non-API functions that can be exposed via Matlab. The following code modifications are required:
+
+#### Modifications to `CMakeLists.txt`
+
 
 
 
