@@ -260,8 +260,19 @@ This function receives the _handle_ and may postprocess all data that was involv
 function [ ] = jvxStopOffline_local( jvx_handle )
 ```
 
+### The function `jvxBeforeProcessOffline_local`
 
+This function is involved in the main processing loop and is called for the very first frame only before the first call to `jvxProcessOffline_local`. Compared to the call to `jvxStartOffline_local`, `jvxBeforeProcessOffline_local` is called as part of the processing loop. Therefore, runtime information is available that may be used to pre-allocate large matrices and other data that requires knowledge of, e.g., the data length (number of frames). It receives the _handle_ may modify data in the _handle_ and finally returns the handle and thus the processing data.
 
+```
+function [jvx_handle] = jvxBeforeProcessOffline_local(jvx_handle)
+```
+
+### The function `jvxProcessOffline_local`
+
+```
+function [jvx_handle, jvx_out_frame] =jvxProcessOffline_local(jvx_handle, jvx_in_frame)
+```
 
 
 
