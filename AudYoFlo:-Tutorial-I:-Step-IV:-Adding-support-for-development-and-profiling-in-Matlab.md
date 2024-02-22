@@ -287,6 +287,17 @@ global jvx_host_call_global;
 
 While `inProcessing` holds processing loop specific data such as the overall number of frames to be processed and the value of a frame counter, `jvx_host_call_global` is the reference to host which may be used to, e.g., set and get property values while processing is active.
 
+## Involve the C/C++ implementation in Matlab
+
+In the previous section, we have implemented the new algorithm purely in Matlab. However, the C/C++ implementation is not involved at this moment since we have activated the component `JVX mex call Audio Node` as a generic gateway to principally run functions in Matlab. 
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/0c225aa5-77c3-4f45-86de-42a498938a17)
+
+If we switch back to the audio node for this project, `AudYoFLo Starter Project - matlab`, the options to select the Matlab processing functions disappear and we can only run the C/C++ implementation. Therefore, in the next step, we will activate the feature to involve Matlab code within our algorithm.
+
+### Activating code to involve Matlab functions in the audio node
+
+
 
 
 
