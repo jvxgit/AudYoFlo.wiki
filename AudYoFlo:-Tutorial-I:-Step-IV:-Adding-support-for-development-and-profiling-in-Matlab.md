@@ -586,7 +586,21 @@ When running the script  `ayf_starter_run_test.m`, the local profiler scripts ar
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/12e13f53-b571-43b5-9f19-17b8ce79421f)
 
-#### Collecting algorithm data during processing
+### Definition of testpoints to collect data
 
-In the next step, we need to start to collect algorithm data. 
+It has proven to be efficient and accurate to collect algorithm data at so-called _testpoints_. By defining testpoints, we define positions in the algorithm at which the algorithm data is collected. If we run an algorithm in C and Matlab, the implementation may be completely different but for a verification, data at the testpoints must match!
+
+We add another property to our develop property set to define a single testpoint `TP0`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/6c43e0a6-2514-4c35-8017-980d20624199)
+
+#### Collecting algorithm data in Matlab
+
+In the next step, we need to start to collect algorithm data in Matlab. We need to activate the testpoint in the local profiler function `jvxLocalConfig` in file `ayf_starter_run_test.m`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/beb5f7e5-f1b9-4710-b4c5-3ff807056970)
+
+
+
+
 
