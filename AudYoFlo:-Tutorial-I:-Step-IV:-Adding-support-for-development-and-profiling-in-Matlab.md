@@ -600,6 +600,16 @@ In the next step, we need to start to collect algorithm data in Matlab. We need 
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/beb5f7e5-f1b9-4710-b4c5-3ff807056970)
 
+Then, we need to store the data that is available in the algorithm (file `jvxProcessOffline_local.m` in `sources/Components/AudioNodes/ayfAuNStarter/matlab-local`) in the profiling datastruct,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/13f0a1fb-667d-465a-b78c-1277968e82ee)
+
+#### Collecting algorithm data in C
+
+On the other side, we need to collect data also in the C implementation. Typically, the data is available in the C core library. Therefore, we need to extend this library as follows:
+
+
+
 
 
 
