@@ -513,7 +513,7 @@ This modification is then considered in file `CayfAuNStarter.h`,
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f174108f-64e6-46c9-b63e-40d0cd931499)
 
-In the final step, the new property `` must be linked to member variable `config.skipInvolveCCode` which is part of template class `CjvxMexCallsProfileTpl`,
+In the final step, the new property `skipInvolveCCode` must be linked to member variable `config.skipInvolveCCode` which is part of template class `CjvxMexCallsProfileTpl`,
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/643a3fff-8fbe-4769-ae74-c6f6b5210cbf)
 
@@ -540,19 +540,53 @@ This new script can be run on the Matlab console and
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/daf40d2c-6fbf-44f5-8963-71f2a65b21b6)
 
+When running, the host opens, processes the full input source (0-100% on the progress scale), closes and stores the output file.
+
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/3e87dbf7-145b-4176-b700-af85266fee35)
 
+### Activating profiling of algorithm data in our audio node
 
+In the next step, we enable the Matlab profiling. This requires to wrap the profiling functionality given in the base class by a property. Again, we define the property `involveProfiling` in file `ayfstarter-develop.pcgf`,
 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/9bbd68cd-0b66-4e4c-92ee-67a98826ea5b)
 
+and extend the association to the member variable `config.matlab_profiling_enabled` in template class `CjvxMexCallsProfileTpl` when activating class `CayfAuNStarter`,
 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/4352c215-1171-4c8a-aaae-3c76999c9b5b)
 
+Once build with these modifications, we can activate profiling in the Matlab test script,
 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/b6f25490-09bc-4942-85c1-89e1b2d3dd48)
 
+By doing so, the profiling scripts in the subfolder `matlab/m-files/profiling` of our release-runtime folder will be involved:
 
+1) Script `jvxProfileConfig` to be called before starting processing. Here, mostly processing parameters can be set.
+2) Script `jvxProfileStart` to be called in the processing loop right before the very first frame is processed. Here, we can request information about the length of the file and similar. 
+3) Script `jvxProfileStep` to be called when processing of one frame has been completed. Here, data can be collected to be analyzed afterwards.
+4) Script 'jvxProfileStop` to be called once processing is over. Here, we can analyze the data collectd during profiling.
 
+Even though involved, at the moment, there is not too much to see that profiling is enabled.
 
+#### Adding local profiler functions
 
+The 4 profiling scripts shall now be used to forward profiling issues to local callbacks. For this purpose, we define 4 functions,
 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/043216f9-9f56-4059-b09b-7fc355be942d)
 
+1) `jvxLocalConfig`: Forward call from `jvxProfileConfig`
+2) `jvxLocalStart`: Forward call from `jvxProfileStart`
+3) `jvxLocalStep`: Forward call from `jvxProfileStep`
+4) `jvxLocalStop`: Forward call from `jvxProfileStop`
+
+These functions need to be assigned to the profiling substem as folows:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/c8a3118d-cc21-459e-9c8c-4f350ae135f6)
+
+When running the script  `ayf_starter_run_test.m`, the local profiler scripts are called. We see the output from the local profiler functions:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/fc31a70c-8fb3-4503-b644-4d1a470a3566)
+
+#### Collecting algorithm data during processing
+
+In the next step, we need to start to collect algorithm data. 
 
