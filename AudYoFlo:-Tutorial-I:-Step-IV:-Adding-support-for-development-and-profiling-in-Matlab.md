@@ -639,3 +639,30 @@ and
 #### Compare and verify testpoint data in Matlab
 
 Once all the modifications have been added, it is now possible to run the profiling script in Matlab. 
+After running the start script, we review the test script `ayf_starter_run_test.m`. 
+
+a) In there, we modify the local profiler function `jvxLocalConfig` to enable the testpoint 0 using a property command and to disable the option to skip C code,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/fe4eeb5d-a02d-452e-a402-57dcfeab48f0)
+
+We will run Matlab and C version of the core algorithm and collect data from both versions and compare afterwards - to make sure the algorithm works in identical manners.
+
+b) In the profiler function `jvxLocalStart`, we will prepare collecting data in the Matlab workspace. Mainly, we pre-allocate huge matrices that can hold the testpoint buffers for all frames,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/34275e68-1f8a-469d-a094-25e4a5837fde)
+
+In the function, we read `hdl.nFrames`to make sure we allocate space for all buffers in the current processing and `hdl.hooks.data.M` read from the property system of the host to find out the size of each buffer to be stored. We create one matrix `hdl.hooks.data.matSignalC_cbr` for the data collected in C code and one matrix `hdl.hooks.data.matSignalMat_cbr ` for the data collected in Matlab code. The involved datatype `jvx_dsp_base.cbr.jvxMatrixReference` in that context is a huge matrix which, however, is treated as a handle (_call-by-reference_)and shall not be allocated when adding or reading data. In the function, we add one buffer originating from the C code (``)
+
+c) In profiler function `jvxLocalStep`, we actually collect all buffers and attach the vectors to the previously allocated matrix,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/3aa7e01a-30c9-458f-98ac-26a61c68a18e)
+
+d) In the profiler evaluation script `jvxLocalStop` the collected data is final evaluated,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/538c7960-6813-40bf-915a-4108ac2d1beb)
+
+Vectors are taken both collection matrices, `hdl.hooks.data.matSignalC_cbr` and `hdl.hooks.data.matSignalMat_cbr`, and compared to compute a squared log error measure. All log error measures are collected and are finally display in a linear plot,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/439f9640-16cb-4ca5-a820-dce43965580e)
+
+In the shown example, the log error is -200 (dB) for all more than 12000 buffers since the two versions of the output buffers are completely identical!
