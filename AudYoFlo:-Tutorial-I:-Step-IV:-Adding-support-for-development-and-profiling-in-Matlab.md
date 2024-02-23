@@ -606,7 +606,24 @@ Then, we need to store the data that is available in the algorithm (file `jvxPro
 
 #### Collecting algorithm data in C
 
-On the other side, we need to collect data also in the C implementation. Typically, the data is available in the C core library. Therefore, we need to extend this library as follows:
+On the other side, we need to collect data also in the C implementation. Typically, the algorithm data is available in the C core library. Therefore, we need to extend this library as follows:
+
+1) We need to add C code for the collection, namely files `sources/Libraries/ayfstarterlib/include/ayfstarterlib_debug.h` and `sources/Libraries/ayfstarterlib/include/ayfstarterlib_debug.cpp`,
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/3dc990d8-32d0-4196-adeb-2cadb0f79edd)
+and
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/405e8eea-f8e8-48d6-be93-b6fbd3aec6ae)
+2) We need to create two versions of our library, one for debugging and one for non-debugging mode. We do so by adding 4 lines in the file `sources/Libraries/ayfstarterlib/CMakeLists.txt`,
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/0a831b85-2ac2-407d-8c56-85e6642caf3c)
+3) We need to add an additional debug struct handle to allow debugging data and the two member functions to allocate profiling structs to our class `CayfAuNStarter` in file `sources/Components/AudioNodes/ayfAuNStarter/src/CayfAuNStarter.h,
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/46ae6d38-09e7-4fc7-90d4-39e2cb9fb90c)
+4) We need to add the profiling allocation functions for our class `CayfAuNStarter` in file `sources/Components/AudioNodes/ayfAuNStarter/src/CayfAuNStarter_mex.cpp`,
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/d213996e-7834-4c77-912a-dd437cc219e0)
+5) We need to add some properties in file `sources/Components/AudioNodes/ayfAuNStarter\pcg/ayfstarter-develop.pcgf`, to activate the testpoints (`testpoints`) and to read back algithm data while in operation (`bsizeSignal`),
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/63449553-d9ee-4615-970b-6d9329ec0e3e)
+
+
+
+
 
 
 
