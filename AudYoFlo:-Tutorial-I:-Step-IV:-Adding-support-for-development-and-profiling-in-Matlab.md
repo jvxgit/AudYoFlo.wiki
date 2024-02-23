@@ -473,4 +473,69 @@ In the final step, we can involve the core function in our Matlab processing env
 
 With this modification, we can run the algorithm and verify every single frame. 
 
+## Processing control while in processing
+
+Once the Matlab host is running, we can enable and disable the Matlab processing by using the checkbox with the label `Enable Matlab`. The C code is always executed as there is no option to deactivate it so far. In some case, it is desired to run only the Matlab code. For this purpose, we now add additional options to allow better control of the processing behavior.
+
+### Involving a property to skip C code processing
+
+We start our objective by adding a new file `ayfstarter-develop.pcgf` in folder `sources/Components/AudioNodes/ayfAuNStarter/pcg"` to define additional properties:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/25dbb686-b450-465c-ba42-d303b76f8a46)
+
+There is only one property `skipInvolveCCode` that can be used to decouple C processing from processing when the host processes data. 
+
+In the property definition file `exports_node.pcg` we need to add an include statement to involve the new `pcgf`-file,
+
+```
+include "ayfstarter-develop.pcgf";
+```
+
+However, the developer options shall only be available in the Matlab version of our node. Therefore, we engage the statement in an `ifdef`-clause,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/95f8b02f-0db0-491e-912e-024b52803e35)
+
+Now, we need to add the options to the `CMakeLists.txt` file,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/fbce4af7-a330-41c7-958e-1384143ba1be)
+
+```
+set(PCGPOSTFIX "m")
+set(LOCAL_PCG_FILE_OPTIONS ${LOCAL_PCG_FILE_OPTIONS} -D JVX_COMPILE_FOR_DEVELOP) 
+```
+
+The highlighted statement is used to realize the following behavior:
+
+1) Add an additional option `-D JVX_COMPILE_FOR_DEVELOP` to run the property code generation tool with the ifdef `JVX_COMPILE_FOR_DEVELOP` enabled.
+2) Output the generated header with the `PCGPOSTFIX`. I our case, the generated header file is postfixed by a `m`.
+
+This modification is then considered in file `CayfAuNStarter.h`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f174108f-64e6-46c9-b63e-40d0cd931499)
+
+In the final step, the new property `` must be linked to member variable `config.skipInvolveCCode` which is part of template class `CjvxMexCallsProfileTpl`,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/643a3fff-8fbe-4769-ae74-c6f6b5210cbf)
+
+Once these modifications are done, the system can be build. We use the start script to start Matlab and also the Matlab host. The new property can be accessed using the generated property functions
+
+```
+ayfAuNStarter.get_audio_node_develop_skipInvolveCCode
+ayfAuNStarter.set_audio_node_develop_skipInvolveCCode
+```
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/18c6a8c7-32e7-4606-ad28-9a78c643397a)
+
+## Engage the Matlab profiling tools
+
+
+
+
+
+
+
+
+
+
+
 
