@@ -528,6 +528,20 @@ ayfAuNStarter.set_audio_node_develop_skipInvolveCCode
 
 ## Engage the Matlab profiling tools
 
+In the next step, we start creating test scripts for our new algorithm. For this purpose, we create a new folder `sources/Libraries/ayfstarter-matlab-testscripts` and store a script `ayf_starter_run_test.m` in that folder,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f487b4df-ed4d-4696-8b84-527fe3bb7d81)
+
+This new script can be run on the Matlab console and 
+
+1) Starts the Matlab host with a specific configuration file,
+2) runs the processing to process an input signal into an output signal and
+3) stores the output signal in a wav file.
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/daf40d2c-6fbf-44f5-8963-71f2a65b21b6)
+
+
+
 
 
 
