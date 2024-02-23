@@ -584,7 +584,7 @@ These functions need to be assigned to the profiling substem as folows:
 
 When running the script  `ayf_starter_run_test.m`, the local profiler scripts are called. We see the output from the local profiler functions:
 
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/fc31a70c-8fb3-4503-b644-4d1a470a3566)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/12e13f53-b571-43b5-9f19-17b8ce79421f)
 
 #### Collecting algorithm data during processing
 
