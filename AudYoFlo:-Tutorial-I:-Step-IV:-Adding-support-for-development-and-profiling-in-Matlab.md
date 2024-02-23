@@ -373,9 +373,104 @@ In AudYoFlo, we can use the `Matlab Code Generation Tool`(MCG) to define non-API
 
 #### Modifications to `CMakeLists.txt`
 
+At first, we need to add the files `CayfAuNStarter_mex.cpp` and `exports_project.mcg` to the list of source files in `CMakeLists.txt` for the additional part where the Matlab version of our algorithm is specified,
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/9d52e4d2-29a2-41c2-831c-26bc5c281b61)
 
+The entry 
 
+```
+set(JVX_MCG_LOCAL_FILE ${CMAKE_CURRENT_SOURCE_DIR}/mcg/exports_project.mcg)
+```
 
+refers to the file for the definition of all Matlab entry functions and the entry
+
+```
+set(LOCAL_SOURCES ${LOCAL_SOURCES} ${CMAKE_CURRENT_SOURCE_DIR}/src/CayfAuNStarter_mex.cpp)
+```
+
+adds a new file `CayfAuNStarter_mex.cpp` in which all Matlab specific functions are implemented.
+
+#### Entry definition file `exports_project.mcg`
+
+File `exports_project.mcg` is located in folder `sources/Components/AudioNodes/ayfAuNStarter/mcg` and contains entries to define entry functions to be addressed from within Matlab,
+
+```
+SECTION MATLAB_EXPORTS
+{
+	REFERENCE_CLASS = "CayfAuNStarter";
+	OUTPUTFILE_NAME = "CayfAuNStarter_external";
+	SECTION ayf_starter_lib_process
+	{
+		DESCRIPTION = "Simple example function to call core processing function";
+		ACCEPT_INPUT_TYPES = { "JVX_DATAFORMAT_DATA"};
+		DIMENSION_INPUT_FIELD = {"2D"};
+		DESCRIPTION_INPUT_PARAMETERS = { "Input signal, NxM"};
+		ACCEPT_INPUT_NUMBER_MIN = 1;
+		ACCEPT_INPUT_NUMBER_MAX = 1;
+		PRODUCE_OUTPUT_TYPES = {"JVX_DATAFORMAT_DATA"};
+		DIMENSION_OUTPUT_FIELD = {"2D"};
+		DESCRIPTION_INPUT_PARAMETERS = { "Output signal, NxM"};		
+		ACCEPT_OUTPUT_NUMBER_MIN = 1;
+		ACCEPT_OUTPUT_NUMBER_MAX = 1;
+		INPUT_OUTPUT_CROSS_REFERENCE_X = {0};
+		INPUT_OUTPUT_CROSS_REFERENCE_Y = {0};
+	};
+};
+```
+
+At this place, a function `ayf_starter_lib_process` is defined that expects 1 input and 1 output argument, each N x M matrices with N as the number of channels and M as the number of samples (buffersize).
+
+#### Modifications in file `CayfAuNStarter.h`
+
+The header file for our audio node needs to be modified to hold the function declarations resulting from the code generator,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/7c826000-0a72-40c1-9dcd-33da542883f3)
+
+The includes are conditional due to the pre-processor define `JVX_EXTERNAL_CALL_ENABLED` which is only set in the Matlab version of our node, `ayfAuNStarterm`. Besides the generated header file, we need to involve two functions
+
+```
+void initExternalCall();
+void terminateExternalCall();
+```
+ 
+to register and unregister the new functions.
+
+#### New file `CayfAuNStarter_mex.cpp` to hold the implementations of the new functions
+
+The new file `CayfAuNStarter_mex.cpp` is added to our project and provides the required implementations to realize the Matlab specific functions,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b6d6a242-3cb2-4158-9434-f58e089fdf5b)
+
+The two function at the beginning are required to expose the new function via the host whereas the function `ayf_starter_lib_process``contains the actual implementation of the exposed function. In the code, the core library `ayfstarterlib` with the provided functions `ayf_starter_init`, `ayf_starter_prepare`, `ayf_starter_postprocess` and `ayf_starter_lib_process` is obviously linked.
+
+### Usage of the new function in the Matlab console
+
+In order to use the functions, the project is built and we start Matlab using the start script.
+
+Once the host is up and running, we can get access to the host and query all exposed functions with 
+
+```
+global jvx_host_call_global
+[a, entries] = jvx_host_call_global('external_call');
+```
+
+Our newly defined function is `entries{2}`. From displaying the parameters of the function call we can run a test call
+
+```
+[a, out] = jvx_host_call_global('external_call', 'CayfAuNStarter', 'ayf_starter_lib_process', randn(2,128));
+```
+
+to pass a 2 x 128 buffer to our function and process the data to output the result to variable 'out`,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/5ae711fc-3af0-4e57-a277-8b867d654e89)
+
+### Usage of the new function in the processing loop
+
+In the final step, we can involve the core function in our Matlab processing environment. We do so by adding the lines from console in the function 
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/84ccf6a0-42c4-4188-b1b8-84a0e080db87)
+
+With this modification, we can run the algorithm and verify every single frame. 
 
 
