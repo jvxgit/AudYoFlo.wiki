@@ -127,3 +127,5 @@ The created configuration file is denoted as `ayfstarterQt.jvx` can be found in 
 If we start the application the next time, the current configuration will be loaded automatically. Note that the web application `ayfstarterWeb` involves its own configuration file `ayfstarterWeb.jvx` if it is started from within Visual Studio. We may copy `ayfstarterQt.jvx` to `ayfstarterWeb.jvx` to configure the web application at startup,
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b11e4d26-9988-4dde-843b-4c8fa49cfc22)
+
+[back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
