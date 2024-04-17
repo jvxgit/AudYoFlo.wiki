@@ -36,14 +36,14 @@ Four versions of the code are defined,
 
 - `volume_orc_double_ip`: Multiplication of values with parameter `volume` in `double` format - in-place processing, that is, the data is taken from a buffer and stored it back to the buffer afterwards.
 - `volume_orc_float_ip`: Multiplication of values with parameter `volume` in `float` format - in-place processing, that is, the data is taken from a buffer and stored it back to the buffer afterwards.
-- `volume_orc_double`: Multiplication of values with parameter `volume` in `double` format
-- `volume_orc_float`: Multiplication of values with parameter `volume` in `float` format
+- `volume_orc_double`: Multiplication of values with parameter `volume` in `double` format - out-of-place processing, that is, the data is taken from one buffer and stored in another buffer afterwards.
+- `volume_orc_float`: Multiplication of values with parameter `volume` in `float` format - out-of-place processing, that is, the data is taken from one buffer and stored in another buffer afterwards.
 
 More information on the purpose of the ORC code is available [here](https://gstreamer.pages.freedesktop.org/orc/docs/latest/orc-tutorial.html).
 
 # Involving ORC Code Generation
 
-The newly created file `volume.orc` needs to be involved to run the code generation in our `ayfStarterLib` library. To do so, we need to add the orc file in the local CMakeLists.txt file,
+The newly created file `volume.orc` needs to be involved to run the code generation in our `ayfStarterLib` library. To do so, we need to add the orc file in the local `CMakeLists.txt` file,
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/3694efca-9a21-44d3-8828-eed5d93f0918)
 
@@ -51,7 +51,32 @@ At (1), we add the ORC definition file, at (2), the ORC library and header searc
 
 # Code Generation Output
 
-Once the cmake build process was 
- 
+Once the cmake build process was completed, the ORC code can be found in files `volume.orc.c` and `volume.orc.h` which are directly added to the solution,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/8e991839-c1d7-42bf-81de-89fcb30300a0)
+
+Four functions are available in the header file corresponding to the definition in the file `volume.orc`,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/15467369-74fa-469f-8f9d-18c9ffb559ff)
+
+These files expect one or two pointer arguments - one for in-place operation and two for out-of-place processing.
+
+# Involving the Generated Code
+
+In order to involve the generated code, the core processing function is adapted. At first, in order to allow optimized and non-optimized code to be chosen during runtime, we add a property that can be modified in file `ayfstarterlib.h`,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/72de678a-9d71-4047-888b-ab71a91efa8c)
+
+In the c-code, we allow two signal processing paths, depending on the new property,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/e4f8c85d-8dd6-431b-8701-4bd804bf39eb)
+
+# Involving the ORC Library
+
+The generated code of the ORC code generator involves functions taken from the ORC library. This library was added to the `CMakeLists.txt` file as shown previously. We can check the linked library in the properties of the project `ayfAuNStarter` - the audio node compiled for runtime load,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/0fde0c71-e5f2-4f11-a6f1-acb80a930916)
+
+The library is specified in the `CMakeLists.txt` file in the project `ayfstarterlib` and is propagated to the executables and dynamic library projects by cmake within the build process.
 
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
