@@ -284,13 +284,4 @@ This will automatically connect the content of property `/volume` with the ui el
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/6845d736-3c3a-470d-adad-4d5bcd01f2ca)
 
-
-
-
-
-
-
-
-
-
-
+[back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
