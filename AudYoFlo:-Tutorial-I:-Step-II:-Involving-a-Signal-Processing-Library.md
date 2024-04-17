@@ -86,7 +86,7 @@ return fwd_process_buffers_icon(mt_mask, idx_stage);
 ```
 is required to involve the subsequent processing node in the processing chain.
 
-
+[back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
 
 
 
