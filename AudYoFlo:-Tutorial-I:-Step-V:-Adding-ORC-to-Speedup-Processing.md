@@ -24,4 +24,4 @@ The definition of the ORC processing code is provided in file
 AudYoFlo/sources/sub-projects/ayfstarter/sources/Libraries/ayfstarterlib/src/volume.orc
 ```
 
-
+[back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
