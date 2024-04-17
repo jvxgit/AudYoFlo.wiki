@@ -47,10 +47,11 @@ The newly created file `volume.orc` needs to be involved to run the code generat
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/3694efca-9a21-44d3-8828-eed5d93f0918)
 
-At (1), we add the ORC definition file, at (2), the ORC library and header search path is added,
+At (1), we add the ORC definition file, at (2), the ORC library and header search path is added.
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/4d3201fb-bfa7-4177-9cb8-bd5c9ed41e7d)
+# Code Generation Output
 
+Once the cmake build process was 
  
 
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
