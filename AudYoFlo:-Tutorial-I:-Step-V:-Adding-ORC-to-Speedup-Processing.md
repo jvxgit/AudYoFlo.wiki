@@ -85,10 +85,14 @@ The library is specified in the `CMakeLists.txt` file in the project `ayfstarter
 
 When running code with ORC, we may use environment variables to control the behavior:
 
-- Option ORC_DEBUG=<value>: Set the debug output level, from 0 to something.
-- Option ORC_BACKEND=<str>: Specify used backend. The default seems to be a good option, using "MMX" did not work as an error was reported when running with debug options:
+- Option `ORC_DEBUG=<value>`: Set the debug output level, from 0 to something.
+- Option `ORC_BACKEND=<str>`: Specify used backend with <str> as the name. The default seems to be a good option, e.g., using `MMX` did not work as an error was reported when running with debug options:
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/e04a1282-d219-4f55-a037-adfd26c7079e)
+
+# Backup Function
+
+The ORC tool generates code for optimized execution of the core processing task. However, if the micro compile fails, there is always a backup function to realize the desired code without optimization. 
 
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
 
