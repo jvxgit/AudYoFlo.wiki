@@ -666,3 +666,5 @@ Vectors are taken both collection matrices, `hdl.hooks.data.matSignalC_cbr` and 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/439f9640-16cb-4ca5-a820-dce43965580e)
 
 In the shown example, the log error is -200 (dB) for all more than 12000 buffers since the two versions of the output buffers are completely identical!
+
+[back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
