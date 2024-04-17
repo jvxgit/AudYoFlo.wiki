@@ -81,5 +81,14 @@ The library is specified in the `CMakeLists.txt` file in the project `ayfstarter
 
 [Commit ID #215db80b5a991c66c35f52692c284a61635d2c5c](https://github.com/jvxgit/AudYoFlo/commit/215db80b5a991c66c35f52692c284a61635d2c5c)
 
+# Options for ORC
+
+When running code with ORC, we may use environment variables to control the behavior:
+
+- Option ORC_DEBUG=<value>: Set the debug output level, from 0 to something.
+- Option ORC_BACKEND=<str>: Specify used backend. The default seems to be a good option, using "MMX" did not work as an error was reported when running with debug options:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/25994713-d6d3-4b18-a12c-b024a9b1b054)
+
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
 
