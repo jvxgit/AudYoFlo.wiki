@@ -14,14 +14,31 @@ When activating this option, we can observe the ORCC installation with the optim
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/b48cf318-2834-4112-8750-7cff80d1d611)
 
-In our starter project, we need to add an ORC definition file, run the code generation and involve the generated code in the C library. 
+Regarding our starter project, the ORC processing will become part of the `ayfStarterLib` located in folder 
+
+```
+AudYoFlo/sources/sub-projects/ayfstarter/sources/Libraries/ayfstarterlib
+```
+
+Here, we need to add an ORC definition file, run the code generation, involve the generated code in the C library and add the underlying ORC library to our project. 
 
 # ORC Processing Definition
 
-The definition of the ORC processing code is provided in file 
+The definition of the ORC processing code is provided in file `volume.orc`,
 
-```
-AudYoFlo/sources/sub-projects/ayfstarter/sources/Libraries/ayfstarterlib/src/volume.orc
-```
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/11a1f5ad-a794-4fd0-b837-622e66f97a39)
+
+The code defined here shall speedup the multiplication of the input signals with a volume level. Therefore, the problem needs to be stripped down to a vector multiplication in which each element of the vector is multiplied with a floating point value. The code is defined as follows:
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/38da6e6f-93af-4611-851b-96cb88158724)
+
+Four versions of the code are defined,
+
+- `volume_orc_double_ip`: Multiplication of values with parameter `volume` in `double` format - in-place processing, that is, the data is taken from a buffer and stored it back to the buffer afterwards.
+- `volume_orc_float_ip`: Multiplication of values with parameter `volume` in `float` format - in-place processing, that is, the data is taken from a buffer and stored it back to the buffer afterwards.
+- `volume_orc_double`: Multiplication of values with parameter `volume` in `double` format
+- `volume_orc_float`: Multiplication of values with parameter `volume` in `float` format
+
+More information on the purpose of the ORC code is available [here](https://gstreamer.pages.freedesktop.org/orc/docs/latest/orc-tutorial.html).
 
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
