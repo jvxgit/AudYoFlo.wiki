@@ -41,4 +41,12 @@ Four versions of the code are defined,
 
 More information on the purpose of the ORC code is available [here](https://gstreamer.pages.freedesktop.org/orc/docs/latest/orc-tutorial.html).
 
+# Involving ORC Code Generation
+
+The newly created file `volume.orc` needs to be involved to run the code generation in our `ayfStarterLib` library. To do so, we need to add the orc file in the local CMakeLists.txt file,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/4d3201fb-bfa7-4177-9cb8-bd5c9ed41e7d)
+
+ 
+
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
