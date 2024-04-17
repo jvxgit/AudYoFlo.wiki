@@ -79,4 +79,7 @@ The generated code of the ORC code generator involves functions taken from the O
 
 The library is specified in the `CMakeLists.txt` file in the project `ayfstarterlib` and is propagated to the executables and dynamic library projects by cmake within the build process.
 
+(Commit ID for latest code modifications: 215db80b5a991c66c35f52692c284a61635d2c5c)
+
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
+
