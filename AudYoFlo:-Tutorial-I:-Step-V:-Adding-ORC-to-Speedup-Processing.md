@@ -94,5 +94,14 @@ When running code with ORC, we may use environment variables to control the beha
 
 The ORC tool generates code for optimized execution of the core processing task. However, if the micro compile fails, there is always a backup function to realize the desired code without optimization. 
 
+
+# Selecting the Backend and Debug Output
+
+The ORC processing can be configured by specifying the backend and the debug level via environment variables:
+
+- `ORC_DEBUG`: This option allows to output debug information during runtime. A level of 0 deactivates debug output and is the default.
+- `ORC_BACKEND`: This option allows to specify the ORC optimization backend. On windows, mainly the _avx_ backend is used. To involve the classical MMX extensions requires to set the value to "mmx".
+
+
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
 
