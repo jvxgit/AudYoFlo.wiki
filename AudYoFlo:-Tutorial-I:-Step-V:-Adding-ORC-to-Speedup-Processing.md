@@ -118,7 +118,7 @@ Therefore, the following properties are defined in file `ayfstarterlib.pcgf`,
 
 In the code, the string tokens are simply used to modify the environment variables prior to actually starting the ORC code. Note that the backend engine can only be set once right before starting processing for the first time as the ORC compilation is involved always at the beginning of processing.
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/e04a1282-d219-4f55-a037-adfd26c7079e)
+![image](https://github.com/jvxgit/AudYoFlo/tree/44357c5ead444fad1a7ed00d4db7102731cf2c46)
 
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
 
