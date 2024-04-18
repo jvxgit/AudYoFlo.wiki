@@ -79,8 +79,6 @@ The generated code of the ORC code generator involves functions taken from the O
 
 The library is specified in the `CMakeLists.txt` file in the project `ayfstarterlib` and is propagated to the executables and dynamic library projects by cmake within the build process.
 
-[Commit ID #215db80b5a991c66c35f52692c284a61635d2c5c](https://github.com/jvxgit/AudYoFlo/commit/215db80b5a991c66c35f52692c284a61635d2c5c)
-
 # Options for ORC
 
 When running code with ORC, we may use environment variables to control the behavior:
@@ -94,14 +92,33 @@ When running code with ORC, we may use environment variables to control the beha
 
 The ORC tool generates code for optimized execution of the core processing task. However, if the micro compile fails, there is always a backup function to realize the desired code without optimization. 
 
+[Commit ID #215db80b5a991c66c35f52692c284a61635d2c5c](https://github.com/jvxgit/AudYoFlo/commit/215db80b5a991c66c35f52692c284a61635d2c5c)
 
-# Selecting the Backend and Debug Output
+# Pre-initialization of ORC Environment
 
-The ORC processing can be configured by specifying the backend and the debug level via environment variables:
+The ORC compiler and library functions are initialized whenever using them for the first time. That may yield a call to the ORC allocation functions in the real-time processing loop - which is not a good choice.
 
-- `ORC_DEBUG`: This option allows to output debug information during runtime. A level of 0 deactivates debug output and is the default.
-- `ORC_BACKEND`: This option allows to specify the ORC optimization backend. On windows, mainly the _avx_ backend is used. To involve the classical MMX extensions requires to set the value to "mmx".
+In the latest version of this tutorial, a pre-run of the ORC code is executed in the algorithm prepare function right before processing is started in file,
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/cae812e5-31ca-45cd-a794-c0c7b6e29c13)
+
+As soon as frames arrive, the ORC code environment is fully setup, any real-time glitches do not occur. Note that the ORC code can only be initialized once during the lifetime of the process since the ORC private data is stored in a static variable in the generated functions.
+
+# Selecting the Backend and Debug Output by Property
+
+The mechanism to provide runtime configurations via environment variable can be extended to allow for runtime specifications for ORC.
+Therefore, the following properties are defined in file `ayfstarterlib.pcgf`,
+
+- `runorc`: Bool property to activate ORC processing,
+- `orcBackendIp`: String property to specify the ORC backend for in-place processing,
+- `orcBackendOp`: String property to specify the ORC backend for out-of-place processing,
+- `orcDebugLevel`: String propert to declare ORC debug level.
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ddccbcb4-1ba5-4583-879c-b8c52a53e813)
+
+In the code, the string tokens are simply used to modify the environment variables prior to actually starting the ORC code. Note that the backend engine can only be set once right before starting processing for the first time as the ORC compilation is involved always at the beginning of processing.
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/e04a1282-d219-4f55-a037-adfd26c7079e)
 
 [back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Tutorial-I%3A-Creating-a-new-audio-node-component)
 
