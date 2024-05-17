@@ -1,4 +1,4 @@
-Building AudYoFlo in Linux is based on the console. Note that more details about the build of the AudYoFlo system are listed [here] (xyz). Here, only the compilation process shall be described.
+Building AudYoFlo in Linux is based on the console. Note that more details about the build of the AudYoFlo system are listed [here](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Building-on-MS-Windows-Visual-Studio). Here, only the compilation process shall be described.
 
 # Step I: Installation of Pre-Requisites
 
