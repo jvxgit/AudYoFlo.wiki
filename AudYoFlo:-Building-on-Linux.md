@@ -1,16 +1,42 @@
-Building in Linux is all console based. Note that more details about the build of the AudYoFlo enviroment are listed at [[AudYoFlo: Building on MS Windows Visual Studio]].
+Building AudYoFlo in Linux is based on the console. Note that more details about the build of the AudYoFlo system are listed [here] (xyz). Here, only the compilation process shall be described.
 
-Some prerequisites are required which can be installed by the following command:
+# Step I: Installation of Pre-Requisites
+
+In Linux, a slightly different approach is followed to involve third-party projects. In particular, many of the sub projects are required to be installed by the following commands.
+
+## Installation of required System Dependencies
+
+At first, we need to install the third-party components required to install the main part of the AudYoFlo system:
 
 ```
-sudo apt-get install build-essential libgl1-mesa-dev libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype6-dev freeglut3-dev libxmu-dev flex bison cmake portaudio19-dev libsndfile1-dev libfftw3-3 libfftw3-dev alsa-utils libasound2-dev octave liboctave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build
+sudo apt install -y libgl1-mesa-dev curl libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype6-dev freeglut3-dev libxmu-dev flex bison portaudio19-dev libsndfile1-dev libfftw3-3 libfftw3-dev alsa-utils libasound2-dev octave octave-signal octave-control liboctave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build python3-pip meson libspandsp-dev
+
+pip install aqtinstall
 
 ```
+## Installation of Dependencies for VST Technology
+
+If configured correspondingly, the following dependencies must be installed for the integration of VST:
+
+```
+sudo apt install -y libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev libxkbcommon-x11-dev libcairo-dev libpango1.0-dev libgtkmm-3.0-dev libsqlite3-dev
+```
+
 
 Also, QT, version 5, must be configured and installed. In the case of the example system. QT is located at 
 
 ```
 /home/hauke/develop/install/Qt5.13.2/5.13.2/gcc_64
+```
+
+## Installation of Dependencies for FFMPEG
+
+If configured correspondingly, the following dependencies must be installed for the integration of FFMPEG:
+
+```
+sudo apt-get install -y yasm
+sudo apt-get install -y libsdl2-dev libsqlite3-dev libgtkmm-3.0-dev libpango1.0-dev libgtkmm-3.0-dev libpango1.0-dev pangocairo pangoft2 libcairo-dev libxkbcommon-x11-dev libxcb-keysyms1-dev libxcb-cursor-dev libxcb-util-dev
+
 ```
 
 Once this is done we can checkout the AudYoFlo repository. At first, however, we create a folder where we will locate the project.
