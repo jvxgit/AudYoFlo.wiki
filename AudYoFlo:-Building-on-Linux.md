@@ -76,7 +76,7 @@ JVX_SRC_PATH=$PWD/..
 
 More information about the configuration options can be found [here](xyz)
 
-# Step III: Preparing and Configuring the Build
+# Step III: Preparing, Configuring and Running the Build
 
 In the first step, we change to the build folder and start the build process by running the command to build the AudYoFlo build tools,
 
@@ -94,34 +94,33 @@ Then, we start to configure the main system build by using the following command
 ./compiled.sh cc && ./compiled.sh rt
 ```
 
-XYZ
-
-![Bildschirmfoto vom 2023-02-02 11-39-20](https://user-images.githubusercontent.com/90890203/216302614-29e7fd55-e219-47f6-904f-2f46c4af2cca.png)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/e1ac72ad-7357-40e8-bdca-f92fc56a358b)
 
 Finally, all build outputs have been created:
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/c120cea3-c524-485b-9839-692ccdc4f0a1)
 
-![Bildschirmfoto vom 2023-02-02 11-51-06](https://user-images.githubusercontent.com/90890203/216305254-b26cd2ae-4c75-4389-8fc1-926ec3c73047.png)
+A simple command to run only the build which is also involved in the compiled.sh script is 
 
-# Building the SDK
+```
+ninja install
+```
 
-The process to build the SDK is identical to that described for Windows:
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/f8f975b8-0053-4f7a-ba44-77b128d88c9e)
+
+# Step III: Building the AudYoFlo SDK
+
+The process to build the AudYoFlo sofware development kit (SDK) is identical to that described for Windows:
 
 ```
 ./compiled.sh cc && ./compiled.sh sdk-bt && ./compiled.sh cc && ./compiled.sh sdk
 ```
 
-![Bildschirmfoto vom 2023-02-02 11-53-22](https://user-images.githubusercontent.com/90890203/216305627-50374baf-bfad-4136-8815-0117e6e498f4.png)
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/5433b892-8bfd-43b7-9b81-ab2b6ffb5504)
 
+Once completed, the SDK consists of the folders as described for MS Windows. A tool folder, however, is not part of the SDK since it is assumed that the required tools (flex, bison, m4) are installed on the development PC locally.
 
-![Bildschirmfoto vom 2023-02-02 11-58-33](https://user-images.githubusercontent.com/90890203/216306875-5d47a7c1-c2ec-4b48-a876-1b9a7b06a37b.png)
-
-The SDK consists of the folders as described for MS Windows. A tool folder, however, is not part of the SDK since it is assumed that the required tools (flex, bison, m4) are installed on the development PC locally.
-
-
-![Bildschirmfoto vom 2023-02-02 12-02-04](https://user-images.githubusercontent.com/90890203/216307575-26482ddf-51e6-4d87-9a6e-c99fd9226bff.png)
-
-# Working from within Visual Studio Code
+# Working with within Visual Studio Code
 
 Building the system is fully based on standard console tools in Linux. However, for editing and debugging, the use of Visual Studio Code is a good approach. After installing VS code, we need to open the ``AudYoFlo`` folder as the working space:
 
