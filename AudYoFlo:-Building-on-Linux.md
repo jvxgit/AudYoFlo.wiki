@@ -78,24 +78,24 @@ More information about the configuration options can be found [here](xyz)
 
 # Step III: Preparing and Configuring the Build
 
-In the next step, we change to the build folder and start the build process by running the command to build the AudYoFlo build tools,
+In the first step, we change to the build folder and start the build process by running the command to build the AudYoFlo build tools,
 
 ```
 cd build
 ./compiled.sh rt-bt
 ```
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/dbb64633-2770-47e6-8311-186f078a6289)
 
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/ab27f78d-e2f1-4b4f-81f5-a0ed175d953b)
 
-
-![Bildschirmfoto vom 2023-02-02 11-33-10](https://user-images.githubusercontent.com/90890203/216301258-1f3f8497-cadf-405b-8936-2068b99d1e63.png)
-
-![Bildschirmfoto vom 2023-02-02 11-35-21](https://user-images.githubusercontent.com/90890203/216301721-f676e8bf-9139-4443-a78d-4ad7b37495bb.png)
-
-Now, we compile the remainder of the system:
+Then, we start to configure the main system build by using the following command,
 
 ```
 ./compiled.sh cc && ./compiled.sh rt
 ```
+
+XYZ
+
 ![Bildschirmfoto vom 2023-02-02 11-39-20](https://user-images.githubusercontent.com/90890203/216302614-29e7fd55-e219-47f6-904f-2f46c4af2cca.png)
 
 Finally, all build outputs have been created:
