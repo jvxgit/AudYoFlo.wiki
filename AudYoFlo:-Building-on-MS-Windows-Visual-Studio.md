@@ -10,7 +10,14 @@ Optionally, Matlab and/or Octave as well as Python can be involved:
 1) Matlab Version 2017 or higher
 2) Python Version 3.10 or higher
 
-# Step I: Preparing the build
+In AudYoFlo, two different Build targets exist:
+
+- The _runtime_ (RT) target: This target comprises all executables and outputs the folder `runtime` in which all executables will be available for direct use once the build process has been completed.
+- The _software development kit_ (SDK) target: This target comprises all libraries and outputs folder `sdk` in which all libraries are available to be used by external applications. For example, the Flutter UIs are typically linked against the AudYoFlo SDK to simplify the process of building.
+
+A helper script exists in the following denoted as `compiled.bat` which allows to configure the build environment for RT as well as for SDK builds.
+
+# Step I: Preparing the Build
 
 To start working with AudYoFlo, at first, we open the Git Bash as a (simple) Linux command interpreter. There, we create a folder where we locate the repository afterwards (e.g., `C:\\develop` aka `/c/develop`). In that folder, finally, we obtain the main AudYoFlo repository by running the corresponding git command:
 
@@ -79,7 +86,7 @@ This build phase takes only a short moment,
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/51ff6f73-84e4-416b-9be5-d526b24fdae4)
 
-## Phase II: Configuration of the AudYoFlo Main Build
+## Phase II: Configuration of the AudYoFlo (Main) RT Build
 
 In the second phase, the AudYoFlo system build is configured. During this phase, all remaining third-party libraries will be downloaded, compiled and installed for later references in the build process using command
 
@@ -92,7 +99,7 @@ compiled.bat rt
 
 During this build phase, other processes are spawned, e.g., to download and build libraries such as ffmpeg in MSYS2.
 
-## Phase III: Build of the AudYoFlo System
+## Phase III: Build of the AudYoFlo RT System
 
 Once the configuration has been finished, we can double-click the solution `ayf_rt.sln` that has been created during the configuration process,
 
@@ -102,8 +109,45 @@ The double-click triggers to open Visual Studio. In there, we can start the buil
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/90cabd60-a8f7-45d4-9bd1-5edc9659b8c6)
 
+After a longer time, the build is completed with success,
 
-XXYYZZ 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/6f0ed69e-e360-4124-a237-e15c38ec8ce5)
+
+# Step III: Configuration and Build of the AudYoFlo SDK
+
+Once the build of the AudYoFlo RT has been successfully completed, the AudYoFlo SDK shall be built in the following. It is sometimes useful to build RT and SDK in different folders since every switch between RT and SDK requires a re-configuration of the solution which can be time consuming.
+ 
+In the remainder of this section, we will reuse the given `build` folder to run the SDK build process. At this point, we turn back to the x64 Visual Studio build terminal and run the command sequence 
+
+```
+compiled.bat cc && compiled.bat sdk-bt && compiled.bat cc && compiled.bat sdk
+```
+
+![grafik](https://user-images.githubusercontent.com/90890203/215448063-416342a5-fd22-4566-93cf-de6bfe25e376.png)
+
+This builds the code generation tools for the SDK as well as all required SDK components. Note that the SDK build involves Ninja rather than Visual Studio:
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/27c45f3b-b585-45a4-b48f-446eefabdb83)
+
+
+![grafik](https://user-images.githubusercontent.com/90890203/215448621-16ee4b85-279e-409c-b32d-ab805d7d804d.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/215451198-def1760c-4d85-439d-bb9e-050eb8fc2fd0.png)
+
+Once the build has been completed, we find the content of a functional SDK as the three subfolders
+
+- `sdk`
+- `runtime`
+- `tools`
+- `jvx_install_version.txt`
+
+in the `release` folder:
+
+![grafik](https://user-images.githubusercontent.com/90890203/215451281-2e2f9e9b-315e-4892-912e-44471895aaad.png)
+
+
+
+
 ## Download of sub repositories
 
 Note that wunning the build command for the first time will trigger a download of the following repositories:
@@ -122,75 +166,7 @@ Note that wunning the build command for the first time will trigger a download o
 - Library portaudio - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/portaudio`
 - Library fftw - folder `<AudYoFlo>/sources/jvxLibraries/third_party/web/fftw`
 
-## Building the code generation tools
 
-At first we need to build the code generation tools. we do so by running the command
-
-```
-compiled.bat rt-bt
-```
-![grafik](https://user-images.githubusercontent.com/90890203/215439383-7dc0aa66-08c3-429e-bda5-8842b87f1bd3.png)
-
-Building the code generation tools is only necessary if something changed in the fundamentals of the code generation tools. If nothing has changed, the build tools typically will hbe built only once and stay as they are for a longer time.
-
-## Preparing the build of the main system
-
-Next, we need to clear the cmake cache and run the main cmake step. We do so by running
-
-```
-compiled.bat cc && compiled.bat rt
-```
-
-During this step, the downloads of the involved third-party repositories will be done. These steps are required only at the very first time and therefore will not be required anytime later than the very first build.
-
-Once finished successfully, the output in the build console looks as follows:
-
-![grafik](https://user-images.githubusercontent.com/90890203/215441874-7a325f16-ea39-4a26-a9fe-ea89a4d8a4c9.png)
-
-## Building the main system
-
-In the last step, we can open the create Visual studio solution which is located in the build folder:
-
-![grafik](https://user-images.githubusercontent.com/90890203/215442220-47eaef3b-c194-464c-89d5-c1e6fa5b3b65.png)
-
-Once open in Visual studio, we select the ``INSTALL`` target and trigger the build:
-
-![grafik](https://user-images.githubusercontent.com/90890203/215442473-e2a7423d-5282-4c1a-b985-7528db0105a5.png)
-
-The build takes some time and should be all done with the following output after a while:
-
-![grafik](https://user-images.githubusercontent.com/90890203/215447094-41c5ea56-17b5-4897-a30f-4eaca9aa3342.png)
-
-The output from the build are finally located in the folder `<build>/release/runtime` where `<build>` is the build folder as mentioned before.
-
-![grafik](https://user-images.githubusercontent.com/90890203/215447329-1829ce13-2b2f-4de7-aed1-6b55f2568b29.png)
-
-# Building the SDK
-
-Once the runtime has been built we may build the SDK in the next step. For this purpose, we turn back to the Visual Studio build terminal and run the command sequence 
-
-```
-compiled.bat cc && compiled.bat sdk-bt && compiled.bat cc && compiled.bat sdk
-```
-
-![grafik](https://user-images.githubusercontent.com/90890203/215448063-416342a5-fd22-4566-93cf-de6bfe25e376.png)
-
-This builds the code generation tools for the SDK as well as all required SDK components. Note that the SDK build involves Ninja rather than Visual Studio:
-
-![grafik](https://user-images.githubusercontent.com/90890203/215448621-16ee4b85-279e-409c-b32d-ab805d7d804d.png)
-
-![grafik](https://user-images.githubusercontent.com/90890203/215451198-def1760c-4d85-439d-bb9e-050eb8fc2fd0.png)
-
-Once the build has been completed, we find the content of a functional SDK as the three subfolders
-
-- `sdk`
-- `runtime`
-- `tools`
-- `jvx_install_version.txt`
-
-in the `release` folder:
-
-![grafik](https://user-images.githubusercontent.com/90890203/215451281-2e2f9e9b-315e-4892-912e-44471895aaad.png)
 
 [Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Getting-Started)
 
