@@ -1,5 +1,20 @@
-Step I: Install Visual Studio 2022.
+Microsoft Windows is currently the main development platform for AudYoFlo. Originally started based on a Linux laptop, I came to the point where the audio device on the laptop was not properly supported by the available ALSA driver (that was in 2003!). I then switched to MS Windows and a USB ASIO device which did not cause any problem and finally sticked with Windows. I turned back to Linux later then which is also supported by AudYoFlo. However, I had become comfortable with Windows, Visual Studio and the simplicity of programming ASIO soundcards.
+
+In order to run AudYoFlo on a Windows system, we mainly need the following tools to be installed:
+
+1) Visual Studio 2022
+2) The Git Bash - we will use the git bash for some tasks which are not related to Git but just need a (simpliified) shell.
+3) MSys 2 as the extender of the Git Bash - since tools are not part of Git Bash we need for pre-building third-party components.
+
+The following will guide you through the process and the required steps to install pre-requisites for a Windows build:
+
+# Step I: Install Visual Studio 2022
+
+Visual Studio can be downloaded a the following location:
+
+```
 https://visualstudio.microsoft.com/de/vs/community/
+```
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217783304-4769f0ec-1e32-4be8-bad3-0284a4e62bff.png)
 
