@@ -1,6 +1,7 @@
 This Wiki is the main resource for information about AudYoFlo.
 
-[[ AudYoFlo: Introduction ]]
+In the first part of this documentation, the purpose of AudYoFlo is briefly presented in the following section.
+# [[ AudYoFlo: Introduction ]]
 
 [[ AudYoFlo: Getting Started ]]
 
