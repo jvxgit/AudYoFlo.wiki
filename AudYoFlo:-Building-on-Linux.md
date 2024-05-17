@@ -59,52 +59,33 @@ git clone https://github.com/jvxgit/AudYoFlo.git
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2d09e5aa-3436-4c8a-b646-dd980664812c)
 
-Once available, we change to the folder `AudYoFlo` and create a `build` folder. Next, we copy a build script template to the `build` folder,
-
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/57f0f82e-41e8-4014-8e96-04ebc672b453)
-
-Here, we need to adapt the given settings according to our wishes and link to the AudYoFlo main folder, 
-
-```
-VX_SRC_PATH=$PWD/..
-```
-
-
-
-
-
-
-
-
-
-At first, however, we create a folder where we will locate the project.
-
-```
-mkdir ayf
-cd ayf
-git clone https://github.com/jvxgit/AudYoFlo.git
-```
-![grafik](https://user-images.githubusercontent.com/90890203/216299567-2cbb2c5f-4fa0-4b85-a0ba-b3af3410badb.png)
-
-# Preparing the Build
-At first, we need to create an out-of-sources build folder:
+Once available, we change to the folder `AudYoFlo` and create a `build` folder. Then, we copy a build script template to the `build` folder,
 
 ```
 mkdir build
 cp AudYoFlo/build-scripts/linux/debug/rt-sdk/compiled.sh build
 ```
 
-The compile script must afterwards be edited. In particular, we need to add a reference to the location where we installed before:
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/57f0f82e-41e8-4014-8e96-04ebc672b453)
 
-![Bildschirmfoto vom 2023-02-02 11-50-15](https://user-images.githubusercontent.com/90890203/216304958-bf40b8b7-8291-4c5c-b192-334f0a0649af.png)
+Here, we need to adapt the given settings according to our wishes and link to the AudYoFlo main folder, 
 
-# Running the Build
-Once all adaptations have been done, the script can be run to build the code generation tools at first (refer to the introduction for a Windows system).
+```
+JVX_SRC_PATH=$PWD/..
+```
+
+More information about the configuration options can be found [here](xyz)
+
+# Step III: Preparing and Configuring the Build
+
+In the next step, we change to the build folder and start the build process by running the command to build the AudYoFlo build tools,
 
 ```
 cd build
 ./compiled.sh rt-bt
 ```
+
+
 
 ![Bildschirmfoto vom 2023-02-02 11-33-10](https://user-images.githubusercontent.com/90890203/216301258-1f3f8497-cadf-405b-8936-2068b99d1e63.png)
 
