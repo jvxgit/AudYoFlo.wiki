@@ -88,7 +88,22 @@ compiled.bat cc
 compiled.bat rt
 ```
 
-![grafik](https://user-images.githubusercontent.com/90890203/215438562-9faf95c6-1375-4a17-be54-f136816c5b94.png)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/b2f97583-9027-4a25-b0a9-b52a0fef30f2)
+
+During this build phase, other processes are spawned, e.g., to download and build libraries such as ffmpeg in MSYS2.
+
+## Phase III: Build of the AudYoFlo System
+
+Once the configuration has been finished, we can double-click the solution `ayf_rt.sln` that has been created during the configuration process,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/600b0399-a55c-4d53-9ab1-44b7b28c3a65)
+
+The double-click triggers to open Visual Studio. In there, we can start the build process by building the install target,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/90cabd60-a8f7-45d4-9bd1-5edc9659b8c6)
+
+
+XXYYZZ 
 ## Download of sub repositories
 
 Note that wunning the build command for the first time will trigger a download of the following repositories:
