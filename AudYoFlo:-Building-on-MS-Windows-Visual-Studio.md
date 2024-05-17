@@ -125,48 +125,15 @@ compiled.bat cc && compiled.bat sdk-bt && compiled.bat cc && compiled.bat sdk
 
 ![grafik](https://user-images.githubusercontent.com/90890203/215448063-416342a5-fd22-4566-93cf-de6bfe25e376.png)
 
-This builds the code generation tools for the SDK as well as all required SDK components. Note that the SDK build involves Ninja rather than Visual Studio:
+To build the SDK typically involves the Ninja build system rather than Visual Studio,
 
-![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/27c45f3b-b585-45a4-b48f-446eefabdb83)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/eedca14c-e34c-4352-90d7-0adeac423edc)
 
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/6b9c969a-5eed-4b9b-b5eb-9ad46b57501c)
 
-![grafik](https://user-images.githubusercontent.com/90890203/215448621-16ee4b85-279e-409c-b32d-ab805d7d804d.png)
+Once the build is complete, the content of a full _software development kit_ comprises RT as well as SDK and is available in the `release` folder,
 
-![grafik](https://user-images.githubusercontent.com/90890203/215451198-def1760c-4d85-439d-bb9e-050eb8fc2fd0.png)
-
-Once the build has been completed, we find the content of a functional SDK as the three subfolders
-
-- `sdk`
-- `runtime`
-- `tools`
-- `jvx_install_version.txt`
-
-in the `release` folder:
-
-![grafik](https://user-images.githubusercontent.com/90890203/215451281-2e2f9e9b-315e-4892-912e-44471895aaad.png)
-
-
-
-
-## Download of sub repositories
-
-Note that wunning the build command for the first time will trigger a download of the following repositories:
-
-- VST - Virtual Studio Technology SDK from Steinberg - folder `<AudYoFlo>/sources/sub-projects/vst3sdk`
-- Library jsmn - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/jsmn`
-- Library civetweb - folder `E:\jvxgit\AudYoFlo\sources\jvxLibraries\third_party\git\civetweb`
-- Library libmysofa - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/mysofa`
-- Library ebur128 - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/ebur128`
-- Library hash-lib - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/hash-lib`
-- Library qwt - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/qwt`
-- Library qcustomplot - folder `<AudYoFlo>/sources/jvxLibraries/third_party/web/qcustomplot`
-- Library speex-dsp - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/speex-dsp`
-- Library eaqual - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/eaqual`
-- Library cminpack - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/cminpack`
-- Library portaudio - folder `<AudYoFlo>/sources/jvxLibraries/third_party/git/portaudio`
-- Library fftw - folder `<AudYoFlo>/sources/jvxLibraries/third_party/web/fftw`
-
-
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/0cfb8465-e000-45b4-b269-fb75fe708cfd)
 
 [Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Getting-Started)
 
