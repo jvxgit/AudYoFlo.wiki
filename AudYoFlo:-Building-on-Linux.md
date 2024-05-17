@@ -22,13 +22,6 @@ If configured correspondingly, the following dependencies must be installed for 
 sudo apt install -y libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev libxkbcommon-x11-dev libcairo-dev libpango1.0-dev libgtkmm-3.0-dev libsqlite3-dev
 ```
 
-
-Also, QT, version 5, must be configured and installed. In the case of the example system. QT is located at 
-
-```
-/home/hauke/develop/install/Qt5.13.2/5.13.2/gcc_64
-```
-
 ## Installation of Dependencies for FFMPEG
 
 If configured correspondingly, the following dependencies must be installed for the integration of FFMPEG:
@@ -39,9 +32,49 @@ sudo apt-get install -y libsdl2-dev libsqlite3-dev libgtkmm-3.0-dev libpango1.0-
 
 ```
 
-Once the pre-requisites have been installed, we can start building the AudYoFlo system by checking out the AudYoFlo repository to a new folder, e.g., `develop`,
+## Installation of Dependencies for Octave
 
-![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/24946918-80bd-430f-9d6c-a6b78281c003)
+If configured correspondingly, the following dependencies must be installed for the integration of Octave. 
+```
+sudo apt-get install octave
+```
+
+The commands installation of Octave must be followed by the installation of the toolboxes in Octave:
+
+```
+pkg install -forge control
+pkg install -forge signal
+pkg load control
+```
+
+# Step II: Installation of the AudYoFlo System Source Code
+
+Once the pre-requisites have been installed, we prepare to build the AudYoFlo system by checking out the AudYoFlo repository to a new folder, e.g., `develop`,
+
+```
+mkdir develop
+cd develop
+git clone https://github.com/jvxgit/AudYoFlo.git
+```
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/2d09e5aa-3436-4c8a-b646-dd980664812c)
+
+Once available, we change to the folder `AudYoFlo` and create a `build` folder. Next, we copy a build script template to the `build` folder,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/57f0f82e-41e8-4014-8e96-04ebc672b453)
+
+Here, we need to adapt the given settings according to our wishes and link to the AudYoFlo main folder, 
+
+```
+VX_SRC_PATH=$PWD/..
+```
+
+
+
+
+
+
+
 
 
 At first, however, we create a folder where we will locate the project.
