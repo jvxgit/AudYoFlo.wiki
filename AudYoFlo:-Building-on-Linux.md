@@ -39,7 +39,12 @@ sudo apt-get install -y libsdl2-dev libsqlite3-dev libgtkmm-3.0-dev libpango1.0-
 
 ```
 
-Once this is done we can checkout the AudYoFlo repository. At first, however, we create a folder where we will locate the project.
+Once the pre-requisites have been installed, we can start building the AudYoFlo system by checking out the AudYoFlo repository to a new folder, e.g., `develop`,
+
+![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/24946918-80bd-430f-9d6c-a6b78281c003)
+
+
+At first, however, we create a folder where we will locate the project.
 
 ```
 mkdir ayf
