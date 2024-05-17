@@ -46,25 +46,25 @@ https://git-scm.com/downloads
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217785045-9f6e0b38-190b-458d-9f4b-27476f2d0e23.png)
 
-# Step III: Install What?
+# Step III: Install Python
 
-![grafik](https://user-images.githubusercontent.com/90890203/218142503-ae074b19-be37-4e9a-9fa1-52ac750aa378.png)
+In the next step, `python` needs to be installed. In MS Windows, we can install python for example via the _Microsoft Store_,
 
-![grafik](https://user-images.githubusercontent.com/90890203/218195424-6e5e9019-494f-40c8-b87d-d5e9bdd16da5.png)
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/ac9548b0-9aa4-4203-8c3c-54989f8a0ed3)
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218317062-93053717-f659-44e9-b11f-3c9f79978ea9.png)
 
-https://www.python.org/ftp/python/2.7.15/
+# Step IV: Installation of Msys2
 
-![grafik](https://user-images.githubusercontent.com/90890203/218398590-9049e303-eb22-4ba0-9a43-4b8f0531ec20.png)
+In the AudYoFlo build process, often, shell scripts are executed by using the Git Bash micro shell script environment. However, in some cases, more that the basic functionality is required. In these cases, the build process of third party tools is run in the MSYS2 environment.
 
-![grafik](https://user-images.githubusercontent.com/90890203/218398698-b4eeb944-5b3e-4569-825e-9db307905cbd.png)
+MSYS2 is available here,
 
-![grafik](https://user-images.githubusercontent.com/90890203/218399688-1a431564-82d9-4e02-b19e-294cd580e7e0.png)
+```
+https://www.msys2.org/
+```
 
-# Installation of Msys2
-
-Install `msys2` for ffmpeg and other more recent parts of AudYoFlo. We need to further install yasm, make base-devel and unzip:
+Once the installer has been run, further installations need to be run by using the `pacman` packet manager. Mainly, the tools _yasm_, _make base-devel_ and _unzip_ are required:
 
 ```
 pacman -S yasm
@@ -73,9 +73,16 @@ pacman -S base-devel
 pacman -S unzip
 ```
 
-Then, add the installation folder to the system path - you should be able to run `msys2_shell.cmd` from the x64 VS native command tool.
+Once the installation of the packages has been completed, the installation folder needs to be added to the Windows system path. In order to check functionality, the user should be able to run `msys2_shell.cmd` from within the `x64 VS native command tool`,
 
-Finally, open `msys2.ini`, uncomment line `MSYS2_PATH_TYPE=inherit`:
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/49c61c0f-6acc-45fb-b960-949b469036d6)
+
+
+In the final installation step, we need to make modifications if file `msys2.ini` which is typically located in the msys2 installation folder,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/4ee9eeb1-c067-446f-b8b2-06931f97bd91)
+
+In this file, uncomment line `MSYS2_PATH_TYPE=inherit`:
 
 ![image](https://user-images.githubusercontent.com/90890203/227139112-c4a7d1ed-3aea-4ca9-b042-bc4a12671e7e.png)
 
