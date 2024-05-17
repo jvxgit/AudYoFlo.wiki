@@ -11,6 +11,10 @@ In the third part of this documentation, the main AudYoFlo system will be descri
 
 # [[ AudYoFlo: Main System ]]
 
+In the fourth part of this documentation, the UI frontend will be described. Typically, AudYoFlo applications are defined as the AudYoFlo backend which is controlled from within a UI frontend. The UI frontend, can be realized in different manners, in particular involving the app development environment Flutter programmed in the programming language `Dart` or by means of the well-known QT UI toolkit.
+
+# [[ AudYoFlo: UI Frontends for AudYoFlo ]]
+
 [[ AudYoFlo: Continous Development of this Documentation ]]
 
 [[ AudYoFlo: Tutorial I: Creating a new audio node component ]]
