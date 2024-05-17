@@ -232,7 +232,7 @@ The ``settings.json`` file contains all information to specify
 
 The ``compiled.sh``, the ``settings.json`` and ``launch.json`` can be found in the ``build-scripts`` folder of the AudYoFlo repository.
 
-
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Getting-Started)
 
 
 
