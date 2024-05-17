@@ -46,13 +46,7 @@ https://git-scm.com/downloads
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217785045-9f6e0b38-190b-458d-9f4b-27476f2d0e23.png)
 
-
-
-https://github.com/jvxgit/AudYoFlo
-
-![grafik](https://user-images.githubusercontent.com/90890203/218142028-55fdce59-d7fd-4d69-9319-917dd5b75529.png)
-
-https://github.com/jvxgit/AudYoFlo.git
+# Step III: Install What?
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218142503-ae074b19-be37-4e9a-9fa1-52ac750aa378.png)
 
