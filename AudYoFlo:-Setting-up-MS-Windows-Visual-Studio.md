@@ -46,32 +46,7 @@ https://git-scm.com/downloads
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217785045-9f6e0b38-190b-458d-9f4b-27476f2d0e23.png)
 
-https://download.qt.io/official_releases/qt/5.15/5.15.8/single/
 
-![grafik](https://user-images.githubusercontent.com/90890203/217894366-acb72d2d-18e9-4a37-b933-f7568f1bd002.png)
-
-![grafik](https://user-images.githubusercontent.com/90890203/218080680-0f814c7d-6e21-4b77-8221-1558849b1bf6.png)
-
-![grafik](https://user-images.githubusercontent.com/90890203/218082650-8196c25d-3f09-4552-b66d-b039963194f1.png)
-
-
-![grafik](https://user-images.githubusercontent.com/90890203/218082550-c7cbd4c9-3504-4bae-8cd3-07b54111d23f.png)
-
-![grafik](https://user-images.githubusercontent.com/90890203/218082240-06939e0e-2d7c-4530-9d24-a2dec50fc363.png)
-
-![grafik](https://user-images.githubusercontent.com/90890203/218082788-b97548d3-91d3-4d24-b48f-ebd98fa87d37.png)
-
-![grafik](https://user-images.githubusercontent.com/90890203/218083346-87310f84-4523-4c5e-bd17-0e19df641db2.png)
-
-configure.bat -debug-and-release -opensource -nomake tests -nomake examples -confirm-license
-
-![grafik](https://user-images.githubusercontent.com/90890203/218087141-d79ff777-16ac-410d-a803-527cd878c28a.png)
-
-nmake && nmake install
-
-![grafik](https://user-images.githubusercontent.com/90890203/218141543-b25dea33-30ab-4bb2-af1f-f399e8fe43e8.png)
-
-![grafik](https://user-images.githubusercontent.com/90890203/218141855-6171b4a3-abc0-41b4-bebc-e608cce011e2.png)
 
 https://github.com/jvxgit/AudYoFlo
 
@@ -117,3 +92,38 @@ msys2_shell.cmd -use-full-path -where "%cd%" -c "./prepareModules.sh"
 ```
 
 to start an msys2 shell with all paths set to find all VS tools since all variables are inherited.
+
+# Appendix: Installation of the QT Ui Toolkit
+
+The QT UI toolkit is typically downloaded and installed in pre-compiled manner during the initial AudYoFlo build process. However, users may desire to link to a dedicated installation of QT. In that case, QT can be configured and compiled manually as described by the following screenshots.
+
+QT is available for download at the following location:
+
+```
+https://download.qt.io/official_releases/qt/5.15/5.15.8/single/
+```
+
+![grafik](https://user-images.githubusercontent.com/90890203/217894366-acb72d2d-18e9-4a37-b933-f7568f1bd002.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/218080680-0f814c7d-6e21-4b77-8221-1558849b1bf6.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/218082650-8196c25d-3f09-4552-b66d-b039963194f1.png)
+
+
+![grafik](https://user-images.githubusercontent.com/90890203/218082550-c7cbd4c9-3504-4bae-8cd3-07b54111d23f.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/218082240-06939e0e-2d7c-4530-9d24-a2dec50fc363.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/218082788-b97548d3-91d3-4d24-b48f-ebd98fa87d37.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/218083346-87310f84-4523-4c5e-bd17-0e19df641db2.png)
+
+configure.bat -debug-and-release -opensource -nomake tests -nomake examples -confirm-license
+
+![grafik](https://user-images.githubusercontent.com/90890203/218087141-d79ff777-16ac-410d-a803-527cd878c28a.png)
+
+nmake && nmake install
+
+![grafik](https://user-images.githubusercontent.com/90890203/218141543-b25dea33-30ab-4bb2-af1f-f399e8fe43e8.png)
+
+![grafik](https://user-images.githubusercontent.com/90890203/218141855-6171b4a3-abc0-41b4-bebc-e608cce011e2.png)
