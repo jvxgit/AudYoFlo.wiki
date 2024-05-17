@@ -4,17 +4,18 @@ AudYoFlo involves certain third-party librares and tools. The user must be aware
 
 In the following, the build processes for AudYoFlo are briefly described for the typical operating systems. Note that the main development platform is MS Windows/ Visual Studio. Therefore, most information can be found in the corresponding subfolder. The descriptions for the other platforms may refer to parts of the description for MS Windows/Visual Studio.
 
-[[ AudYoFlo: Setting up MS Windows/Visual Studio ]]
+# [[ AudYoFlo: Setting up MS Windows/Visual Studio ]]
 
-[[ AudYoFlo: Building on MS Windows/Visual Studio ]]
+# [[ AudYoFlo: Building on MS Windows/Visual Studio ]]
 
-[[ AudYoFlo: Building on Linux ]]
+# [[ AudYoFlo: Building on Linux ]]
 
-[[ AudYoFlo: Building on Mac OS X ]]
+# [[ AudYoFlo: Building on Mac OS X ]]
 
-[[ AudYoFlo: Building for Cross Compile Yocto ]]
+# [[ AudYoFlo: Building for Cross Compile Yocto ]]
 
-[[ AudYoFlo: Building for Webbrowser/Webassembly ]]
+# [[ AudYoFlo: Building for Webbrowser/Webassembly ]]
 
-[[ AudYoFlo: Special Build Cases ]]
+# [[ AudYoFlo: Special Build Cases ]]
 
+[Back](https://github.com/jvxgit/AudYoFlo/wiki)
