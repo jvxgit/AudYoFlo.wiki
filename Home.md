@@ -7,14 +7,9 @@ In the second part of this documentation, a getting-started-guide is presented. 
 
 # [[ AudYoFlo: Getting Started ]]
 
+In the third part of this documentation, the main AudYoFlo system will be described. The main system is defined as the set of C/C++ functions, classes and procedures that define the main system behavior in the backend. 
 
-[[ AudYoFlo: Behavioral Specifications ]]
-
-[[ AudYoFlo: Dedicated Classes ]]
-
-[[ AudYoFlo: Recipes for Selected Tasks ]]
-
-[[ AudYoFlo: Selected Use Cases ]]
+# [[ AudYoFlo: Main System ]]
 
 [[ AudYoFlo: Continous Development of this Documentation ]]
 
