@@ -9,11 +9,11 @@ In the second part of this documentation, a getting-started-guide is presented. 
 
 In the third part of this documentation, the main AudYoFlo system will be described. The main system is defined as the set of C/C++ functions, classes and procedures that define the main system behavior in the backend. 
 
-# [[ AudYoFlo: Main System ]]
+# [[ AudYoFlo: The AudYoFlo Backend System ]]
 
 In the fourth part of this documentation, the UI frontend will be described. Typically, AudYoFlo applications are defined as the AudYoFlo backend which is controlled from within a UI frontend. The UI frontend, can be realized in different manners, in particular involving the app development environment Flutter programmed in the programming language `Dart` or by means of the well-known QT UI toolkit.
 
-# [[ AudYoFlo: UI Frontends for AudYoFlo ]]
+# [[ AudYoFlo: The AudYoFlo UI Frontend ]]
 
 [[ AudYoFlo: Continous Development of this Documentation ]]
 
