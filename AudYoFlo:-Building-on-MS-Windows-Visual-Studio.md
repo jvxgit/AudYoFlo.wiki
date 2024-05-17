@@ -1,23 +1,21 @@
 On MS Windows to build AudYoFlo with Visual Studio the following pre-installations should be available:
 
-1) QT Version 5 (e.g. 5.17)
-2) Git bash (which you probably have installed since you work with Github)
-3) Visual Studio 2022
+1) Visual Studio 2022
+2) Git bash 
+3) MSYS2
 
-QT Version 5 typicall requires to download and build QT from source. We focus on version 5 since version 6 did not yet have the status required to provide all required functions that QT Version 5 does.
-
-Optionally, Matlab and Python components can be involved:
+The required installations are described [here](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Setting-up-MS-Windows-Visual-Studio).
+Optionally, Matlab and/or Octave as well as Python can be involved:
 
 1) Matlab Version 2017 or higher
 2) Python Version 3.10 or higher
 
-# Preparing the build
+# Step I: Preparing the build
 
-To start working with jvxgit, at first, we open the git bash as a (simple) Linux command interpreter. There, we create a folder where we locate the repository afterwards, e.g., jvxgit, and finally, we obtain the main AudYoFlo repository by running the corresponding git command:
+To start working with AudYoFLo, at first, we open the Git Bash as a (simple) Linux command interpreter. There, we create a folder where we locate the repository afterwards (e.g., `C:\\develop` aka `/c/develop`). In that folder, finally, we obtain the main AudYoFlo repository by running the corresponding git command:
 
 ```
-mkdir jvxgit
-cd jvxgit
+cd /c/develop
 git clone https://github.com/jvxgit/AudYoFlo.git
 ```
 
