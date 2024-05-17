@@ -30,8 +30,13 @@ and start the component selection dialog.
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217893864-c28a694b-8859-4d5f-acad-4cb50dd96473.png)
 
+# Step II: Install the Git Bash
 
+The Git Bash installer is available for download at the following location:
+
+```
 https://git-scm.com/downloads
+```
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217784110-479af66e-6ab9-4c0a-a7ac-da3f145606b5.png)
 
