@@ -18,6 +18,8 @@ https://visualstudio.microsoft.com/de/vs/community/
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217783304-4769f0ec-1e32-4be8-bad3-0284a4e62bff.png)
 
+Once the download is complete, the installer will start the component selection dialog and run additional downloads afterwards.
+
 ![grafik](https://user-images.githubusercontent.com/90890203/217784237-b7868126-12be-4b9e-b64b-d280d1de3cac.png)
 
 ![grafik](https://user-images.githubusercontent.com/90890203/217785211-6964d755-4a37-42ed-9ab5-1df28bf1f905.png)
