@@ -3,7 +3,8 @@ Microsoft Windows is currently the main development platform for AudYoFlo. Origi
 In order to run AudYoFlo on a Windows system, we mainly need the following tools to be installed:
 
 1) Visual Studio 2022
-2) The Git Bash - we will use the git bash for some tasks which are not related to Git but just need a (simpliified) shell.
+2) The Git Bash - we will use the git bash for some tasks which are not related to Git but just need a (simplified) shell.
+3) Installing Python 3
 3) MSys 2 as the extender of the Git Bash - since tools are not part of Git Bash we need for pre-building third-party components.
 
 The following will guide you through the process and the required steps to install pre-requisites for a Windows build:
