@@ -5,7 +5,8 @@ In order to run AudYoFlo on a Windows system, we mainly need the following tools
 1) Visual Studio 2022
 2) The Git Bash - we will use the git bash for some tasks which are not related to Git but just need a (simplified) shell.
 3) Installing Python 3
-3) MSys 2 as the extender of the Git Bash - since tools are not part of Git Bash we need for pre-building third-party components.
+4) MSys 2 as the extender of the Git Bash - since tools are not part of Git Bash we need for pre-building third-party components.
+5) Setup environment variables
 
 The following will guide you through the process and the required steps to install pre-requisites for a Windows build:
 
@@ -55,6 +56,8 @@ In the next step, `python` needs to be installed. In MS Windows, we can install 
 
 ![grafik](https://user-images.githubusercontent.com/90890203/218317062-93053717-f659-44e9-b11f-3c9f79978ea9.png)
 
+Recently, I recommend to install _anaconda_ to install python. Note that python should only be activated on 64 bit builds since python for x86 (32 bit) is, e.g., not available in _anaconda_.
+
 # Step IV: Installation of Msys2
 
 In the AudYoFlo build process, often, shell scripts are executed by using the Git Bash micro shell script environment. However, in some cases, more that the basic functionality is required. In these cases, the build process of third party tools is run in the MSYS2 environment.
@@ -94,6 +97,18 @@ msys2_shell.cmd -use-full-path -where "%cd%" -c "./prepareModules.sh"
 ```
 
 to start an msys2 shell with all paths set to find all VS tools since all variables are inherited.
+
+# Step V: Setting the Environment Variables
+
+The installation of AudYoFlo requires to set the following environment variables:
+
+1) Add the Flutter executable path (typically `AudYoFlo\sources\jvxLibraries\third_party\web\flutter\flutter-3.7.4\bin` in case we download at build time) to the PATH variable,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/3b2f54f6-2b93-43c6-a190-7ff914ff9aa8)
+
+2) Specify the AudYoFlo SDK folder in the system environment. This can be done already before running any build step,
+
+![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/ae706fa8-f793-4f8f-9a70-6667f94ca7e1)
 
 # Appendix: Installation of the QT Ui Toolkit
 
