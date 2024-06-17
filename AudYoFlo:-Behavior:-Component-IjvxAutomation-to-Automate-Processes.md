@@ -6,6 +6,8 @@ In more complex processing schemes, however, connections are added and removed d
 
 The component of type `JVX_COMPONENT_SYSTEM_AUTOMATION` fulfills interface type `IjvxSimpleComponent`. Two additional interfaces are defined to receive events from the host that drive automation steps, interface `IjvxReportSystem`  and interface `IjvxAutoDataConnect`. The interface `IjvxReportSystem` allows the automation component to receive event objects that are emitted to the host via the `IjvxReportSystem` interface exposed by the host. 
 
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavioral-Specifications)
+
 # Loading and Activating a Specific Automation Component
 
 The automation component implementation is either available as a dynamic library or - the more likely case - is linked to the application by providing an entry in the `jvx_access_link_objects` hook of the project. 
