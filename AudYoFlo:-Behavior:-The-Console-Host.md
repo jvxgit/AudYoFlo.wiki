@@ -239,3 +239,5 @@ Web socket events arrive in member function ``synchronizeWebServerWsEvents``. Th
 - Event ``JVX_EVENT_LOOP_EVENT_WS_FLOW_EVENT``  (``JVX_EVENTLOOP_EVENT_SPECIFIC + 7``).
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/47938da8-b663-4328-a7cb-63f4a2198204)
+
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavioral-Specifications)
