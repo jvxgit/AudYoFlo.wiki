@@ -118,9 +118,9 @@ The process to build the AudYoFlo sofware development kit (SDK) is identical to 
 
 ![image](https://github.com/jvxgit/AudYoFlo/assets/90890203/5433b892-8bfd-43b7-9b81-ab2b6ffb5504)
 
-Once completed, the SDK consists of the folders as described for MS Windows. A tool folder, however, is not part of the SDK since it is assumed that the required tools (flex, bison, m4) are installed on the development PC locally.
+Once completed, the SDK consists of the folders as described for MS Windows. A `tools` folder, however, is not part of the SDK in Linux since it is assumed that the required tools (flex, bison, m4) are installed on the development PC locally.
 
-# Working with within Visual Studio Code
+# Working with AudYoFlo within Visual Studio Code
 
 Building the system is fully based on standard console tools in Linux. However, for editing and debugging, the use of Visual Studio Code is a good approach. After installing VS code, we need to open the ``AudYoFlo`` folder as the working space:
 
