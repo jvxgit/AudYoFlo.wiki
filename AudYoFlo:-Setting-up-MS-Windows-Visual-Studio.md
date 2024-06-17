@@ -50,7 +50,9 @@ https://git-scm.com/downloads
 
 # Step III: Install Python
 
-In the next step, `python` needs to be installed. In MS Windows, we can install python for example via the _Microsoft Store_,
+In the next step, `python` needs to be installed. Two levels of pythom usage are supported, to either use python as a tool to install third-party libraries only (Level I) or to involve python integrations of AudYoFlo functions to enable AudYoFlo signal processing within python (Level II).
+
+In MS Windows, we can install python for example via the _Microsoft Store_,
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/ac9548b0-9aa4-4203-8c3c-54989f8a0ed3)
 
