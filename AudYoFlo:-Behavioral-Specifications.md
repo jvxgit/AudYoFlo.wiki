@@ -11,18 +11,18 @@ In the third part of this chapter, the run of test operations is described. A te
 
 # X.4) [[ AudYoFlo: Behavior: Negotiation of Processing Parameters ]]
 
-[[ AudYoFlo: Behavior: Processing Subchains ]]
+# X.5) [[ AudYoFlo: Behavior: Processing Subchains ]]
 
-[[ AudYoFlo: Behavior: Report of Property Set Triggers ]]
+# X.6) [[ AudYoFlo: Behavior: Report of Property Set Triggers ]]
  
-[[ AudYoFlo: Behavior: Http Commands (Curl) to Control the AudYoFlo Web Host ]]
+# X.7) [[ AudYoFlo: Behavior: Http Commands (Curl) to Control the AudYoFlo Web Host ]]
 
-[[ AudYoFlo: Behavior: Interaction of Webserver and AudYoFlo Host ]]
+# X.8) [[ AudYoFlo: Behavior: Interaction of Webserver and AudYoFlo Host ]]
 
-[[ AudYoFlo: Behavior: Component IjvxAutomation to Automate Processes ]]
+# X.9) [[ AudYoFlo: Behavior: Component IjvxAutomation to Automate Processes ]]
 
-[[ AudYoFlo: Behavior: Dynamic Birth and Death of Devices ]]
+# X.10) [[ AudYoFlo: Behavior: Dynamic Birth and Death of Devices ]]
 
-[[ AudYoFlo: Behavior: Logfile Output and Log Levels ]]
+# X.11) [[ AudYoFlo: Behavior: Logfile Output and Log Levels ]]
 
-[[ AudYoFlo: Behavior: The Console Host]]
+# X.12) [[ AudYoFlo: Behavior: The Console Host]]
