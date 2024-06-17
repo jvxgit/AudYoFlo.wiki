@@ -3,7 +3,7 @@ On MS Windows to build AudYoFlo with Visual Studio pre-installations are require
 Optionally, Matlab and/or Octave as well as Python integrations can be involved:
 
 1) Matlab Version 2017 or higher
-2) Python Version 3.10 or higher
+2) Python Version 3.11 or higher
 
 In AudYoFlo, two different Build targets exist:
 
@@ -14,7 +14,7 @@ A helper script exists in the following denoted as `compiled.bat` which allows t
 
 # Step I: Preparing the Build
 
-To start working with AudYoFlo, at first, we open the Git Bash as a (simple) Linux command interpreter. There, we create a folder where we locate the repository afterwards (e.g., `C:\\develop` aka `/c/develop`). In that folder, finally, we obtain the main AudYoFlo repository by running the corresponding git command:
+To start working with AudYoFlo, at first, we open the Git Bash as a (simple) Linux command interpreter. There, we create a folder where we locate the repository afterwards (e.g., `C:\develop` aka `/c/develop`). In that folder, finally, we obtain the main AudYoFlo repository by running the corresponding git command:
 
 ```
 cd /c/develop
