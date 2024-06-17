@@ -68,3 +68,5 @@ MSYS2_PATH_TYPE=inherit
 ```
 
 Note that, e.g., in a linux build the _linux light_ functionality as realized in git bash or msys2 are invoked by simply running the conventional terminal shell.
+
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Getting-Started)
