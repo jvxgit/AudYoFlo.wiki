@@ -76,9 +76,4 @@ compiled.bat cc && compiled.bat rt
 
 Note that there is only one real project for AudYoFlo in a web browser at the moment in ``<AudYoFlo>/sources/wp-modules/simpletest``.
 
-
-
-
-
-
-
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Getting-Started)
