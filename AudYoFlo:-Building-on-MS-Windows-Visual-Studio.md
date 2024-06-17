@@ -93,7 +93,12 @@ compiled.bat rt
 In that command sequence, the following is done:
 
 1) `compiled.bat cc`: Clear the cmake cache. We need this to switch from the build for the AudYoFlo build-tools to the _runtime_ build.
-2) `compiled.bat rt`: Actually build the _runtime_ (rt).
+2) `compiled.bat rt`: Actually build the _runtime_ (RT).
+
+Note that, additionally, other options exist:
+
+3) `compiled.bat clean`: Clear the cmake cache and all intermediate build artefacts. In case an api change was made, it may be safe to invoke target `clean` before running target `rt`.
+4) `compiled.bat distclean`: Using this option, cmake cache, intermediate build artefacts as well as all runtime output files will be cleared. 
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/b2f97583-9027-4a25-b0a9-b52a0fef30f2)
 
