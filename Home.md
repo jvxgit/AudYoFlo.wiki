@@ -17,6 +17,6 @@ In the fourth part of this documentation, the UI frontend will be described. Typ
 
 # 5) [[ AudYoFlo: Continous Development of this Documentation ]]
 
-# 6) [[ AudYoFlo: Tutorial I: Creating a new audio node component ]]
+# 6) [[ AudYoFlo: Tutorials ]]
 
 
