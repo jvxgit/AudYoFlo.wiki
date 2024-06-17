@@ -30,3 +30,5 @@ So far, this is only a very compact representation of the options you have to co
 - Command <file(config, write)>: curl -d "" -X POST 127.0.0.1:8000/jvx/host/system/file
 - ----
 - Any command as given for <show(system)>: curl -d "show(system)" -X POST 127.0.0.1:8000/jvx/host/commands/
+
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavioral-Specifications)
