@@ -1,10 +1,5 @@
-On MS Windows to build AudYoFlo with Visual Studio the following pre-installations should be available:
+On MS Windows to build AudYoFlo with Visual Studio pre-installations are required which is in detail described [here](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Setting-up-MS-Windows-Visual-Studio).
 
-1) Visual Studio 2022
-2) Git bash 
-3) MSYS2
-
-The required installations are described [here](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Setting-up-MS-Windows-Visual-Studio).
 Optionally, Matlab and/or Octave as well as Python can be involved:
 
 1) Matlab Version 2017 or higher
