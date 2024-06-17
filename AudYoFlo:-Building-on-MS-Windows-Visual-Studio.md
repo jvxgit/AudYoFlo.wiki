@@ -33,7 +33,7 @@ We identify the `compiled.bat` script in the file browser:
 
 # Step II: Adapting the build script and running the cmake command
 
-In the next step, we need to configure the build script. Let us review `compiled-bat` at first:
+In the next step, we need to configure the build script. Let us review `compiled.bat` at first:
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/f3a59dc3-24b2-4eda-96bd-d4dd26f7df4c)
 
@@ -61,7 +61,7 @@ With this configuration file, we start a Visual Studio command shell and change 
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/7296fbc6-dbfc-4b02-8de5-5f83df98c2ba)
 
-Finally, we start the two-step build process. During the build process all involved third-party librar are downloaded and pre-build on the very first run. 
+Finally, we start the **two-step** build process. During the build process all involved third-party librar are downloaded and pre-build on the very first run. 
 
 **!! As a result, the very first build always takes a longer time !!**
 
@@ -83,12 +83,17 @@ This build phase takes only a short moment,
 
 ## Phase II: Configuration of the AudYoFlo (Main) RT Build
 
-In the second phase, the AudYoFlo system build is configured. During this phase, all remaining third-party libraries will be downloaded, compiled and installed for later references in the build process using command
+In the second phase, the AudYoFlo system _runtime_ build is configured. During this phase, all remaining third-party libraries will be downloaded, compiled and installed for later references in the build process using command
 
 ```
 compiled.bat cc
 compiled.bat rt
 ```
+
+In that command sequence, the following is done:
+
+1) `compiled.bat cc`: Clear the cmake cache. We need this to switch from the build for the AudYoFlo build-tools to the _runtime_ build.
+2) `compiled.bat rt`: Actually build the _runtime_ (rt).
 
 ![grafik](https://github.com/jvxgit/AudYoFlo/assets/90890203/b2f97583-9027-4a25-b0a9-b52a0fef30f2)
 
