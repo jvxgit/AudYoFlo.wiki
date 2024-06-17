@@ -35,3 +35,4 @@ One specific constraint in the shown example is that the data flows from the Con
 
 In AudYoFlo, all devices are assumed to support duplex data input and output. Therefore, it is always required that data flows from the same Connection Master source to its sink. If a technology such as a camera only has input capabilities, the device is duplex but has a sink which accepts only 0 channels of data.
 
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavioral-Specifications)
