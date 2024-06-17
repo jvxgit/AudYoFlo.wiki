@@ -1,4 +1,4 @@
-# [[ AudYoFlo: C/C++ System Specifications ]]
+# [[ AudYoFlo: Backend System Specifications ]]
 
 # [[ AudYoFlo: Behavioral Specifications ]]
 
