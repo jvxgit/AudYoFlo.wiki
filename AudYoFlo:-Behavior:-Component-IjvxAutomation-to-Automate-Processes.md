@@ -78,7 +78,7 @@ CjvxReportCommandRequest_id theRequestId(
 
 Typically, the event is forwarded to the automation component if a new device was borned. In that case, the parameter `ident` holds the name of the new device. If the device is reported as new, the automation component typically tries to activate it automatically.
 
-
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavioral-Specifications)
 
 
 
