@@ -96,6 +96,6 @@ jvxConnectionType::JVX_MICROCONNECTION_ENGAGE
 with the interface references passed in the connect function set to ``this`` in the class ``CayfAuNFixedConnection``.
 As such, the inplace arguments play no role. For more details, refer to the [[chapter on the micro connections | AudYoFlo: Classes: HjvxMicroConnection]].
 
-
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavioral-Specifications)
 
 
