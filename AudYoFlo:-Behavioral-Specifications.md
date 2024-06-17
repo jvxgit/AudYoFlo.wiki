@@ -1,10 +1,10 @@
-[[ AudYoFlo: Behavior: Host Implementations]]
+# X.1) [[ AudYoFlo: Behavior: Host Implementations]]
 
-[[ AudYoFlo: Behavior: Data Transfers between Components]]
+# X.2) [[ AudYoFlo: Behavior: Data Transfers between Components]]
 
-[[ AudYoFlo: Behavior: Running the Test Operation on Chains ]]
+# X.3) [[ AudYoFlo: Behavior: Running the Test Operation on Chains ]]
 
-[[ AudYoFlo: Behavior: Negotiation of Processing Parameters ]]
+# X.4) [[ AudYoFlo: Behavior: Negotiation of Processing Parameters ]]
 
 [[ AudYoFlo: Behavior: Processing Subchains ]]
 
