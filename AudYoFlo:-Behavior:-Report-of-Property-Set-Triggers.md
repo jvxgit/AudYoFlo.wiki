@@ -48,3 +48,5 @@ In the reported identification of the emitted message to report the property mod
 This functions either immediately reports that the property was changed or adds the reported property to a list of modified properties.
 manager to true when 
 defined such that when one frontend sets a property
+
+[Back](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Behavioral-Specifications)
