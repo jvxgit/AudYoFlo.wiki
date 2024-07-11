@@ -77,6 +77,7 @@ pacman -S yasm
 pacman -S make
 pacman -S base-devel
 pacman -S unzip
+pacman -S nasm
 ```
 
 Once the installation of the packages has been completed, the installation folder needs to be added to the Windows system path. In order to check functionality, the user should be able to run `msys2_shell.cmd` from within the `x64 VS native command tool`,
