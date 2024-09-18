@@ -101,7 +101,23 @@ msys2_shell.cmd -use-full-path -where "%cd%" -c "./prepareModules.sh"
 
 to start an msys2 shell with all paths set to find all VS tools since all variables are inherited.
 
-# Step V: Setting the Environment Variables
+# Step V: Install Rust
+
+For low level routine, recently, AudYoFlo switched to Rust. In order to integrate Rust into the development system, we need to install the Rust toolchain:
+
+1) Download `rust_up` from [here](https://www.rust-lang.org/tools/install)
+
+![grafik](https://github.com/user-attachments/assets/bc70bb08-2d9b-4570-a143-d01ca1141789)
+
+2) Run the tool
+
+![grafik](https://github.com/user-attachments/assets/3e936d4f-eaee-4cf1-bd08-beda523fa889)
+
+![grafik](https://github.com/user-attachments/assets/22926798-e81c-4f4a-aae9-540f6d8dbaa9)
+
+The rust tools are added to the environment variable automatically.
+
+# Step VI: Setting the Environment Variables
 
 The installation of AudYoFlo requires to set the following environment variables:
 
