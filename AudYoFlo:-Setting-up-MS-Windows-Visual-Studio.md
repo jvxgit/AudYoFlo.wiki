@@ -117,6 +117,12 @@ For low level routine, recently, AudYoFlo switched to Rust. In order to integrat
 
 The rust tools are added to the environment variable automatically.
 
+3) Install helper tool `cbindgen`:
+
+```
+cargo install --force cbindgen
+```
+
 # Step VI: Setting the Environment Variables
 
 The installation of AudYoFlo requires to set the following environment variables:
