@@ -123,6 +123,12 @@ The rust tools are added to the environment variable automatically.
 cargo install --force cbindgen
 ```
 
+4) Install development toolchain for 32 bit - in case required:
+
+```
+rustup target add i686-pc-windows-msvc
+```
+
 # Step VI: Setting the Environment Variables
 
 The installation of AudYoFlo requires to set the following environment variables:
