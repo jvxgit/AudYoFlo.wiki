@@ -1,6 +1,6 @@
 Building AudYoFlo in Linux is based on the console. Note that more details about the build of the AudYoFlo system are listed in the description for Windows [here](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Building-on-MS-Windows-Visual-Studio). In the remainder of this chapter of the documentation, only the main steps related to the compilation process on a Linux system shall be described.
 
-Note: Build description was latest updated for a fresh install of Ubuntu 24.04.1 LTS on Nov 23, 2024.
+Note: Build description was latest updated for a fresh install of Ubuntu 22.04 LTS on Nov 23, 2024.
 
 # Step I: Installation of Pre-Requisites
 
@@ -11,11 +11,9 @@ In Linux, a slightly different approach is followed to involve third-party proje
 At first, we need to install the third-party components required to install the main part of the AudYoFlo system:
 
 ```
-sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype-dev freeglut3-dev libxmu-dev flex bison portaudio19-dev libsndfile1-dev libfftw3-dev alsa-utils libasound2-dev octave octave-signal octave-control octave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build python3-pip meson git libspandsp-dev 7zip-standalone rustc
+sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype-dev freeglut3-dev libxmu-dev flex bison portaudio19-dev libsndfile1-dev libfftw3-dev alsa-utils libasound2-dev octave octave-signal octave-control octave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build python3-pip meson git libspandsp-dev 7zip rustc cbindgen
 
-sudo apt install pipx
-pipx ensurepath
-pipx install aqtinstall
+pip install aqtinstall
 
 ```
 ## Installation of Dependencies for VST Technology
@@ -31,8 +29,7 @@ sudo apt install -y libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb
 If configured correspondingly, the following dependencies must be installed for the integration of FFMPEG:
 
 ```
-sudo apt-get install -y yasm
-sudo apt-get install -y libsdl2-dev libsqlite3-dev libgtkmm-3.0-dev libpango1.0-dev libgtkmm-3.0-dev libpango1.0-dev pangocairo pangoft2 libcairo-dev libxkbcommon-x11-dev libxcb-keysyms1-dev libxcb-cursor-dev libxcb-util-dev libx264-dev libx265-dev
+udo apt-get install -y yasm libsdl2-dev libsqlite3-dev libgtkmm-3.0-dev libpango1.0-dev libgtkmm-3.0-dev libpango1.0-dev libcairo2-dev libxkbcommon-x11-dev libxcb-keysyms1-dev libxcb-cursor-dev libxcb-util-dev libx264-dev libx265-dev
 
 ```
 
