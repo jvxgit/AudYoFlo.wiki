@@ -8,12 +8,14 @@ In Linux, a slightly different approach is followed to involve third-party proje
 
 ## Installation of required System Dependencies
 
-At first, we need to install the third-party components required to install the main part of the AudYoFlo system:
+At first, we need to install the third-party components required to install the main part of the AudYoFlo system. Most of the required installations are done using `apt install`. However, `rustup` can be installed via the application manager.
 
 ```
 sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype-dev freeglut3-dev libxmu-dev flex bison portaudio19-dev libsndfile1-dev libfftw3-dev alsa-utils libasound2-dev octave octave-signal octave-control octave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build python3-pip meson git libspandsp-dev 7zip rustc cbindgen
 
 pip install aqtinstall
+
+rustup default stable
 
 ```
 ## Installation of Dependencies for VST Technology
