@@ -8,16 +8,35 @@ In Linux, a slightly different approach is followed to involve third-party proje
 
 ## Installation of required System Dependencies
 
-At first, we need to install the third-party components required to install the main part of the AudYoFlo system. Most of the required installations are done using `apt install`. However, `rustup` can be installed via the application manager.
+At first, we need to install the third-party components required to install the main part of the AudYoFlo system. Most of the required installations are done using `apt install`. 
 
 ```
-sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype-dev freeglut3-dev libxmu-dev flex bison portaudio19-dev libsndfile1-dev libfftw3-dev alsa-utils libasound2-dev octave octave-signal octave-control octave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build python3-pip meson git libspandsp-dev 7zip rustc cbindgen
+sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype-dev freeglut3-dev libxmu-dev flex bison portaudio19-dev libsndfile1-dev libfftw3-dev alsa-utils libasound2-dev octave octave-signal octave-control octave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build python3-pip meson git libspandsp-dev 7zip
 
 pip install aqtinstall
 
-rustup default stable
+```
+The following applications must be installed via snap application manager:
+
+- rustup
+- Visual Studio Code
+
+Once rustup has been installed, `cbindgen` must be installed using cargo:
 
 ```
+cargo install cbindgen
+```
+
+Also, the path to the cbindgen and the flutter executable must be added to the .bashrc, e.g.,
+
+```
+export PATH="$PATH:/home/<my_account>/.cargo/bin:/home/<my_account>/ayfdevelop/AudYoFlo/sources/jvxLibraries/third_party/web/flutter/flutter-3.7.4/bin"
+```
+
+Finally, in Visual Studio Code, the `flutter` plugin must be installed:
+
+![image](https://github.com/user-attachments/assets/bf038f60-e124-4753-92bb-c2641ffbbf67)
+ 
 ## Installation of Dependencies for VST Technology
 
 If configured correspondingly, the following dependencies must be installed for the integration of VST:
