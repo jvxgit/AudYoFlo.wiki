@@ -16,10 +16,25 @@ sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl lib
 pip install aqtinstall
 
 ```
+
+Ubuntu 24.04:
+
+```
+## apt install python3.12-venv
+python3 -m venv python/venv
+python/venv/bin/pip install aqtinstall
+```
+
 The following applications must be installed via snap application manager:
 
 - rustup
 - Visual Studio Code
+
+For rustup, run 
+
+```
+rustup default stable
+```
 
 Once rustup has been installed, `cbindgen` must be installed using cargo:
 
@@ -50,7 +65,7 @@ sudo apt install -y libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb
 If configured correspondingly, the following dependencies must be installed for the integration of FFMPEG:
 
 ```
-udo apt-get install -y yasm libsdl2-dev libsqlite3-dev libgtkmm-3.0-dev libpango1.0-dev libgtkmm-3.0-dev libpango1.0-dev libcairo2-dev libxkbcommon-x11-dev libxcb-keysyms1-dev libxcb-cursor-dev libxcb-util-dev libx264-dev libx265-dev
+sudo apt-get install -y yasm libsdl2-dev libsqlite3-dev libgtkmm-3.0-dev libpango1.0-dev libgtkmm-3.0-dev libpango1.0-dev libcairo2-dev libxkbcommon-x11-dev libxcb-keysyms1-dev libxcb-cursor-dev libxcb-util-dev libx264-dev libx265-dev
 
 ```
 
