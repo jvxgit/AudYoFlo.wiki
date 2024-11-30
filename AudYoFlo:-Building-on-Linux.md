@@ -20,6 +20,8 @@ pip install aqtinstall
 Ubuntu 24.04:
 
 ```
+sudo apt install 7zip-standalone
+
 ## apt install python3.12-venv
 python3 -m venv python/venv
 python/venv/bin/pip install aqtinstall
