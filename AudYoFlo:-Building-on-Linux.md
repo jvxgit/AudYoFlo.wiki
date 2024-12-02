@@ -1,6 +1,6 @@
 Building AudYoFlo in Linux is based on the console. Note that more details about the build of the AudYoFlo system are listed in the description for Windows [here](https://github.com/jvxgit/AudYoFlo/wiki/AudYoFlo%3A-Building-on-MS-Windows-Visual-Studio). In the remainder of this chapter of the documentation, only the main steps related to the compilation process on a Linux system shall be described.
 
-Note: Build description was latest updated for a fresh install of Ubuntu 22.04 LTS on Nov 23, 2024. I tried to use AudYoFlo with Ubuntu 24.01 LTS. However, there seems to be an issue with Flutter version 3.7.4 in Ubuntu 24.01 LTS, therefore we better wait for an upgrade in Flutter integration in AudYoFlo before switching.
+Note: Build description was latest updated for a fresh install of Ubuntu 22.04 LTS on Nov 23, 2024. I tried to use AudYoFlo with Ubuntu 24.04 LTS. However, there seemed to be an issue with Flutter version 3.7.4 in Ubuntu 24.01 LTS on the first round. However, I finally got the Flutter apps up and running on the second trial. In the following, the description is suitable for Ubuntu 22.04, and I have added hints what is required for a transition to Ubuntu 24.04.
 
 # Step I: Installation of Pre-Requisites
 
