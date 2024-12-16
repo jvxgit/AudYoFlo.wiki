@@ -22,9 +22,10 @@ Ubuntu 24.04:
 ```
 sudo apt install 7zip-standalone
 
-## apt install python3.12-venv
+## apt install python3-venv
 python3 -m venv python/venv
-python/venv/bin/pip install aqtinstall
+. python/venv/bin/activate
+pip install aqtinstall
 ```
 
 The following applications must be installed via snap application manager:
