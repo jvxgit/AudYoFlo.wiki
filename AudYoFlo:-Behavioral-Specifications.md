@@ -26,3 +26,8 @@ In the third part of this chapter, the run of test operations is described. A te
 # X.11) [[ AudYoFlo: Behavior: Logfile Output and Log Levels ]]
 
 # X.12) [[ AudYoFlo: Behavior: The Console Host]]
+
+# X.13) Logging from Components
+
+![grafik](https://github.com/user-attachments/assets/d7fb0c1a-0600-4851-8afd-db0c6a6245eb)
+
