@@ -245,6 +245,22 @@ at first followed by triggering the build in Visual Studio Code,
 
 ![Bildschirmfoto vom 2023-02-02 14-27-04](https://user-images.githubusercontent.com/90890203/216337647-9b097bd7-ccec-4df5-8fc4-95bee3d0aadd.png)
 
+Note that with VS code, we may debug and run QT applications as well as Flutter applications. In that context, the QT applications will be compiled if the `rt` target is configured whereas the flutter apps will be compiled for the `sdk` target. In the settings file, the difference lies in the parameter `JVX_RELEASE_SDK`:
+
+Use 
+
+```
+JVX_RELEASE_SDK=TRUE
+```
+
+in case you want to build the SDK and the flutter apps and use 
+
+```
+JVX_RELEASE_SDK=FALSE
+```
+
+to comöpile the QT applications.
+
 ## Launch options in file `.vscode/launch.json`
 
 When using Visual Studio Code as the debugging environment, a lauch file must be created. The content in that case looks as follows:
