@@ -168,13 +168,23 @@ Building the system is fully based on standard console tools in Linux. However, 
 
 ## Settings in file `.vscode/settings.json`
 
-The folder is detected as the root of a cmake project due to the ``CMakeLists.txt`` file. In that folder, there will be a file `.vscode/settings.json` file which creates the bridge between the build folder (e.g. `build-audio-glnx` somewhere in the folder hierarchie) and the project folder which was opened as described (e.g. `AudYoFlo`). At the very first start, the file `.vscode/settings.json`, however, may not be there. This file is generated on the build of the Buildtools by calling the script `compiledvs.sh`which is located in the build folder. In that folder, there is also a template for the `.vscode` files. In the example, the build folder is denoted as `audio-glnx-vs` with the `vscode` subfolder,
+The folder is detected as the root of a cmake project due to the ``CMakeLists.txt`` file. In that folder, there will be a file `.vscode/settings.json` file which creates the bridge between the build folder (e.g. `build-audio-glnx` somewhere in the folder hierarchie) and the project folder which was opened as described (e.g. `AudYoFlo`). At the very first start, the file `.vscode/settings.json`, however, may not be there. This file is generated on the build of the Buildtools by calling the script `compiledvs.sh` which is located in the build folder. In that folder, there is also a template for the `.vscode` files. In the example, the build folder is denoted as `audio-glnx-vs` with the `vscode` subfolder,
 
 ![grafik](https://github.com/user-attachments/assets/4161eeb5-29b0-4610-952e-58f31fc882ad)
 
-The template will be copied to the `AudYoFlo` project folder with the `.in` extension and then configured to match the setting in the `compildvs.sh` script.
+The template will be copied to the `AudYoFlo` project folder with the `.in` extension and then configured to match the setting in the `compildvs.sh` script when invoking the build command for the build tools, either 
 
-The build options may be complete within the template file. However, often, the options must be configured according to the desired feature set. In order to find out what options are available, the ``compiledvs.sh`` script can be triggered to output the currently chosen definitions by running 
+```
+./compiledvs.sh rt-bt
+```
+
+or 
+
+```
+./compiledvs.sh sdk-bt
+```
+
+Once the settings file has been configured, the build options may be as desired just by genertating it from the template files. However, often, the options may need to be configured according to the desired feature set. In order to find out what options are available, the ``compiledvs.sh`` script can be triggered to output the currently chosen definitions by running 
 
 ```
 ./compiled.sh rt show
@@ -186,7 +196,7 @@ or
 ./compiled.sh sdk show
 ```
 
-The output shows the options when running cmake on the console using the compile script. 
+to give hints about possibly missing configuration outputs. The output shows the options when running cmake on the console using the compile script. 
 
 ![Bildschirmfoto vom 2023-02-02 14-19-21](https://user-images.githubusercontent.com/90890203/216336223-b29f4e88-daa9-4282-bccd-61c25879252b.png)
 
@@ -233,7 +243,7 @@ The shown option can be easily introduced in file ``settings.json`` which define
 }
 ```
 
-If the code shall be compiled in VS code, it is a good idea to clean the cache and the previous build artefacts from the ``build`` folder by running 
+**IMPORTANT**: If the code shall be compiled in VS code and a runtime or sdk build was run before, it is required to clean the cache and the previous build artifacts from the ``build`` folder by running 
 
 ```
 ./compiled.sh clean
@@ -259,7 +269,7 @@ in case you want to build the SDK and the flutter apps and use
 JVX_RELEASE_SDK=FALSE
 ```
 
-to comöpile the QT applications.
+to compile the QT applications.
 
 ## Launch options in file `.vscode/launch.json`
 
@@ -297,11 +307,13 @@ When using Visual Studio Code as the debugging environment, a lauch file must be
     ]
 }
 ```
-The ``settings.json`` file contains all information to specify
+The `launch.json` file contains all information to specify
 
 1) the executable in entry ``program``,
 2) the arguments in entry ``args``,
 3) the LD_LIBRARY_PATH settings in entry ``environment``.
+
+As with the file `settings.json`, also `launch.json` is generated from template files which are copied and extended within the call to compile the build tools, either with option `rt-bt` or `sdk-bt`.
 
 The ``compiled.sh``, the ``settings.json`` and ``launch.json`` can be found in the ``build-scripts`` folder of the AudYoFlo repository.
 
