@@ -39,7 +39,7 @@ For rustup, run
 rustup default stable
 ```
 
-Once rustup has been installed, `cbindgen` must be installed using cargo:
+Once rust has been installed, `cbindgen` must be installed using cargo:
 
 ```
 cargo install cbindgen
