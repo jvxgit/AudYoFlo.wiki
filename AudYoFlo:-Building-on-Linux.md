@@ -69,10 +69,12 @@ There are two ways to involve FFMPEG:
 1) Link pre-installed packages of FFMPEG. In this case all packages must be pre-installed using the `apt` package manager:
 
 ```
-sudo apt-get install -y ffmpeg libpostproc-dev libpostproc-dev libavdevice-dev libx264-dev libx265-dev 
+sudo apt-get install -y ffmpeg libpostproc-dev
 ```
 
-2) Build FFMPEG while building AudYoFlo. In this case, the FFPEG package is downloaded as source code archive and afterwards compiled in the AudYoFlo configure step in the cmake buold process. In this case, the following dependencies must be installed for the successful compilation of FFMPEG:
+If this aproach shall be followed, the cmake configuration option `JVX_LINUX_NATIVE_INSTALLED_LIBS` must be activated.
+
+2) Build FFMPEG while building AudYoFlo. In this case, the FFMPEG package is downloaded as source code archive and afterwards compiled in the AudYoFlo configure step in the cmake build process. In this case, the following dependencies must be installed for the successful compilation of FFMPEG:
 
 ```
 sudo apt-get install -y yasm libsdl2-dev libsqlite3-dev libgtkmm-3.0-dev libpango1.0-dev libgtkmm-3.0-dev libpango1.0-dev libcairo2-dev libxkbcommon-x11-dev libxcb-keysyms1-dev libxcb-cursor-dev libxcb-util-dev libx264-dev libx265-dev 
