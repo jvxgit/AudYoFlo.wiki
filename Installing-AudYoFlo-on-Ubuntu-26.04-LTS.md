@@ -2,6 +2,8 @@ In this document, we will install AudYoFlo on a fresh installation of Ubuntu 26.
 
 # Install Dependencies for Code Development and Involved Functions
 
+## Update Linux System to Contain Required Libraries
+
 At first, we need to install some development and runtime dependencies:
 
 ``` 
@@ -12,6 +14,8 @@ sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl lib
 
 <img width="1080" height="771" alt="image" src="https://github.com/user-attachments/assets/0e9ed761-225d-4b0c-b9aa-83e6323b1c9a" />
 
+## Install Python Tools
+
 In the next step, we need to install tools for python3:
 
 ```
@@ -21,6 +25,34 @@ pip install aqtinstall
 ```
 
 <img width="1143" height="818" alt="image" src="https://github.com/user-attachments/assets/7e244387-c951-47b7-b153-86a4bfbbf121" />
+
+## Install Rust Tools
+
+For Rust, we activate Rust and install `cbindgen`,
+
+```
+rustup default stable
+cargo install cbindgen
+```
+
+<img width="1133" height="659" alt="image" src="https://github.com/user-attachments/assets/befd9cdd-4d93-4549-ac7a-ecdc7158bab5" />
+
+## Install Visual Studio Code
+
+First, download the `deb` package from [here](https://code.visualstudio.com/docs/setup/linux). The package will be available in `Downloads` and can be installed with 
+
+``` 
+sudo apt-get install ./Downloads/code_1.124.0-1781066808_amd64.deb
+```
+
+<img width="1365" height="648" alt="image" src="https://github.com/user-attachments/assets/cbc07c1f-eddf-49e5-a06a-aa9ae790d237" />
+
+Within VS Code, activate the Flutter and the Python plugins,
+
+
+
+
+
 
 
 
