@@ -1,5 +1,44 @@
 In this document, we will install AudYoFlo on a fresh installation of Ubuntu 26.04 LTS. For the description of the initial setup, we start right away with a fresh installation of Ubuntu 26.04 LTS. So far, no additional components have been added.
 
+# Install Dependencies for Code Development and Involved Functions
+
+At first, we need to install some development and runtime dependencies:
+
+``` 
+sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype-dev freeglut3-dev libxmu-dev flex bison portaudio19-dev libsndfile1-dev libfftw3-dev alsa-utils libasound2-dev octave octave-signal octave-control octave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build python3-pip meson git libspandsp-dev 7zip 7zip-standalone python3.14-venv rustup
+```
+
+<img width="1462" height="176" alt="image" src="https://github.com/user-attachments/assets/11223c7f-8cbf-4f60-af29-4b584d9f6685" />
+
+<img width="1080" height="771" alt="image" src="https://github.com/user-attachments/assets/0e9ed761-225d-4b0c-b9aa-83e6323b1c9a" />
+
+In the next step, we need to install tools for python3:
+
+```
+python3 -m venv python/venv
+source python/venv/bin/activate
+pip install aqtinstall
+```
+
+<img width="1143" height="818" alt="image" src="https://github.com/user-attachments/assets/7e244387-c951-47b7-b153-86a4bfbbf121" />
+
+
+
+
+
 # Clone AudYoFlo Sources
 
-In the first step, we open Webbroser and visit the project [here](https://github.com/jvxgit/AudYoFlo).
+In the first step, we open Webbroser and visit the project [here](https://github.com/jvxgit/AudYoFlo),
+
+<img width="1670" height="867" alt="image" src="https://github.com/user-attachments/assets/46b0ec11-0e8e-4df9-aea5-a52c2ab7d53c" />
+
+In the next step, we create a development folder and clone the project using the command
+
+```
+git clone https://github.com/jvxgit/AudYoFlo.git
+```
+
+<img width="1462" height="176" alt="image" src="https://github.com/user-attachments/assets/5d526feb-93a3-49ea-9f61-df298ce5c782" />
+
+
+
