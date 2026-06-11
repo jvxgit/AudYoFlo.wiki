@@ -49,14 +49,11 @@ sudo apt-get install ./Downloads/code_1.124.0-1781066808_amd64.deb
 
 Within VS Code, activate the Flutter and the Python plugins,
 
+<img width="1198" height="799" alt="image" src="https://github.com/user-attachments/assets/e6965c11-2a51-4a76-b22b-ee2f56186569" />
 
+<img width="1198" height="799" alt="image" src="https://github.com/user-attachments/assets/a7a4c0f8-480f-4b69-bc0f-b6d4dad43e56" />
 
-
-
-
-
-
-
+<img width="1198" height="799" alt="image" src="https://github.com/user-attachments/assets/82bba35c-50bf-4ac5-8778-9577710926e2" />
 
 # Clone AudYoFlo Sources
 
