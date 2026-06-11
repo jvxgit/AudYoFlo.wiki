@@ -55,6 +55,12 @@ Within VS Code, activate the Flutter and the Python plugins,
 
 <img width="1198" height="799" alt="image" src="https://github.com/user-attachments/assets/82bba35c-50bf-4ac5-8778-9577710926e2" />
 
+# Prepare System for VST
+
+``` 
+sudo apt install -y libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb-xkb-dev libxkbcommon-x11-dev libcairo-dev libpango1.0-dev libgtkmm-3.0-dev libsqlite3-dev
+```
+
 # Clone AudYoFlo Sources
 
 In the first step, we open Webbroser and visit the project [here](https://github.com/jvxgit/AudYoFlo),
@@ -69,5 +75,8 @@ git clone https://github.com/jvxgit/AudYoFlo.git
 
 <img width="1462" height="176" alt="image" src="https://github.com/user-attachments/assets/5d526feb-93a3-49ea-9f61-df298ce5c782" />
 
+Create a build folder and copy the compile script:
+
+<img width="1231" height="189" alt="image" src="https://github.com/user-attachments/assets/96d61bb0-b4a6-4301-a0b8-7f3d3c69056b" />
 
 
