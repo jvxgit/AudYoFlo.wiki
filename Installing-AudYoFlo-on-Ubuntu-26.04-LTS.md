@@ -12,7 +12,7 @@ sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl lib
 
 <img width="1462" height="132" alt="image" src="https://github.com/user-attachments/assets/11223c7f-8cbf-4f60-af29-4b584d9f6685" />
 
-<img width="1080" height="460" alt="image" src="https://github.com/user-attachments/assets/0e9ed761-225d-4b0c-b9aa-83e6323b1c9a" />
+<img width="1080" height="550" alt="image" src="https://github.com/user-attachments/assets/0e9ed761-225d-4b0c-b9aa-83e6323b1c9a" />
 
 ## Install Python Tools
 
