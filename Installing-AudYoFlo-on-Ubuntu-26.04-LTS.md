@@ -26,7 +26,7 @@ pip install numpy
 pip install pybind11
 ```
 
-<img width="1143" height="818" alt="image" src="https://github.com/user-attachments/assets/7e244387-c951-47b7-b153-86a4bfbbf121" />
+<img width="1143" height="572" alt="image" src="https://github.com/user-attachments/assets/7e244387-c951-47b7-b153-86a4bfbbf121" />
 
 ## Install Rust Tools
 
@@ -37,7 +37,7 @@ rustup default stable
 cargo install cbindgen
 ```
 
-<img width="1133" height="659" alt="image" src="https://github.com/user-attachments/assets/befd9cdd-4d93-4549-ac7a-ecdc7158bab5" />
+<img width="1133" height="461" alt="image" src="https://github.com/user-attachments/assets/befd9cdd-4d93-4549-ac7a-ecdc7158bab5" />
 
 ## Install Visual Studio Code
 
@@ -47,15 +47,15 @@ First, download the `deb` package from [here](https://code.visualstudio.com/docs
 sudo apt-get install ./Downloads/code_1.124.0-1781066808_amd64.deb
 ```
 
-<img width="1365" height="648" alt="image" src="https://github.com/user-attachments/assets/cbc07c1f-eddf-49e5-a06a-aa9ae790d237" />
+<img width="1365" height="460" alt="image" src="https://github.com/user-attachments/assets/cbc07c1f-eddf-49e5-a06a-aa9ae790d237" />
 
 Within VS Code, activate the Flutter and the Python plugins,
 
-<img width="1198" height="799" alt="image" src="https://github.com/user-attachments/assets/e6965c11-2a51-4a76-b22b-ee2f56186569" />
+<img width="1198" height="560" alt="image" src="https://github.com/user-attachments/assets/e6965c11-2a51-4a76-b22b-ee2f56186569" />
 
-<img width="1198" height="799" alt="image" src="https://github.com/user-attachments/assets/a7a4c0f8-480f-4b69-bc0f-b6d4dad43e56" />
+<img width="1198" height="560" alt="image" src="https://github.com/user-attachments/assets/a7a4c0f8-480f-4b69-bc0f-b6d4dad43e56" />
 
-<img width="1198" height="799" alt="image" src="https://github.com/user-attachments/assets/82bba35c-50bf-4ac5-8778-9577710926e2" />
+<img width="1198" height="560" alt="image" src="https://github.com/user-attachments/assets/82bba35c-50bf-4ac5-8778-9577710926e2" />
 
 # Prepare System for VST
 
@@ -67,7 +67,7 @@ sudo apt install -y libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb
 
 In the first step, we open Webbroser and visit the project [here](https://github.com/jvxgit/AudYoFlo),
 
-<img width="1670" height="867" alt="image" src="https://github.com/user-attachments/assets/46b0ec11-0e8e-4df9-aea5-a52c2ab7d53c" />
+<img width="1670" height="572" alt="image" src="https://github.com/user-attachments/assets/46b0ec11-0e8e-4df9-aea5-a52c2ab7d53c" />
 
 In the next step, we create a development folder and clone the project using the command
 
@@ -75,11 +75,11 @@ In the next step, we create a development folder and clone the project using the
 git clone https://github.com/jvxgit/AudYoFlo.git
 ```
 
-<img width="1462" height="176" alt="image" src="https://github.com/user-attachments/assets/5d526feb-93a3-49ea-9f61-df298ce5c782" />
+<img width="1462" height="150" alt="image" src="https://github.com/user-attachments/assets/5d526feb-93a3-49ea-9f61-df298ce5c782" />
 
 Create a build folder and copy the compile script:
 
-<img width="1231" height="189" alt="image" src="https://github.com/user-attachments/assets/96d61bb0-b4a6-4301-a0b8-7f3d3c69056b" />
+<img width="1231" height="158" alt="image" src="https://github.com/user-attachments/assets/96d61bb0-b4a6-4301-a0b8-7f3d3c69056b" />
 
 In the script, make some specific modifications to setup the python path,
 
@@ -89,7 +89,7 @@ source ~/python/venv/bin/activate
 export PYBIND_PATH=~/python/venv/lib/python3.14/site-packages/pybind11/share/cmake/pybind11
 ```
 
-<img width="1048" height="766" alt="image" src="https://github.com/user-attachments/assets/efe73cfe-a5ee-40b4-ac37-331f65d4bc5d" />
+<img width="1048" height="560" alt="image" src="https://github.com/user-attachments/assets/efe73cfe-a5ee-40b4-ac37-331f65d4bc5d" />
 
 Then, run the command to create the build tools:
 
