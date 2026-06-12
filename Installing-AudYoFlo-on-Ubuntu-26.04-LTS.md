@@ -22,6 +22,8 @@ In the next step, we need to install tools for python3:
 python3 -m venv python/venv
 source python/venv/bin/activate
 pip install aqtinstall
+pip install numpy
+pip install pybind11
 ```
 
 <img width="1143" height="818" alt="image" src="https://github.com/user-attachments/assets/7e244387-c951-47b7-b153-86a4bfbbf121" />
