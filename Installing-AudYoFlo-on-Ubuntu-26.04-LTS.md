@@ -99,7 +99,7 @@ Then, run the command to create the build tools:
 
 The build runs and finishes successfully,
 
-<img width="1703" height="884" alt="image" src="https://github.com/user-attachments/assets/a61436f7-52d6-445a-b18f-0ef761cdf9da" />
+<img width="1703" height="580" alt="image" src="https://github.com/user-attachments/assets/a61436f7-52d6-445a-b18f-0ef761cdf9da" />
 
 Now, we run the full build command,
 
@@ -107,6 +107,6 @@ Now, we run the full build command,
 ./compiled.sh cc && ./compiled.sh rt
 ```
 
-<img width="1703" height="884" alt="image" src="https://github.com/user-attachments/assets/41fdb61e-d73c-4cb6-bb30-c891ff55d6a2" />
+<img width="1703" height="580" alt="image" src="https://github.com/user-attachments/assets/41fdb61e-d73c-4cb6-bb30-c891ff55d6a2" />
 
 
