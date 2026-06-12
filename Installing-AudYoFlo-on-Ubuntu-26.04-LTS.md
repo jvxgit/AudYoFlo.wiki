@@ -10,7 +10,7 @@ At first, we need to install some development and runtime dependencies:
 sudo apt install -y valgrind cmake build-essential curl libgl1-mesa-dev curl libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype-dev freeglut3-dev libxmu-dev flex bison portaudio19-dev libsndfile1-dev libfftw3-dev alsa-utils libasound2-dev octave octave-signal octave-control octave-dev libboost-dev libeigen3-dev libopencv-dev python3-opencv libpcap-dev ninja-build python3-pip meson git libspandsp-dev 7zip 7zip-standalone python3.14-venv rustup libpipewire-0.3-dev libx264-dev libx265-dev clang
 ```
 
-<img width="1462" height="176" alt="image" src="https://github.com/user-attachments/assets/11223c7f-8cbf-4f60-af29-4b584d9f6685" />
+<img width="1462" height="88" alt="image" src="https://github.com/user-attachments/assets/11223c7f-8cbf-4f60-af29-4b584d9f6685" />
 
 <img width="1080" height="771" alt="image" src="https://github.com/user-attachments/assets/0e9ed761-225d-4b0c-b9aa-83e6323b1c9a" />
 
