@@ -67,7 +67,7 @@ sudo apt install -y libxcb-util-dev libxcb-cursor-dev libxcb-keysyms1-dev libxcb
 
 In the first step, we open Webbroser and visit the project [here](https://github.com/jvxgit/AudYoFlo),
 
-<img width="1670" height="572" alt="image" src="https://github.com/user-attachments/assets/46b0ec11-0e8e-4df9-aea5-a52c2ab7d53c" />
+<img width="1670" height="470" alt="image" src="https://github.com/user-attachments/assets/46b0ec11-0e8e-4df9-aea5-a52c2ab7d53c" />
 
 In the next step, we create a development folder and clone the project using the command
 
