@@ -81,4 +81,32 @@ Create a build folder and copy the compile script:
 
 <img width="1231" height="189" alt="image" src="https://github.com/user-attachments/assets/96d61bb0-b4a6-4301-a0b8-7f3d3c69056b" />
 
+In the script, make some specific modifications to setup the python path,
+
+``` 
+## Python Options
+source ~/python/venv/bin/activate
+export PYBIND_PATH=~/python/venv/lib/python3.14/site-packages/pybind11/share/cmake/pybind11
+```
+
+<img width="1048" height="766" alt="image" src="https://github.com/user-attachments/assets/efe73cfe-a5ee-40b4-ac37-331f65d4bc5d" />
+
+Then, run the command to create the build tools:
+
+```
+./compiled.sh rt-bt
+```
+
+The build runs and finishes successfully,
+
+<img width="1703" height="884" alt="image" src="https://github.com/user-attachments/assets/a61436f7-52d6-445a-b18f-0ef761cdf9da" />
+
+Now, we run the full build command,
+
+``` 
+./compiled.sh cc && ./compiled.sh rt
+```
+
+<img width="1703" height="884" alt="image" src="https://github.com/user-attachments/assets/41fdb61e-d73c-4cb6-bb30-c891ff55d6a2" />
+
 
